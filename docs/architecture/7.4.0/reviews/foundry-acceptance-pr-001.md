@@ -35,8 +35,8 @@ Cel: potwierdzić w prawdziwym Foundry, że wymiana Splata na `fix/splat-replace
 ## Wynik
 | Scenariusz | PASS / FAIL | Uwagi (błędy konsoli, brakujące Itemy) |
 | --- | --- | --- |
-| A — wymiana | BLOCKED / NOT RUN | 2026-11-28. Adres laboratorium odrzucił połączenie przed wejściem do świata. Wersja uruchomionego kodu i stan aktora pozostają do sprawdzenia. |
-| B — anulowanie | BLOCKED / NOT RUN | Ta sama blokada dostępu. Próba anulowania na duplikacie oczekuje na uruchomienie. |
-| C — niedostępny pak | BLOCKED / NOT RUN | Ta sama blokada dostępu. Próba instalacji z kopii Ability oczekuje na uruchomienie. |
+| A — wymiana | BLOCKED / NOT RUN | 2026-11-28. Po zestawieniu tunelu `/api/status` zwróciło Foundry 14.370 i WoD20 7.3.2. Git blob serwowanego `module/scripts/drop-helpers.js` to `062e1b9e4cd2ea50f17ec5e6242dc7af28d49c30`. W `2ebef8e` jest to `c81f1df3088e79345acb584a3755a9f3dd125543`. Próba wymiany oczekuje na instalację badanego kodu w kopii świata. |
+| B — anulowanie | BLOCKED / NOT RUN | Ten sam warunek wersji. Nie otwarto dialogu zamiany i nie zmierzono stanu duplikatu. |
+| C — niedostępny pak | BLOCKED / NOT RUN | Ten sam warunek wersji. Nie utworzono testowego kompendium ani nie wykonano importu na duplikacie. |
 
 Po teście przywróć katalog systemu z kopii zapasowej. Poza zakresem tego odbioru: odrzucenie zapisu przez serwer po usunięciu (RSK-018), drugi klient, aktorzy tokenowi.
