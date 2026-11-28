@@ -9,7 +9,7 @@ Pięć zgłoszeń ma już wskazane, ograniczone miejsce zmiany: #973, #1068/#129
 | Issue | Miejsce zmiany As-Is | Dowód | Co to znaczy dla zakresu |
 | --- | --- | --- | --- |
 | #973 Blood Pool 14.+ pokolenia | `_calculteMaxBlood` i `_calculteMaxBloodSpend`: 14 → 8, 15 → 6, 16 → 4 | `wod-actor-base.js:1120-1186`; wywołania PC `:401-402` i legacy `:1075-1076` | jedna tabela dla PC i legacy. Ograniczenie użycia krwi z komentarzy issue nie ma dziś reprezentacji (DEC-010) |
-| #1447 bonus wartości przewagi | normalizacja nadpisuje `max` Blood Pool, Paradox, Essence Pool i Willpower 5th | FND-014, RSK-017 | zakres zależy od DEC-007. Premia do `max` wymaga zmiany normalizacji. Premia do `roll` to inny zakres (#1446) |
+| #1447 bonus wartości przewagi | normalizacja nadpisuje `max` Blood Pool (z generacją), Paradox (przy Quintessence) i Essence Pool; Willpower 5th wylicza `permanent`/`roll`, `max` jest wejściem | FND-014, RSK-017 | zakres zależy od DEC-007 (otwarte). Jeśli premia dotyczy `max` zasobu normalizowanego, wymaga zmiany normalizacji. Premia do `roll` to inny zakres (#1446) |
 | #1446 bonus kości przewagi | `roll` zależy od `rollSettings` świata | FND-016, `wod-item-base.js:291-303` | określić, czy premia działa po tej decyzji |
 | #1068 / #1290 Rule-of-1 per rzut | `canBotch` jest już zmienną lokalną z wyłączeniami dla `soak` i `damage`; odejmowanie jedynek wymaga `usehandleOnes && canBotch` | `roll-dice.js:341-347`, `:415-421`; ustawienie `theRollofOne` w `wod.js:97-98` | override per rzut to pole `DiceRollContainer` sprawdzane obok `canBotch`. Uwaga: dziś „brak botcha” i „jedynki nie odejmują” to **jedna** flaga. Autor #1068 je rozróżnia (DEC-005) |
 | #1173 kara ran tylko dla melee/natural | `_rollDamage` stosuje karę według globalnego `usePenaltyDamage` | `dialog-weaponv2.js:642-659`; typ broni znany w `buildViewModel` (`:23`, `:78`) | warunek na typ broni w jednym miejscu. Wariant natural do potwierdzenia w danych |
@@ -20,7 +20,7 @@ Pięć zgłoszeń ma już wskazane, ograniczone miejsce zmiany: #973, #1068/#129
 ## Nowe powiązania
 | Relacja | Typ | Dowód |
 | --- | --- | --- |
-| #973 → #1447 | SHARES_DATA_MODEL / VERIFIED | oba zmieniają pojemność Blood Pool, którą normalizacja wylicza z generacji (FND-014) |
+| #973 → #1447 | SHARES_DATA_MODEL / INFERRED | oba dotyczą Advantage Blood Pool, którego `max` normalizacja wylicza z generacji (FND-014). Czy #1447 zmienia pojemność, nie wiadomo (DEC-007) |
 | #1173 → #843 | SHARES_COMPONENT / VERIFIED | `DialogWeaponV2._rollDamage`; kara ran i `extraSuccesses` budują tę samą pulę (`:642-665`) |
 | #1068/#1290 → #1481 | SHARES_COMPONENT / INFERRED | reroll Arete musiałby powtórzyć także override jedynek; kontrakt `DiceRollContainer` |
 | #941 → FND-001 | DEPENDS_ON / INFERRED | każda przemiana przez wymianę Splata wymaga najpierw działającej gałęzi wymiany |

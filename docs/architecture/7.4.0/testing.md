@@ -7,9 +7,12 @@
 | TEST-003 | 125 lokalnych plików względem hashy blobów Git | PASS — 0 rozbieżności | pierwotny snapshot, nie całe archiwum |
 | PROBE-001 | zastąpienie istniejącego Splat po zgodzie | FAIL funkcjonalny: ReferenceError, 0 delete | błąd odtworzony w Node; bez UI |
 | TEST-004 | ekstrakcja defineSchema sześciu modeli | PASS wykonania ekstraktora | deskryptory pól, nie walidacja Foundry |
-| TEST-005 | pełne npm test | PASS — 206/206 (iteracja 2) | Node v22.23.5, pełne repozytorium; nadal atrapy Foundry |
+| TEST-005 | pełne npm test (12 plików bazy v7.4.0) | PASS — 206/206 (iteracja 2) | Node v22.23.5, pełne repozytorium; nadal atrapy Foundry |
 | PROBE-002 | wymiana Splata po usunięciu ReferenceError | FAIL funkcjonalny: TypeError na `this.actor`, 0 delete | łatana kopia tymczasowa; [reproduktor](checks/reproduce-splat-replacement-masked.mjs) |
-| CHK-SPLAT-REF | odwołania UUID Splat → składniki w pakach | PASS — 4840/4840 | analiza danych; [skrypt](checks/check-splat-references.py) |
+| CHK-SPLAT-REF | odwołania UUID Splat → składniki w pakach | PASS (v2) — 4840/4840 wystąpień, 492 unikalne UUID, 0 błędnego formatu, 0 brakujących | analiza danych; v2 sprawdza pełny format `Compendium.worldofdarkness.<pak>.Item.<id>` (v1 porównywała tylko pak i id, ADV-002); nie dowodzi rozwiązania UUID przez Foundry; [skrypt](checks/check-splat-references.py) |
+| CHK-SPLAT-PROFILES | 46 profili D01 z katalogu 115 Splatów | PASS — 115 → 46 | klucz: game, settings.id, variantsheet, era, sygnatura capability (variant poza kluczem); [skrypt](checks/group-splat-profiles.py) |
+| TEST-009 | `tests/drop-splat.test.mjs` na gałęzi `fix/splat-replacement` | v7.4.0: 2 PASS / 3 FAIL; `16c817a`: 3 PASS / 2 FAIL (ADV-001 A brak paku, B odrzucony odczyt); `2ebef8e`: 5/5 PASS; pełne `npm test` 211/211 | Node, atrapy dokumentów; nie wykonuje DataModel, hooków ani zapisu serwera |
+| TEST-010 | odbiór PR-001 w Foundry V14 na kopii aktora | NOT TESTED | procedura: [reviews/foundry-acceptance-pr-001.md](reviews/foundry-acceptance-pr-001.md) |
 | TEST-006 | Foundry V14 / oba typy kart | BLOCKED | brak dostępnej instancji w tej sesji; środowisko wykonawcze ponownie niedostępne |
 | TEST-007 | dwa klienty i aktorzy tokenowi | BLOCKED | brak bieżącej próby runtime |
 | TEST-008 | prywatny prototyp ZIP | NOT TESTED | nie użyto jako źródła aktualnego działania |

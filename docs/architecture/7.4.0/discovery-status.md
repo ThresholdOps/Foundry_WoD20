@@ -11,7 +11,7 @@
 | D04 20 wymaganych scenariuszy + reset Splat | PARTIAL | execution-flows.md, discovery.json. Dowody: SCN-001–021; PROBE-001; diagram augmentacji | pełne branchy, kolejność/hooki/error i potwierdzenie istotnych scenariuszy. Otwarte: GAP-002, GAP-003, GAP-004, GAP-005 |
 | D05 Pełny odczyt v8.x i pierwsza traceability | PARTIAL (iteracja 2: miejsca zmiany) | issues-v8.md, d05-impact-update.md, discovery.json. Dowody: 32 issues / 23 komentarze (Charon); miejsca zmiany zweryfikowane dla 8 zgłoszeń; 5 nowych relacji; FND-017 | odświeżenie snapshotu; brakujące wymagania #1446/#1447/#1161/#1218. Otwarte: GAP-006, GAP-012 |
 | D06 Strategia i pierwsza rzeczywista weryfikacja | PARTIAL | testing.md, checks/reproduce-splat-replacement.mjs. Dowody: 191 logic PASS; 7 static PASS; PROBE-001 functional FAIL | odpowiedni pełny zestaw i runtime/multi-client/migracja z zapisanym dowodem. Otwarte: GAP-003, GAP-004, GAP-009 |
-| D07 Development Roadmap i Candidate PR Backlog | DRAFT v1 (iteracja 2) | d07-roadmap.md. Dowody: PR-001–008 ocenione w 11 wymiarach; Q-01–Q-09; DEC-012–014 PROPOSED | zatwierdzenie kolejności przez Mandora; odpowiedzi Johana; ręczny odbiór Foundry dla każdego PR |
+| D07 Development Roadmap i Candidate PR Backlog | DRAFT v1.1 (po review Charona `d06e0da`) | d07-roadmap.md, reviews/moros-response.md. Dowody: PR-001–008 ocenione w 11 wymiarach; Q-01–Q-09; DEC-012–014 PROPOSED; PR-001 `2ebef8e` 5/5 PASS (Node) | zatwierdzenie kolejności przez Mandora; odpowiedzi Johana; ręczny odbiór Foundry dla każdego PR |
 
 Pełne rekordy faz z wejściami/wyjściami/kryteriami/dowodami są w discovery.json. COMPLETE D00 oznacza wykonanie inwentaryzacji i rejestru luk w zidentyfikowanym zakresie, nie ukończenie rozpoznania systemu ani odczyt każdego prywatnego archiwum.
 
@@ -21,12 +21,19 @@ Pełne rekordy faz z wejściami/wyjściami/kryteriami/dowodami są w discovery.j
 - PROBE-002: po usunięciu `ReferenceError` wymiana Splata pada na `this.actor` (FND-001, RSK-010).
 - Odczytano compendia systemu z LevelDB: 115 Splatów, 4840 odwołań UUID, 0 zerwanych (FND-005, częściowo GAP-001).
 - Savage Age zapisuje `settings.splat` spoza `CONFIG.splat` (FND-003, GAP-011, REG-015).
-- Przy instalacji wygrywa źródło z compendium, nie kopia w Splacie (FND-004).
+- Przy instalacji składnika, którego aktor nie ma, wygrywa źródło z compendium, gdy pak jest dostępny (FND-004, z kwalifikacjami po T3).
 - D01: PC wyprowadza capability z Itemów przy każdym przygotowaniu danych, legacy ma flagi ustawiane przy tworzeniu. Katalog 115 Splatów w 46 profilach (d01-capability-catalog.md).
 - FND-010–012: przygotowanie danych PC jest asynchroniczne i niezaczekane, zapisuje Itemy, a obliczenia pochodne pomija dla nie-właścicieli.
-- D02: pojemność Blood Pool, Paradox, Essence Pool i Willpower (5th) jest wyliczana i zapisywana przy każdym przygotowaniu; premia do `max` nie przetrwa (FND-014, RSK-017). Ten sam `system.id` dla różnych zasobów (FND-015).
+- D02: pojemność Blood Pool (z generacją), Paradox (przy Quintessence) i Essence Pool jest wyliczana i zapisywana przy przygotowaniu, gdy się różni; premia do `max` tych zasobów nie przetrwa. Willpower 5th wylicza `permanent`/`roll`, a `max` jest wejściem (FND-014, RSK-017; poprawione po T6 Charona). Ten sam `system.id` dla różnych zasobów (FND-015).
 - D05/D07: miejsca zmiany dla 8 zgłoszeń, martwe moduły `dialog-weapon.js` i `import-helpers.js` (FND-017), Candidate PR Backlog PR-001–008 i pytania do Johana.
 - Ograniczenie: brak dostępu do API GitHub upstream w tej sesji, snapshot v8.x nieodświeżony (GAP-012).
+
+## Iteracja 2.1 — 28 listopada 2026 (Moros, odpowiedź na review Charona `d06e0da`)
+- PR-001: ADV-001 odtworzony testem i naprawiony (`2ebef8e`): brak lub błąd paku nie przerywa już instalacji po usunięciu starego Splata. Przy okazji poprawiony `ImportFeatures` (`undefined` zamiast `false`). `npm test` 211/211 PASS (TEST-009). Foundry NOT TESTED (TEST-010).
+- Poprawione: FND-014/RSK-017/DEC-014 (Willpower), FND-003/Q-07/PR-008 (Savage), FND-004, SOT-007, GAP-014, ryzyko i odwracalność PR-001, nowe RSK-018.
+- CHK-SPLAT-REF v2 (pełny format UUID, 492 unikalne) i CHK-SPLAT-PROFILES (klucz 46 profili).
+- `discovery.json` zsynchronizowany z Markdown (fazy, testy, ryzyka, luki, REG-015, decyzje).
+- Rozstrzygnięcia punkt po punkcie: [reviews/moros-response.md](reviews/moros-response.md).
 
 ## Co zmieniło się względem v0.1
 - Odczytano i zastosowano pełny prompt D00–D07.
@@ -40,7 +47,7 @@ Pełne rekordy faz z wejściami/wyjściami/kryteriami/dowodami są w discovery.j
 Po pomyślnych próbach Node środowisko terminalowe ponownie stało się niedostępne. Zebrane wyniki pozostają ważne dla wykonanych prób. Nie ma odbioru Foundry, UI, compendiów ani wielu klientów. Trwały zapis dokumentacji jest kontynuowany przez repozytorium.
 
 ## Następny konkretny odbiór
-Iteracja 2: PR-001 przygotowany na forku (`fix/splat-replacement`, `16c817a`), czeka na ręczny odbiór w Foundry; następnie i wysłanie Q-01–Q-09 do Johana; równolegle runtime NEXT-002 (Splat w Foundry).
+Mandor: odbiór PR-001 w Foundry V14 na kopii świata według [reviews/foundry-acceptance-pr-001.md](reviews/foundry-acceptance-pr-001.md) (scenariusze A–C, `fix/splat-replacement` `2ebef8e`). Potem decyzja o Q-01–Q-09.
 
 Poprzednio (Charon):
 NEXT-001/002: pełny snapshot i kontrole wydania; następnie instalacja/wymiana/reset Splat w Foundry, z kontrolą usuwanych Itemów i anulowania. Nie rozpoczynać implementacji #941 jako skutku samego istnienia resetu.

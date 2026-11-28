@@ -42,7 +42,11 @@
         "tag/main SHA",
         "125 zgodnych blobów",
         "198 wybranych testów",
-        "PROBE-001"
+        "PROBE-001",
+        "TEST-005 206/206",
+        "PROBE-002",
+        "CHK-SPLAT-REF v2 4840/492/0",
+        "VER 14/14"
       ],
       "open": [
         "GAP-007: ZIP historyczny nieużyty jako bieżący dowód"
@@ -204,23 +208,31 @@
     },
     {
       "id": "D07",
-      "status": "NOT_STARTED",
+      "status": "DRAFT",
       "scope": "Końcowa Development Roadmap i Candidate PR Backlog",
       "inputs": [
         "domknięte D01–D06",
         "decyzje maintenera"
       ],
       "outputs": [
-        "roadmap.md zawiera kolejność rozpoznania, nie końcowy projekt"
+        "d07-roadmap.md",
+        "reviews/moros-response.md",
+        "reviews/foundry-acceptance-pr-001.md"
       ],
       "acceptance": "ocena wartości, zakresu, kosztu testów i ryzyka każdego niezależnego kandydata po domknięciu wiedzy",
       "evidence": [
-        "wstępne PKG z D05"
+        "PR-001–008 w 11 wymiarach",
+        "Q-01–Q-09",
+        "DEC-012–014 PROPOSED",
+        "PR-001 2ebef8e: TEST-009 PASS (Node)"
       ],
       "open": [
-        "DEC-004–010",
-        "bramki NEXT-001–007"
-      ]
+        "zatwierdzenie kolejności przez Mandora",
+        "TEST-010 odbiór Foundry PR-001",
+        "odpowiedzi Johana",
+        "DEC-004–010"
+      ],
+      "version": "1.1"
     }
   ],
   "components": [
@@ -2626,13 +2638,49 @@
     },
     {
       "id": "TEST-005",
-      "status": "NOT TESTED",
-      "scope": "full npm test"
+      "status": "PASS",
+      "scope": "full npm test, 12 plików *.test.mjs v7.4.0",
+      "count": "206/206",
+      "environment": "Node v22.23.5, atrapy Foundry"
     },
     {
       "id": "TEST-006",
       "status": "BLOCKED",
       "scope": "Foundry V14 UI/multi-client/migration"
+    },
+    {
+      "id": "PROBE-002",
+      "status": "FAIL",
+      "count": "0 delete",
+      "environment": "Node, łatana kopia",
+      "scope": "wymiana Splata po usunięciu ReferenceError: TypeError na this.actor (oczekiwany FAIL funkcjonalny reproduktora)"
+    },
+    {
+      "id": "CHK-SPLAT-REF",
+      "status": "PASS",
+      "count": "4840 wystąpień / 492 unikalne UUID / 0 malformed / 0 missing",
+      "environment": "analiza danych LevelDB (classic-level, z logiem)",
+      "scope": "v2: pełny format Compendium.worldofdarkness.<pak>.Item.<id>; NIE runtime"
+    },
+    {
+      "id": "CHK-SPLAT-PROFILES",
+      "status": "PASS",
+      "count": "115 → 46",
+      "environment": "analiza danych",
+      "scope": "klucz: game, settings.id, variantsheet, era, sygnatura capability"
+    },
+    {
+      "id": "TEST-009",
+      "status": "PASS",
+      "count": "5/5 (2ebef8e); 3/5 (16c817a); 2/5 (v7.4.0); npm test 211/211",
+      "environment": "Node, atrapy dokumentów",
+      "scope": "tests/drop-splat.test.mjs na fix/splat-replacement, w tym ADV-001 A/B"
+    },
+    {
+      "id": "TEST-010",
+      "status": "NOT TESTED",
+      "environment": "Foundry V14, kopia świata",
+      "scope": "odbiór PR-001: reviews/foundry-acceptance-pr-001.md"
     }
   ],
   "gaps": [
@@ -2748,6 +2796,51 @@
       "status": "OPEN",
       "basis": "Warunki są rozproszone; główne ścieżki to nie cała implementacja",
       "acceptance": "Powiązać warunki has*/id/variant z konsumentami i testami"
+    },
+    {
+      "id": "GAP-011",
+      "subject": "`settings.splat` spoza słownika (Savage Age)",
+      "phases": [
+        "D01",
+        "D03",
+        "D06"
+      ],
+      "status": "OPEN",
+      "basis": "9 Splatów z compendium ma `id` spoza `CONFIG.splat`; konsumenci porównują z nazwą linii (FND-003)",
+      "acceptance": "Pełna lista konsumentów `splat`/`game`; decyzja maintenera, czy epoka ma być kodowana w `id`; REG-015"
+    },
+    {
+      "id": "GAP-012",
+      "subject": "Aktualność snapshotu v8.x",
+      "phases": [
+        "D05"
+      ],
+      "status": "OPEN",
+      "basis": "Iteracja 2 nie miała dostępu do API GitHub upstream",
+      "acceptance": "Ponowny odczyt stron milestone i komentarzy; porównanie `updated_at` z discovery.json"
+    },
+    {
+      "id": "GAP-013",
+      "subject": "PC Creature",
+      "phases": [
+        "Spirit bez Splata w compendium / D01",
+        "D05"
+      ],
+      "status": "OPEN",
+      "basis": "Klucze są w `CONFIG.splat`, w pakach brak definicji (FND-007)",
+      "acceptance": "Ustalić z użytkownikami/maintenerem, jak budowane są takie postacie; przypisać #1218 do PC albo legacy"
+    },
+    {
+      "id": "GAP-014",
+      "subject": "Widoczny skutek asynchronicznego przygotowania danych",
+      "phases": [
+        "D01",
+        "D04",
+        "D06"
+      ],
+      "status": "OPEN",
+      "basis": "`_prepareCharacterData` i `prepareDerivedData` są `async`, a `prepareData` nie czeka na pierwsze (VERIFIED code). Że platforma Foundry też ich nie czeka, to INFERRED: core Foundry nie był czytany (FND-010)",
+      "acceptance": "Test Foundry: zmiana przewagi lub atrybutu i stan karty w tym samym renderze"
     }
   ],
   "risks": [
@@ -2822,6 +2915,78 @@
       "status": "INFERRED",
       "evidence": "tests/README i ograniczenia tej sesji",
       "mitigation": "Status wykonywania i status wiedzy muszą być oddzielne"
+    },
+    {
+      "id": "RSK-010",
+      "severity": "HIGH",
+      "subject": "Naprawa RSK-001 samego `ReferenceError` ujawni kolejny wyjątek na `this.actor`",
+      "status": "VERIFIED",
+      "evidence": "PROBE-002, `drop-helpers",
+      "mitigation": "PROBE-002, `drop-helpers.js:572`. PKG-001 obejmuje obie linie; test liczy faktyczne usunięcia"
+    },
+    {
+      "id": "RSK-011",
+      "severity": "LOW",
+      "subject": "`abilities.defaultmaxvalue` nadpisywane limitem mocy; `powers.defaultmaxvalue` nieustawiane",
+      "status": "VERIFIED (code), HYPOTHESIS (intencja)",
+      "evidence": "`drop-helpers",
+      "mitigation": "`drop-helpers.js:770`. Dziś niewidoczne (115 × 5/5/5); własne Splaty z innymi limitami"
+    },
+    {
+      "id": "RSK-012",
+      "severity": "MEDIUM",
+      "subject": "Warunki `splat == <linia>` pomijają Savage Age i inne `id` spoza słownika",
+      "status": "INFERRED",
+      "evidence": "FND-003, FND-006",
+      "mitigation": "FND-003, FND-006. Każda zmiana warunkowana linią testowana także na Garou Savage Age (REG-015)"
+    },
+    {
+      "id": "RSK-013",
+      "severity": "MEDIUM",
+      "subject": "`actor.update(duplicate(actor))` z nieaktualną tablicą `items` może nadpisać zmiany Itemów",
+      "status": "HYPOTHESIS",
+      "evidence": "FND-009, `drop-helpers",
+      "mitigation": "FND-009, `drop-helpers.js:638/819`, `:847/1009`. REG-008 z obserwacją Itemów po instalacji"
+    },
+    {
+      "id": "RSK-014",
+      "severity": "MEDIUM",
+      "subject": "Przygotowanie danych wysyła zapisy Itemów na każdym kliencie z niezgodnym `max`",
+      "status": "INFERRED",
+      "evidence": "FND-011, `wod-actor-base",
+      "mitigation": "FND-011, `wod-actor-base.js:591-593`. Testy multi-client dla zmian `max`, generacji i Essence"
+    },
+    {
+      "id": "RSK-015",
+      "severity": "MEDIUM",
+      "subject": "Observer/Limited nie liczą danych pochodnych; ich widok różni się od widoku właściciela",
+      "status": "INFERRED",
+      "evidence": "FND-012, `wod-actor-base",
+      "mitigation": "FND-012, `wod-actor-base.js:55-57`. REG-009 porównuje ruch i rany między rolami"
+    },
+    {
+      "id": "RSK-016",
+      "severity": "MEDIUM",
+      "subject": "Kilka przewag o tym samym `system.id` (`faith` ×4, `conviction` ×2) nadpisuje się w `system.advantages` hybrydy",
+      "status": "VERIFIED (data), INFERRED (skutek)",
+      "evidence": "FND-015, `wod-actor-base",
+      "mitigation": "FND-015, `wod-actor-base.js:265`. Test hybrydy z dwiema przewagami o jednym `id`"
+    },
+    {
+      "id": "RSK-017",
+      "severity": "HIGH",
+      "subject": "Premie do `max` Blood Pool (z generacją), Paradox (przy Quintessence) i Essence Pool zostaną nadpisane przez normalizację. Willpower 5th: `max` nie jest nadpisywany, `permanent` wynika z atrybutów",
+      "status": "VERIFIED (zawężone 2026-11-28)",
+      "evidence": "FND-014",
+      "mitigation": "FND-014. Projekt zmieniający pojemność tych trzech zasobów zmienia normalizację, nie samo pole; zakres #1447 według DEC-007"
+    },
+    {
+      "id": "RSK-018",
+      "severity": "HIGH",
+      "subject": "Instalacja Splata na aktorze z Splatem nie jest transakcją: usuwa stary Splat i puste Ability przed importem i zapisem. Błąd paku (ADV-001) usunięty w `2ebef8e`; odrzucenie `createEmbeddedDocuments` lub `actor.update` przez serwer nadal zostawi stan częściowy, a revert kodu nie przywraca danych",
+      "status": "VERIFIED (code, Node)",
+      "evidence": "PR-001",
+      "mitigation": "PR-001. Odbiór Foundry na kopii aktora ([reviews/foundry-acceptance-pr-001.md](reviews/foundry-acceptance-pr-001.md)). Pełna transakcyjność to osobna decyzja, nie część PR-001"
     }
   ],
   "decisions": [
@@ -2894,6 +3059,13 @@
       "subject": "Wysokie pokolenia: pojemność krwi kontra jej dozwolone zastosowania",
       "basis": "#973",
       "consequence": "Nie sprowadzać do arbitralnego max ani do uniwersalnego resource engine"
+    },
+    {
+      "id": "DEC-011",
+      "status": "OPEN",
+      "subject": "Czy Augment Attributes ma być dostępne dla Ananasi (Blood Pool zamiast Rage) i Ghoula",
+      "basis": "warunek to obecność przewagi `bloodpool` (CAP-001, d01-capability-catalog.md); decyzja zasad, nie kodu",
+      "consequence": ""
     }
   ],
   "documentation_validation": {
@@ -2909,6 +3081,16 @@
       "input_doc_commit": "8f19211439e4d5ad3c0b0fec256ff55098f609df",
       "code_baseline": "32e360a6953d41685bc605ba2cc68e9998b2f9b8",
       "document": "d00-verification.md"
+    },
+    {
+      "id": "IT-003",
+      "date": "2026-11-28",
+      "author": "Moros",
+      "input_doc_commit": "7ed2419c3eca11b7becc53acd68a753f141df8f5",
+      "review": "d06e0da (Charon, przebiegi 1 i 2)",
+      "code_baseline": "32e360a6953d41685bc605ba2cc68e9998b2f9b8",
+      "fix_commit": "2ebef8e",
+      "document": "reviews/moros-response.md"
     }
   ],
   "findings": [
@@ -2967,7 +3149,8 @@
       "not_affected": [
         "module/actor/template/pc-actor-sheet.js:993-1007 getSplat (variantsheet first)",
         "module/hooks.js:463-489"
-      ]
+      ],
+      "summary_note": "Zawężone po T2: Garou Savage (bilai, anupabael) bez makr Frenzy/Shapechange, skoku i rang Garou; Fera Savage bez list Fera i rang Fera; makra nie są różnicą Fera Savage vs modern. Runtime INFERRED"
     },
     {
       "id": "FND-004",
@@ -2978,7 +3161,8 @@
         "module/scripts/drop-helpers.js:1142-1182",
         "module/scripts/drop-helpers.js:1488-1540",
         "module/scripts/drop-helpers.js:1542-1553"
-      ]
+      ],
+      "summary_note": "Kwalifikacje po T3: pomijanie istniejących składników; brak/błąd paku rzucał wyjątek w v7.4.0 (ADV-001, naprawione 2ebef8e); ImportFeatures sprawdzał undefined zamiast false (naprawione 2ebef8e)"
     },
     {
       "id": "FND-005",
@@ -3092,13 +3276,14 @@
         "module/actor/data/wod-actor-base.js:257-284",
         "module/actor/data/wod-actor-base.js:499-575",
         "d01-capability-catalog.md"
-      ]
+      ],
+      "summary_note": "Po T5: część flag (moce, formy) nie filtruje isvisible; makra porównują settings.splat; alwaysspeciality zależy od settings.game"
     },
     {
       "id": "FND-014",
       "status": "VERIFIED",
       "basis": "code",
-      "summary": "Capacity of bloodpool, paradox, essencepool and willpower (5th) is recomputed and persisted on every preparation; manual or bonus changes to max are overwritten",
+      "summary": "Capacity (max) of bloodpool (only with bio.splatfields.generation), paradox (only with quintessence) and essencepool is recomputed and persisted when it differs; willpower 5th derives permanent/temporary/roll and only reads max",
       "evidence": [
         "module/actor/data/wod-actor-base.js:286-330",
         "module/actor/data/wod-actor-base.js:398-418",
@@ -3112,7 +3297,8 @@
       "issues": [
         973,
         1447
-      ]
+      ],
+      "revised": "2026-11-28 T6 Charona: poprzednia wersja błędnie obejmowała Willpower i pomijała warunki"
     },
     {
       "id": "FND-015",
@@ -3147,6 +3333,20 @@
       "summary": "module/dialogs/dialog-weapon.js and module/scripts/import-helpers.js are not imported anywhere",
       "evidence": [
         "module/scripts/action-helpers.js:16 imports only DialogWeaponV2"
+      ]
+    },
+    {
+      "id": "FND-018",
+      "status": "VERIFIED",
+      "basis": "code + Node test",
+      "summary": "DropSplatToActor is not transactional: after PR-001 a missing/unreadable source pack aborted installation after deleting the old Splat and value-0 Abilities (ADV-001); fixed in 2ebef8e by treating such packs as not found; server-side rejection after delete remains (RSK-018)",
+      "evidence": [
+        "module/scripts/drop-helpers.js:549-819",
+        "module/scripts/drop-helpers.js:1541-1560",
+        "tests/drop-splat.test.mjs"
+      ],
+      "risks": [
+        "RSK-018"
       ]
     }
   ],
@@ -3190,7 +3390,7 @@
     {
       "id": "SOT-007",
       "value": "PC capability",
-      "source": "visible embedded Items",
+      "source": "obecność Itemów (moce i formy bez filtra isvisible); makra dodatkowo porównują settings.splat",
       "document": "d02-resource-semantics.md"
     },
     {
@@ -3211,7 +3411,10 @@
       "id": "PR-001",
       "issues": [],
       "size": "S",
-      "decision": "Q-01"
+      "decision": "Q-01",
+      "state": "PREPARED on fork ThresholdOps fix/splat-replacement (16c817a, 2ebef8e); no upstream PR",
+      "risk": "MEDIUM: non-atomic delete→import→update; code revert does not restore actor data",
+      "acceptance": "TEST-009 PASS (Node); TEST-010 NOT TESTED"
     },
     {
       "id": "PR-002",
@@ -3264,12 +3467,39 @@
       "id": "PR-008",
       "issues": [],
       "size": "M",
-      "decision": "Q-07"
+      "decision": "Q-07",
+      "scope_note": "Garou Savage: makra, skok, rangi; Fera Savage: listy i rangi; runtime INFERRED"
     }
   ],
   "decisions_proposed": [
-    "DEC-012",
-    "DEC-013",
-    "DEC-014"
-  ]
+    {
+      "id": "DEC-012",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "DEC-013",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "DEC-014",
+      "status": "PROPOSED",
+      "note": "zawężone v1.1: tylko zasoby z normalizowanym max (bloodpool z generacją, paradox przy quintessence, essencepool); nie Willpower 5th; nie przesądza #1447 (DEC-007)"
+    }
+  ],
+  "regressions": [
+    {
+      "id": "REG-015",
+      "scenarios": [
+        "SCN-002",
+        "SCN-007",
+        "SCN-012",
+        "SCN-016"
+      ],
+      "subject": "Garou Savage Age (bilai, anupabael) i Fera Savage Age obok Werewolf/Fera modern: makra Frenzy/Shapechange, skok Glabro/Crinos, nazwy rang, listy Breed/Auspice/Tribe, kolor kości; wygląd karty jako kontrola pozytywna",
+      "findings": [
+        "FND-003"
+      ]
+    }
+  ],
+  "register_rule": "Markdown i JSON opisują te same rekordy; rekord w discovery.json jest bieżący. Zmiana statusu lub treści dopisuje pole revised z datą i przyczyną; ID nie są używane ponownie."
 }
