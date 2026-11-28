@@ -35,8 +35,8 @@ Cel: potwierdzić w prawdziwym Foundry, że wymiana Splata na `fix/splat-replace
 ## Wynik
 | Scenariusz | PASS / FAIL | Uwagi (błędy konsoli, brakujące Itemy) |
 | --- | --- | --- |
-| A — wymiana | | |
-| B — anulowanie | | |
-| C — niedostępny pak | | |
+| A — wymiana | BLOCKED / NOT RUN | 2026-11-28. Adres laboratorium odrzucił połączenie przed wejściem do świata. Wersja uruchomionego kodu i stan aktora pozostają do sprawdzenia. |
+| B — anulowanie | BLOCKED / NOT RUN | Ta sama blokada dostępu. Próba anulowania na duplikacie oczekuje na uruchomienie. |
+| C — niedostępny pak | BLOCKED / NOT RUN | Ta sama blokada dostępu. Próba instalacji z kopii Ability oczekuje na uruchomienie. |
 
 Po teście przywróć katalog systemu z kopii zapasowej. Poza zakresem tego odbioru: odrzucenie zapisu przez serwer po usunięciu (RSK-018), drugi klient, aktorzy tokenowi.
