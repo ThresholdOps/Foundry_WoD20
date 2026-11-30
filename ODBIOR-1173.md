@@ -13,7 +13,19 @@ Próba dotyczy trzech broni na tej samej karcie PC w świecie `wod20-1173-accept
 | Tylko dla broni białej i naturalnej | 4 / 4 / 6 | NOT RUN |
 | Tylko dla broni dystansowej | 6 / 6 / 4 | NOT RUN |
 
-Sesja Charona straciła połączenie z kopią przez tunel przed wykonaniem rzutów. W tej próbie liczba zebranych kart obrażeń z Foundry wynosi **0/6**.
+30 listopada 2026 tunel odpowiedział. Charon zalogował się jako GM na kopii `wod20-1173-acceptance` w Foundry 14.371. Pliki `module/settings.js`, `module/dialogs/dialog-weaponv2.js` i `module/scripts/combat-helpers.js` podawane przez serwer były zgodne z `1894e68`.
+
+O 12:38:19 CET karta PC **1173 — próba obrażeń** (`Actor.wjrbOs3OTFAAOuN2`) była otwarta. Makro przygotowało postać oraz broń i odczytało dane aktora. Nie wykonywało rzutów.
+
+| Kontrola przed pierwszym rzutem | Odczyt z Foundry |
+| --- | --- |
+| Rany i warunki | `wod.health.wounded`, kara −2, szał `false`, ignorowanie bólu `false` |
+| Ustawienia kary za rany | Broń biała i naturalna `true`, dystansowa `false` |
+| Siła używana do rzutu | `system.attributes.strength.total = 1` |
+| 1173 Miecz / 1173 Pazury | Dwa Itemy `Melee Weapon`, kolejno `isnatural = false` i `true`. Obie bronie mają obrażenia Siła + 4. |
+| 1173 Pistolet | `Ranged Weapon`, stałe 6 kości obrażeń |
+
+Przy odczytanej Sile 1 miecz i pazury dawałyby bazę 5. Podczas ustawiania Siły na 2 urwało się połączenie z przeglądarką. Końcowa wartość Siły wymaga odczytu na tej samej postaci. Dopiero przy Sile 2 wszystkie trzy pule bazowe wynoszą 6. Liczba zebranych kart czatu z rzutami obrażeń wynosi **0/6**.
 
 ## Nóż do rzucania i reguła V20
 
