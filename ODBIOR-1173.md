@@ -1,6 +1,6 @@
 # Odbiór #1173 na WoD20 7.4.0
 
-Stan z 30 listopada 2026. Charon i Moros niezależnie uzyskali **219/219 w Node** na `1894e68ee87cdddf6509587b9096d018be4c58f5`. Rodzic to `32e360a6953d41685bc605ba2cc68e9998b2f9b8`. Na rodzicu z samymi 13 nowymi testami 3 przeszły, a 10 nie przeszło. **Odbiór ustawień w istniejącym świecie Foundry 14.371 zamknięty — PASS.** Migracja utworzyła oba rekordy. Późniejszy wybór GM przetrwał przeładowanie klienta i ponowne uruchomienie świata.
+Stan z 30 listopada 2026. **PASS dla wszystkich sześciu pul obrażeń z karty PC w Foundry 14.371.** Charon i Moros niezależnie uzyskali **219/219 w Node** na `1894e68ee87cdddf6509587b9096d018be4c58f5`. Rodzic to `32e360a6953d41685bc605ba2cc68e9998b2f9b8`. Na rodzicu z samymi 13 nowymi testami 3 przeszły, a 10 nie przeszło. **Odbiór ustawień w istniejącym świecie Foundry 14.371 zamknięty — PASS.** Migracja utworzyła oba rekordy. Późniejszy wybór GM przetrwał przeładowanie klienta i ponowne uruchomienie świata.
 
 Gałąź z poprawką `feat/1173-damage-wound-penalties` i commit `1894e68` mają na GitHubie identyczną historię do tego miejsca (0 przed, 0 za). Względem bazy 7.4.0 poprawka obejmuje jeden commit i 13 plików. Raport i archiwum ZIP są na osobnej gałęzi `handoff/1173`. [Porównanie bazy z poprawką](https://github.com/ThresholdOps/Foundry_WoD20/compare/32e360a6953d41685bc605ba2cc68e9998b2f9b8...1894e68ee87cdddf6509587b9096d018be4c58f5) · [Gałąź z poprawką](https://github.com/ThresholdOps/Foundry_WoD20/tree/feat/1173-damage-wound-penalties)
 
@@ -10,8 +10,8 @@ Próba dotyczy trzech broni na tej samej karcie PC w świecie `wod20-1173-accept
 
 | Włączona kara za rany | Node na `1894e68` (miecz / pazury / broń dystansowa) | Foundry 14.371, rzut z karty |
 | --- | --- | --- |
-| Tylko dla broni białej i naturalnej | 4 / 4 / 6 | — / **4** / — |
-| Tylko dla broni dystansowej | 6 / 6 / 4 | — / **6** / — |
+| Tylko dla broni białej i naturalnej | 4 / 4 / 6 | **4 / 4 / 6** |
+| Tylko dla broni dystansowej | 6 / 6 / 4 | **6 / 6 / 4** |
 
 30 listopada 2026 tunel odpowiedział. Charon zalogował się jako GM na kopii `wod20-1173-acceptance` w Foundry 14.371. Pliki `module/settings.js`, `module/dialogs/dialog-weaponv2.js` i `module/scripts/combat-helpers.js` podawane przez serwer były zgodne z `1894e68`.
 
@@ -36,7 +36,20 @@ Charon wykonał dwa bezpośrednie rzuty obrażeń pazurami na tej samej postaci 
 | Tylko biała i naturalna | 1173 Pazury | `dbaxn0akwhMxky6T` | 3, 2, 3, 4 | **4** |
 | Tylko dystansowa | 1173 Pazury | `ZdHiIWkQOHP4vNnP` | 3, 7, 10, 2, 7, 6 | **6** |
 
-**Pokrycie wynosi 2/6.** Dla bezpośredniego rzutu wyłączono `Roll attack` i pozostawiono `Roll damage` na trzech testowych Itemach. Na karcie PC w zakładce Combat kliknięcie nazwy miecza i pistoletu nie otworzyło dialogu obrażeń. Nazwa pazurów otworzyła dialog. W wyrenderowanych wierszach wszystkie trzy nazwy miały `data-object="Damage"`, a tylko pazury miały `data-action="rollDice"`. Miecz i pistolet pozostają bez pomiaru puli. Ten wynik dotyczy ścieżki bezpośredniej na tej karcie. Po próbie przywrócono `Roll attack` trzem przedmiotom i zapisano początkowy układ kar (biała i naturalna włączona, dystansowa wyłączona).
+**Pierwszy etap dał 2/6 pomiarów.** Dla bezpośredniego rzutu wyłączono `Roll attack` i pozostawiono `Roll damage` na trzech testowych Itemach. Na karcie PC w zakładce Combat kliknięcie nazwy miecza i pistoletu nie otworzyło dialogu obrażeń. Nazwa pazurów otworzyła dialog. W wyrenderowanych wierszach wszystkie trzy nazwy miały `data-object="Damage"`, a tylko pazury miały `data-action="rollDice"`. Na tym etapie brakowało pul miecza i pistoletu. Ten wynik dotyczy ścieżki bezpośredniej na tej karcie. Po próbie przywrócono `Roll attack` trzem przedmiotom i zapisano początkowy układ kar (biała i naturalna włączona, dystansowa wyłączona).
+
+### Miecz i pistolet po trafieniu — PASS
+
+W Brave, w tym samym świecie i na tej samej postaci, Charon wykonał cztery pojedyncze ataki z zakładki Combat. Każdy trafił. Przed pierwszym atakiem wyłączył `Successes add to damage`. Po zapisaniu każdej konfiguracji sprawdził oba przełączniki kar w ponownie otwartym formularzu. Wszystkie cztery dialogi obrażeń pokazały `Attack roll bonus: 0`. Charon policzył kości na osobnych kartach `(Damage)`.
+
+| Włączona kara | Broń | ID wiadomości Foundry | Oczka na czacie | Liczba kości |
+| --- | --- | --- | --- | --- |
+| Tylko biała i naturalna | 1173 Miecz | `vFWqO55iQcuPMWOJ` | 8, 10, 6, 1 | **4** |
+| Tylko biała i naturalna | 1173 Pistolet | `ky4Yo6wIgBptfnw2` | 1, 8, 8, 5, 10, 4 | **6** |
+| Tylko dystansowa | 1173 Miecz | `E529jhuMrR5hy2Yi` | 9, 8, 1, 3, 2, 1 | **6** |
+| Tylko dystansowa | 1173 Pistolet | `LPkEMDAVlRxeP3Nq` | 3, 6, 3, 4 | **4** |
+
+Razem z dwoma bezpośrednimi rzutami pazurami daje to **6/6 PASS** dla podziału kary za rany. Po pomiarze Charon przywrócił i odczytał trzy wartości początkowe w formularzu: doliczanie sukcesów włączone, kara dla broni białej i naturalnej włączona, kara dla dystansowej wyłączona.
 
 ## Nóż do rzucania i reguła V20
 
