@@ -1,6 +1,6 @@
 # Odbiór #1173 na WoD20 7.4.0
 
-Stan z 30 listopada 2026. Charon i Moros niezależnie uzyskali **219/219 w Node** na `1894e68ee87cdddf6509587b9096d018be4c58f5`. Rodzic to `32e360a6953d41685bc605ba2cc68e9998b2f9b8`. Na rodzicu z samymi 13 nowymi testami 3 przeszły, a 10 nie przeszło. **Odbiór zapisu ustawień w działającym świecie Foundry V14 pozostaje otwarty.**
+Stan z 30 listopada 2026. Charon i Moros niezależnie uzyskali **219/219 w Node** na `1894e68ee87cdddf6509587b9096d018be4c58f5`. Rodzic to `32e360a6953d41685bc605ba2cc68e9998b2f9b8`. Na rodzicu z samymi 13 nowymi testami 3 przeszły, a 10 nie przeszło. **PASS dla migracji ustawień przy pierwszym logowaniu GM w Foundry 14.371. Trwałość późniejszego wyboru GM pozostaje do sprawdzenia.**
 
 ## Nóż do rzucania i reguła V20
 
@@ -19,18 +19,32 @@ Zastosowanie reguły opartej na Sile do tej samej puli daje 1 kość (2 + 1 − 
 
 ## Próba w istniejącym świecie V14
 
-30 listopada odpowiedziała instancja Foundry **14.371**. Jej serwowany `module/settings.js` miał identyfikator Git `43aff1910746b1e4fb02a220c3b4e4743e0dd5a4`, zgodny z bazą 7.4.0. Dla kandydata ten sam plik ma identyfikator `64fa0151f1714c54a39d53f09bbb3da8bfe4280e`. Odczyt pliku potwierdza środowisko i wersję tego pliku. Próba migracji kandydata ma status **NOT RUN**. [Kod migracji](https://github.com/ThresholdOps/Foundry_WoD20/blob/1894e68ee87cdddf6509587b9096d018be4c58f5/module/settings.js#L1-L17)
+**Świat testowy** `wod20-1173-acceptance`, Foundry **14.371**, WoD20 `1894e68ee87cdddf6509587b9096d018be4c58f5`. Codex VPS potwierdził wdrożenie tej wersji na kopii. Przed pierwszym logowaniem Charon odczytał z instancji identyfikator świata, wersję Foundry i liczbę zalogowanych użytkowników (0). Porównał też z commitem pięć plików podawanych klientowi. Zgadzały się `wod.js`, `module/settings.js`, `module/scripts/combat-helpers.js` oraz oba dialogi broni (`dialog-weapon.js`, `dialog-weaponv2.js`). [Kod migracji](https://github.com/ThresholdOps/Foundry_WoD20/blob/1894e68ee87cdddf6509587b9096d018be4c58f5/module/settings.js#L1-L17)
 
-Na odizolowanej kopii świata należy zebrać poniższe odczyty. Tabela podaje **oczekiwane** wartości dokumentów ustawień. Przy pierwszym starcie kandydata efektywny odczyt może pokazać wartość domyślną jeszcze przed zapisaniem dokumentów. Dlatego sprawdzamy także obecność dokumentu dla każdego klucza.
+| Etap i źródło | Dawna wspólna kara | Broń biała i naturalna | Broń dystansowa | Wynik |
+| --- | --- | --- | --- | --- |
+| Baza 7.4.0 na tej samej kopii. Codex VPS odczytał ustawienia po przeładowaniu klienta i ponownie z zamkniętej bazy świata (`acceptance-1173/baseline-proof.json` na VPS). | `true` | brak rekordu | brak rekordu | Stan wyjściowy |
+| Pierwsze logowanie aktywnego GM na kandydacie. Charon, 30.11.2026, 11:39:56 CET. | `true` | `true` | `true` | **PASS** |
+| Formularz WoD20 „Rolling dices rules” przed zmianą. Odczyt pól w przeglądarce. | — | zaznaczone | zaznaczone | Zgodne z rekordami |
+| Próba wyłączenia tylko kary dystansowej i zapisania formularza. Połączenie z przeglądarką przerwało się w trakcie tej czynności. | — | — | — | Brak odczytu po próbie zapisu |
+| Po odświeżeniu klienta (F5) na kandydacie | — | — | — | **NOT RUN** |
+| Po zatrzymaniu i ponownym uruchomieniu tej samej kopii świata | — | — | — | **NOT RUN** |
 
-| Etap | Dawna wspólna kara | Broń biała i naturalna | Broń dystansowa |
+### Rekordy po pierwszym logowaniu GM
+
+Makro odczytowe GM sprawdziło magazyn ustawień świata i wypisało wynik do konsoli o `2026-11-30T10:39:56.687Z`. Klient raportował `activeGM = true`. Wszystkie trzy rekordy miały własny identyfikator. Wartości zapisane zwróciło `getItem`, a wartości używane przez klienta zwróciło `game.settings.get`.
+
+| Klucz w przestrzeni `worldofdarkness` | ID dokumentu | Wartość zapisana | Wartość używana przez klienta |
 | --- | --- | --- | --- |
-| Na 7.4.0 GM włącza wspólną karę i zapisuje formularz | `true` | brak dokumentu | brak dokumentu |
-| Ta sama kopia uruchomiona na `1894e68`, po zalogowaniu aktywnego GM i zakończeniu migracji | `true` | `true` | `true` |
-| GM wyłącza tylko karę dystansową w ustawieniach kości i zapisuje formularz | `true` | `true` | `false` |
-| Po ponownym uruchomieniu tego samego świata i otwarciu formularza | `true` | `true` | `false` |
+| `usePenaltyDamage` | `PPFd2XLrwAemRkSk` | `true` | `true` |
+| `usePenaltyDamageMelee` | `09A8Vt09eivSlpTM` | `true` | `true` |
+| `usePenaltyDamageRanged` | `zEy2EduhQyeuSIt4` | `true` | `true` |
 
-Poniższy odczyt można wykonać w konsoli klienta na każdym etapie. Pole `stored` dotyczy dokumentu w świecie. Pole `effective` podaje wartość dostępną klientowi.
+### Wznowienie
+
+Na tej samej kopii można ponownie uruchomić zapisane makro **1173 — odczyt ustawień świata**. Pierwszy odczyt pokaże, czy próba zapisu zdążyła trafić do świata. Jeśli dystans nadal ma wartość `true`, GM wyłącza tylko pole „Apply wound penalties to damage with ranged weapons” w formularzu „Rolling dices rules” i zapisuje. Oczekiwany układ po zapisie, po F5 i po ponownym uruchomieniu świata to kolejno dla trzech kluczy `true / true / false`.
+
+Ten sam odczyt można porównać w konsoli klienta.
 
 ```js
 const namespace = "worldofdarkness";
@@ -40,6 +54,7 @@ console.table(["usePenaltyDamage", "usePenaltyDamageMelee", "usePenaltyDamageRan
     const doc = store.getSetting(id);
     return {
         key,
+        documentId: doc?.id ?? null,
         stored: doc ? doc.value : "brak dokumentu",
         effective: game.settings.settings.has(id) ? game.settings.get(namespace, key) : "niezarejestrowane"
     };
