@@ -2,6 +2,19 @@
 
 Stan z 30 listopada 2026. Charon i Moros niezależnie uzyskali **219/219 w Node** na `1894e68ee87cdddf6509587b9096d018be4c58f5`. Rodzic to `32e360a6953d41685bc605ba2cc68e9998b2f9b8`. Na rodzicu z samymi 13 nowymi testami 3 przeszły, a 10 nie przeszło. **Odbiór ustawień w istniejącym świecie Foundry 14.371 zamknięty — PASS.** Migracja utworzyła oba rekordy. Późniejszy wybór GM przetrwał przeładowanie klienta i ponowne uruchomienie świata.
 
+Gałąź z poprawką `feat/1173-damage-wound-penalties` i commit `1894e68` mają na GitHubie identyczną historię do tego miejsca (0 przed, 0 za). Względem bazy 7.4.0 poprawka obejmuje jeden commit i 13 plików. Raport i archiwum ZIP są na osobnej gałęzi `handoff/1173`. [Porównanie bazy z poprawką](https://github.com/ThresholdOps/Foundry_WoD20/compare/32e360a6953d41685bc605ba2cc68e9998b2f9b8...1894e68ee87cdddf6509587b9096d018be4c58f5) · [Gałąź z poprawką](https://github.com/ThresholdOps/Foundry_WoD20/tree/feat/1173-damage-wound-penalties)
+
+## Rzuty obrażeń z karty PC
+
+Próba dotyczy trzech broni na tej samej karcie PC w świecie `wod20-1173-acceptance`. Każda broń ma bazową pulę 6 kości obrażeń. PC ma karę za rany −2, bez szału i ignorowania bólu. Porównujemy liczbę kości na karcie czatu po rzucie obrażeń, przy zerowym bonusie z trafienia.
+
+| Włączona kara za rany | Node na `1894e68` (miecz / pazury / broń dystansowa) | Foundry 14.371, rzut z karty |
+| --- | --- | --- |
+| Tylko dla broni białej i naturalnej | 4 / 4 / 6 | NOT RUN |
+| Tylko dla broni dystansowej | 6 / 6 / 4 | NOT RUN |
+
+Sesja Charona straciła połączenie z kopią przez tunel przed wykonaniem rzutów. W tej próbie liczba zebranych kart obrażeń z Foundry wynosi **0/6**.
+
 ## Nóż do rzucania i reguła V20
 
 W *Vampire: The Masquerade – 20th Anniversary Edition*, na drukowanej s. 121 (strona 129 w PDF), kara za rany obejmuje obrażenia ataków opartych na Sile. Podręcznik wyłącza broń mechaniczną, za przykład podaje broń palną i pozostawia rozstrzygnięcie Narratorowi.
@@ -16,6 +29,10 @@ Charon powtórzył przykład Morosa na badanym commicie. PC miał Siłę 2 i kar
 | Tylko dla broni dystansowej | 1 |
 
 Zastosowanie reguły opartej na Sile do tej samej puli daje 1 kość (2 + 1 − 2). Oba odczyty w tabeli dotyczą opisanego Itemu testowego.
+
+Tekst do opisu PR-a dla Johana
+
+ *Wound penalties follow the weapon’s Foundry item type. Claws configured as a natural Melee Weapon use the melee setting. A thrown knife configured as a Ranged Weapon uses the ranged setting even when its damage is based on Strength.*
 
 ## Próba w istniejącym świecie V14
 
