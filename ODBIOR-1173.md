@@ -51,6 +51,20 @@ W Brave, w tym samym świecie i na tej samej postaci, Charon wykonał cztery poj
 
 Razem z dwoma bezpośrednimi rzutami pazurami daje to **6/6 PASS** dla podziału kary za rany. Po pomiarze Charon przywrócił i odczytał trzy wartości początkowe w formularzu: doliczanie sukcesów włączone, kara dla broni białej i naturalnej włączona, kara dla dystansowej wyłączona.
 
+### Kontrola regresji na oficjalnym WoD20 7.4.0
+
+30 listopada 2026 Charon powtórzył próbę otwierania dialogu na Foundry 14.371, w świecie `wod20-1173-acceptance`, na tej samej postaci (`Actor.wjrbOs3OTFAAOuN2`). Codex VPS zgłosił wdrożenie `32e360a6953d41685bc605ba2cc68e9998b2f9b8`. Przed pomiarem Charon niezależnie porównał przez HTTP `module/settings.js`, `module/dialogs/dialog-weaponv2.js` i trzy szablony `combat_{melee,ranged,natural}.hbs` z tym commitem. Wszystkie pięć plików było identycznych bajt po bajcie. Następnie odświeżył otwartą kartę Brave i ponownie otworzył postać.
+
+Na każdym z trzech przedmiotów Charon wyłączył `Roll attack` przy włączonym `Roll damage`. Po zablokowaniu karty kliknął nazwy przedmiotów w zakładce Combat. Pierwsza kolejność to miecz, pistolet, pazury. Druga to pazury, pistolet, miecz. Każde kliknięcie zaczynało się przy zamkniętym dialogu broni. Obserwacja dotyczyła otwarcia dialogu. Charon zamykał dialog pazurów bez rzutu.
+
+| Kliknięta nazwa | Otwarcia dialogu na `32e360a` | Wcześniejszy wynik na `1894e68` |
+| --- | --- | --- |
+| 1173 Miecz | 0/2 | Dialog się nie otworzył |
+| 1173 Pistolet | 0/2 | Dialog się nie otworzył |
+| 1173 Pazury | 2/2, `Roll damage 1173 Pazury` | Dialog się otworzył |
+
+**Werdykt.** Brak bezpośredniego dialogu obrażeń miecza i pistoletu na tej karcie PC występuje już w oficjalnym 7.4.0. Pazury potwierdziły działanie kliknięcia w obu przebiegach. Porównanie zamyka zastrzeżenie o regresji w #1173. Po próbie przywrócono `Roll attack` na trzech przedmiotach i zablokowano kartę. Laboratorium pozostało na oficjalnym 7.4.0.
+
 ## Nóż do rzucania i reguła V20
 
 W *Vampire: The Masquerade – 20th Anniversary Edition*, na drukowanej s. 121 (strona 129 w PDF), kara za rany obejmuje obrażenia ataków opartych na Sile. Podręcznik wyłącza broń mechaniczną, za przykład podaje broń palną i pozostawia rozstrzygnięcie Narratorowi.
