@@ -6,7 +6,7 @@ Gałąź z poprawką `feat/1173-damage-wound-penalties` i commit `1894e68` mają
 
 ## Rzuty obrażeń z karty PC
 
-Próba dotyczy trzech broni na tej samej karcie PC w świecie `wod20-1173-acceptance`. Każda broń ma bazową pulę 6 kości obrażeń. PC ma karę za rany −2, bez szału i ignorowania bólu. Porównujemy liczbę kości na karcie czatu po rzucie obrażeń, przy zerowym bonusie z trafienia.
+Próba dotyczy trzech broni na tej samej karcie PC w świecie `wod20-1173-acceptance`. Warunkiem rozpoczęcia pomiaru jest bazowa pula 6 kości dla każdej broni, kara za rany −2 oraz wyłączone szał i ignorowanie bólu. Porównujemy liczbę kości na karcie czatu po rzucie obrażeń, przy zerowym bonusie z trafienia.
 
 | Włączona kara za rany | Node na `1894e68` (miecz / pazury / broń dystansowa) | Foundry 14.371, rzut z karty |
 | --- | --- | --- |
