@@ -1,6 +1,6 @@
 # Odbiór #1173 na WoD20 7.4.0
 
-Stan z 30 listopada 2026. Charon i Moros niezależnie uzyskali **219/219 w Node** na `1894e68ee87cdddf6509587b9096d018be4c58f5`. Rodzic to `32e360a6953d41685bc605ba2cc68e9998b2f9b8`. Na rodzicu z samymi 13 nowymi testami 3 przeszły, a 10 nie przeszło. **PASS dla migracji ustawień przy pierwszym logowaniu GM w Foundry 14.371. Trwałość późniejszego wyboru GM pozostaje do sprawdzenia.**
+Stan z 30 listopada 2026. Charon i Moros niezależnie uzyskali **219/219 w Node** na `1894e68ee87cdddf6509587b9096d018be4c58f5`. Rodzic to `32e360a6953d41685bc605ba2cc68e9998b2f9b8`. Na rodzicu z samymi 13 nowymi testami 3 przeszły, a 10 nie przeszło. **Odbiór ustawień w istniejącym świecie Foundry 14.371 zamknięty — PASS.** Migracja utworzyła oba rekordy. Późniejszy wybór GM przetrwał przeładowanie klienta i ponowne uruchomienie świata.
 
 ## Nóż do rzucania i reguła V20
 
@@ -19,32 +19,34 @@ Zastosowanie reguły opartej na Sile do tej samej puli daje 1 kość (2 + 1 − 
 
 ## Próba w istniejącym świecie V14
 
-**Świat testowy** `wod20-1173-acceptance`, Foundry **14.371**, WoD20 `1894e68ee87cdddf6509587b9096d018be4c58f5`. Codex VPS potwierdził wdrożenie tej wersji na kopii. Przed pierwszym logowaniem Charon odczytał z instancji identyfikator świata, wersję Foundry i liczbę zalogowanych użytkowników (0). Porównał też z commitem pięć plików podawanych klientowi. Zgadzały się `wod.js`, `module/settings.js`, `module/scripts/combat-helpers.js` oraz oba dialogi broni (`dialog-weapon.js`, `dialog-weaponv2.js`). [Kod migracji](https://github.com/ThresholdOps/Foundry_WoD20/blob/1894e68ee87cdddf6509587b9096d018be4c58f5/module/settings.js#L1-L17)
+**Świat testowy** `wod20-1173-acceptance`, Foundry **14.371**, WoD20 `1894e68ee87cdddf6509587b9096d018be4c58f5`. Codex VPS potwierdził wdrożenie kandydata. Charon przed pierwszym logowaniem i po ponownym uruchomieniu świata porównał z commitem pięć plików podawanych klientowi. Zgadzały się `wod.js`, `module/settings.js`, `module/scripts/combat-helpers.js` i oba dialogi broni (`dialog-weapon.js`, `dialog-weaponv2.js`). [Kod migracji](https://github.com/ThresholdOps/Foundry_WoD20/blob/1894e68ee87cdddf6509587b9096d018be4c58f5/module/settings.js#L1-L17)
 
-| Etap i źródło | Dawna wspólna kara | Broń biała i naturalna | Broń dystansowa | Wynik |
+### Kolejność pomiarów
+
+Stan wyjściowy pochodzi od Codexa VPS. Pozostałe odczyty wykonał Charon jako aktywny GM 30 listopada 2026. Godziny w tabeli podano w strefie Europe/Warsaw (CET). Przy każdym odczycie wartości zapisane w dokumentach zgadzały się z wartościami używanymi przez klienta.
+
+| Etap | Dawna wspólna kara | Broń biała i naturalna | Broń dystansowa | Wynik |
 | --- | --- | --- | --- | --- |
-| Baza 7.4.0 na tej samej kopii. Codex VPS odczytał ustawienia po przeładowaniu klienta i ponownie z zamkniętej bazy świata (`acceptance-1173/baseline-proof.json` na VPS). | `true` | brak rekordu | brak rekordu | Stan wyjściowy |
-| Pierwsze logowanie aktywnego GM na kandydacie. Charon, 30.11.2026, 11:39:56 CET. | `true` | `true` | `true` | **PASS** |
-| Formularz WoD20 „Rolling dices rules” przed zmianą. Odczyt pól w przeglądarce. | — | zaznaczone | zaznaczone | Zgodne z rekordami |
-| Próba wyłączenia tylko kary dystansowej i zapisania formularza. Połączenie z przeglądarką przerwało się w trakcie tej czynności. | — | — | — | Brak odczytu po próbie zapisu |
-| Po odświeżeniu klienta (F5) na kandydacie | — | — | — | **NOT RUN** |
-| Po zatrzymaniu i ponownym uruchomieniu tej samej kopii świata | — | — | — | **NOT RUN** |
+| Baza 7.4.0 na tej samej kopii. Odczyt po odświeżeniu klienta i z zamkniętej bazy świata (`acceptance-1173/baseline-proof.json` na VPS). | `true` | brak rekordu | brak rekordu | Stan wyjściowy |
+| 11:39:56.687 · Pierwsze logowanie GM po wdrożeniu kandydata | `true` | `true` | `true` | **PASS** dla migracji |
+| 11:51:09.518 · Wznowienie po utracie połączenia podczas wcześniejszej próby zapisu | `true` | `true` | `true` | Stan zastany |
+| 11:51:50.584 · Po ponownym odznaczeniu pola dystansowego i wybraniu „Save”, jeszcze przed F5 | `true` | `true` | `false` | **PASS** dla zapisu z formularza |
+| 11:52:14.301 · Po odświeżeniu klienta (F5) | `true` | `true` | `false` | **PASS** |
+| 11:54:21.886 · Po zatrzymaniu świata, jego ponownym uruchomieniu i ponownym zalogowaniu GM | `true` | `true` | `false` | **PASS** |
 
-### Rekordy po pierwszym logowaniu GM
+Pierwsze `true` po odzyskaniu połączenia nie pozwala ustalić, co stało się z wcześniejszą próbą zapisu. Dla rozstrzygającej próby GM w formularzu „Rolling dices rules” odznaczył wyłącznie „Apply wound penalties to damage with ranged weapons”. Makro odczytało zapisane `false` jeszcze w tej samej sesji, przed przeładowaniem strony.
 
-Makro odczytowe GM sprawdziło magazyn ustawień świata i wypisało wynik do konsoli o `2026-11-30T10:39:56.687Z`. Klient raportował `activeGM = true`. Wszystkie trzy rekordy miały własny identyfikator. Wartości zapisane zwróciło `getItem`, a wartości używane przez klienta zwróciło `game.settings.get`.
+Restart świata wykonano przez „Return to Setup”. W Setup interfejs `/api/status` zwrócił `active: false`. Po „Launch World” zwrócił `active: true`, identyfikator `wod20-1173-acceptance` oraz 0 zalogowanych. Następnie GM zalogował się ponownie i odczytał rekordy. W otwartym ponownie formularzu WoD20 pole broni białej i naturalnej było zaznaczone, a pole broni dystansowej odznaczone.
 
-| Klucz w przestrzeni `worldofdarkness` | ID dokumentu | Wartość zapisana | Wartość używana przez klienta |
-| --- | --- | --- | --- |
-| `usePenaltyDamage` | `PPFd2XLrwAemRkSk` | `true` | `true` |
-| `usePenaltyDamageMelee` | `09A8Vt09eivSlpTM` | `true` | `true` |
-| `usePenaltyDamageRanged` | `zEy2EduhQyeuSIt4` | `true` | `true` |
+### Identyfikatory i metoda odczytu
 
-### Wznowienie
+| Klucz w przestrzeni `worldofdarkness` | ID przy pierwszym logowaniu i we wszystkich kolejnych odczytach |
+| --- | --- |
+| `usePenaltyDamage` | `PPFd2XLrwAemRkSk` |
+| `usePenaltyDamageMelee` | `09A8Vt09eivSlpTM` |
+| `usePenaltyDamageRanged` | `zEy2EduhQyeuSIt4` |
 
-Na tej samej kopii można ponownie uruchomić zapisane makro **1173 — odczyt ustawień świata**. Pierwszy odczyt pokaże, czy próba zapisu zdążyła trafić do świata. Jeśli dystans nadal ma wartość `true`, GM wyłącza tylko pole „Apply wound penalties to damage with ranged weapons” w formularzu „Rolling dices rules” i zapisuje. Oczekiwany układ po zapisie, po F5 i po ponownym uruchomieniu świata to kolejno dla trzech kluczy `true / true / false`.
-
-Ten sam odczyt można porównać w konsoli klienta.
+Makro **1173 — odczyt ustawień świata** zapisywało w konsoli czas UTC, wersję Foundry, świat, status aktywnego GM oraz trzy wartości z `storage.getItem`, ich ID z `storage.getSetting` i wartości z `game.settings.get`. Poniższy odczyt można powtórzyć w konsoli klienta.
 
 ```js
 const namespace = "worldofdarkness";
@@ -55,7 +57,7 @@ console.table(["usePenaltyDamage", "usePenaltyDamageMelee", "usePenaltyDamageRan
     return {
         key,
         documentId: doc?.id ?? null,
-        stored: doc ? doc.value : "brak dokumentu",
+        stored: doc ? store.getItem(id) : "brak dokumentu",
         effective: game.settings.settings.has(id) ? game.settings.get(namespace, key) : "niezarejestrowane"
     };
 }));
