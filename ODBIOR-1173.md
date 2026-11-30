@@ -10,8 +10,8 @@ Próba dotyczy trzech broni na tej samej karcie PC w świecie `wod20-1173-accept
 
 | Włączona kara za rany | Node na `1894e68` (miecz / pazury / broń dystansowa) | Foundry 14.371, rzut z karty |
 | --- | --- | --- |
-| Tylko dla broni białej i naturalnej | 4 / 4 / 6 | NOT RUN |
-| Tylko dla broni dystansowej | 6 / 6 / 4 | NOT RUN |
+| Tylko dla broni białej i naturalnej | 4 / 4 / 6 | — / **4** / — |
+| Tylko dla broni dystansowej | 6 / 6 / 4 | — / **6** / — |
 
 30 listopada 2026 tunel odpowiedział. Charon zalogował się jako GM na kopii `wod20-1173-acceptance` w Foundry 14.371. Pliki `module/settings.js`, `module/dialogs/dialog-weaponv2.js` i `module/scripts/combat-helpers.js` podawane przez serwer były zgodne z `1894e68`.
 
@@ -26,6 +26,17 @@ O 12:38:19 CET karta PC **1173 — próba obrażeń** (`Actor.wjrbOs3OTFAAOuN2`)
 | 1173 Pistolet | `Ranged Weapon`, stałe 6 kości obrażeń |
 
 Przy odczytanej Sile 1 miecz i pazury dawałyby bazę 5. Podczas ustawiania Siły na 2 urwało się połączenie z przeglądarką. Końcowa wartość Siły wymaga odczytu na tej samej postaci. Dopiero przy Sile 2 wszystkie trzy pule bazowe wynoszą 6. Liczba zebranych kart czatu z rzutami obrażeń wynosi **0/6**.
+
+### Pomiar wieczorny w Brave, 30 listopada 2026
+
+Charon wykonał dwa bezpośrednie rzuty obrażeń pazurami na tej samej postaci w Foundry 14.371. Oba dialogi pokazały `Strength (2) + 4 Lethal` i `Attack roll bonus: 0`. Karta postaci pokazała `Wound penalty: -2`. Dwie kropki Siły początkowo dawały w dialogu `Strength (1)`. Po zapisaniu na odblokowanej karcie kolejno jednej i dwóch kropek dialog pokazał Siłę 2. Kontrolnego ataku mieczem z wcześniejszego etapu nie wliczono.
+
+| Włączona kara | Broń | ID wiadomości Foundry | Oczka na czacie | Liczba kości |
+| --- | --- | --- | --- | --- |
+| Tylko biała i naturalna | 1173 Pazury | `dbaxn0akwhMxky6T` | 3, 2, 3, 4 | **4** |
+| Tylko dystansowa | 1173 Pazury | `ZdHiIWkQOHP4vNnP` | 3, 7, 10, 2, 7, 6 | **6** |
+
+**Pokrycie wynosi 2/6.** Dla bezpośredniego rzutu wyłączono `Roll attack` i pozostawiono `Roll damage` na trzech testowych Itemach. Na karcie PC w zakładce Combat kliknięcie nazwy miecza i pistoletu nie otworzyło dialogu obrażeń. Nazwa pazurów otworzyła dialog. W wyrenderowanych wierszach wszystkie trzy nazwy miały `data-object="Damage"`, a tylko pazury miały `data-action="rollDice"`. Miecz i pistolet pozostają bez pomiaru puli. Ten wynik dotyczy ścieżki bezpośredniej na tej karcie. Po próbie przywrócono `Roll attack` trzem przedmiotom i zapisano początkowy układ kar (biała i naturalna włączona, dystansowa wyłączona).
 
 ## Nóż do rzucania i reguła V20
 
