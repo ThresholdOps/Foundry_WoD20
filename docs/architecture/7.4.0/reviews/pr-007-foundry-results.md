@@ -20,3 +20,5 @@ For every row and stage, the persisted source fields and the prepared actor fiel
 **Scope.** The candidate ran inside a real Foundry client. The server continued to serve the stock installer. Full-package deployment and a physical mouse drop on a candidate sheet were not exercised.
 
 **Node.** On stock, the candidate regression test passed 5/5 and failed both asymmetric cases with actual writes of 8/5 and 6/5. On the candidate, the complete suite passed 209/209.
+
+**Independent review, 1 December 2026: READY FOR UPSTREAM.** The reviewer independently checked the Git blobs and the one-line production diff, reproduced 209/209 Node passes on the candidate and the two failures on stock, and reviewed the Foundry method and results. The reviewer did not repeat the Foundry run and considered a separate deployment and mouse test unnecessary for this change.
