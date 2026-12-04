@@ -1,6 +1,6 @@
 <div style="margin-top:10px">&nbsp;</div>
 
-{{#if (ne actor.system.settings.variant (lowercase config.sheettype.spirit))}}
+{{#if (or (ne actor.system.settings.variant (lowercase config.sheettype.spirit)) actor.flags.worldofdarkness.spiritFormTraits)}}
 
     <div class="sheet-area flex-columns">
         <div class="clearareaBox">

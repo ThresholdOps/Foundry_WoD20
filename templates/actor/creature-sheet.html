@@ -43,7 +43,7 @@
 
 				<section class="sheet-spec-body">
 
-					{{#if (ne actor.system.settings.variant 'spirit')}}
+					{{#if (or (ne actor.system.settings.variant 'spirit') actor.flags.worldofdarkness.spiritFormTraits)}}
 						<!-- Core Attributes -->
 						<div class="sheet-area flex-columns">
 							{{> "systems/worldofdarkness/templates/actor/parts/attributes.html"}} 	

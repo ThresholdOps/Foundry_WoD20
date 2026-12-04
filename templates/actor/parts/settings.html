@@ -5,7 +5,7 @@
 	<nav class="sheet-setting-tabs tabs {{#if (eq actor.system.settings.variant (lowercase config.sheettype.spirit))}}spirit{{/if}}" data-group="secondary">
 		<a class="secondHeadlineTabs thin-border-left" data-tab="attributes">{{localize "wod.attributes.attributes"}}</a>		
 		
-		{{#if (ne actor.system.settings.variant (lowercase config.sheettype.spirit))}}				
+		{{#if (or (ne actor.system.settings.variant (lowercase config.sheettype.spirit)) actor.flags.worldofdarkness.spiritFormTraits)}}
 			<a class="secondHeadlineTabs thin-border-left" data-tab="abilities">{{localize "wod.abilities.abilities"}}</a>		
 		{{/if}}
 			
@@ -13,7 +13,7 @@
 			<a class="secondHeadlineTabs thin-border-left" data-tab="power">{{localize "wod.tab.power"}}</a>				
 		{{/if}}
 
-		{{#if (ne actor.system.settings.variant (lowercase config.sheettype.spirit))}}	
+		{{#if (or (ne actor.system.settings.variant (lowercase config.sheettype.spirit)) actor.flags.worldofdarkness.spiritHealthTrack)}}
 			<a class="secondHeadlineTabs thin-border-left" data-tab="combat">{{localize 'wod.tab.combat'}}</a>
 		{{/if}}	
 							

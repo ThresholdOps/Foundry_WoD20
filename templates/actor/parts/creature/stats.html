@@ -69,7 +69,7 @@
 
 		<div class="pullright" style="width: 100%;">
 
-			{{#if (ne actor.system.settings.variant 'spirit')}}
+			{{#if (or (ne actor.system.settings.variant 'spirit') actor.flags.worldofdarkness.spiritHealthTrack)}}
 
 				{{> "systems/worldofdarkness/templates/actor/parts/stats_health.html"}}
 

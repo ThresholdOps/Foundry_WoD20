@@ -1,5 +1,6 @@
 <div style="margin-top:10px">&nbsp;</div>
 
+{{#unless (and (eq actor.type config.sheettype.creature) (eq actor.system.settings.variant "spirit"))}}
 <div class="sheet-area flex-columns">
     <div class="clearareaBox">
         <div class="headlineGroup splatFont">{{localize "wod.health.soak"}}</div>
@@ -145,6 +146,8 @@
         {{localize "wod.labels.settings.initiativeinfothree"}}
     </div>
 </div>
+
+{{/unless}}
 
 <div class="sheet-area flex-columns">
     <div class="clearareaBox">

@@ -1,5 +1,10 @@
 <div style="margin-top:10px">&nbsp;</div>
 
+{{#if (and (eq actor.type config.sheettype.creature) (eq actor.system.settings.variant "spirit"))}}
+    <label><input type="checkbox" name="flags.worldofdarkness.spiritFormTraits" {{checked actor.flags.worldofdarkness.spiritFormTraits}} {{#if locked}}disabled{{/if}}> {{localize "wod.settings.spiritFormTraits"}}</label>
+    <label><input type="checkbox" name="flags.worldofdarkness.spiritHealthTrack" {{checked actor.flags.worldofdarkness.spiritHealthTrack}} {{#if locked}}disabled{{/if}}> {{localize "wod.settings.spiritHealthTrack"}}</label>
+{{/if}}
+
 {{#if (eqAny actor.type config.sheettype.mortal config.sheettype.creature config.sheettype.changingbreed config.sheettype.changeling config.sheettype.vampire config.sheettype.wraith config.sheettype.exalted)}}
 
     <div class="sheet-area flex-columns">

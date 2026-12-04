@@ -60,3 +60,16 @@ test("other owners, unowned weapons and Spirit ranged weapons keep the standard 
         assert.deepEqual(lists.AttackAttributes.map(o => o.value), ["", "strength"]);
     }
 });
+
+test("Ooralath can use Dexterity and Brawl alongside the spirit attack pools", async () => {
+    const actor = structuredClone(spirit);
+    actor.flags = { worldofdarkness: { spiritFormTraits: true } };
+    actor.system.attributes.dexterity = { value: 3, total: 3, label: "Dexterity" };
+    actor.system.abilities = { brawl: { value: 4, label: "Brawl", altlabel: "" } };
+    const item = weapon(actor, "Melee Weapon", true);
+    Object.assign(item.system.attack, { attribute: "dexterity", ability: "brawl" });
+    const { object } = await new DialogWeaponV2(actor, item, "attack")._prepareContext();
+    assert.equal(object.attributeValue, 3);
+    assert.equal(object.abilityValue, 4);
+    assert.equal(object.attributeValue + object.abilityValue, 7);
+});
