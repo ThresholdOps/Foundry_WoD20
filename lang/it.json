@@ -83,6 +83,9 @@
 			"werewolferatext": "Werewolf sheet default era"
 		},
 		"settings": {
+			"spiritFormTraits": "Usa gli Attributi e le Abilità della forma",
+			"spiritHealthTrack": "Mostra e configura i livelli di salute del corpo",
+			"spiritKind": "Tipo di spirito",
 			"nonotuse": "Non usare",
 			"alwaysuse": "Usare sempre",
 			"usewithspeciality": "Usare con specializzazione",

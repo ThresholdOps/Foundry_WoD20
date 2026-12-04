@@ -1,7 +1,4 @@
 {
-	"wod.settings.spiritFormTraits": "Use form Attributes and Abilities",
-	"wod.settings.spiritHealthTrack": "Show and configure bodily health levels",
-	"wod.settings.spiritKind": "Spirit type",
 	"TYPES.Actor.Changeling": "Changeling the Dreaming (deprecated)",
 	"TYPES.Actor.Changing Breed": "Changing Breed (deprecated)",
 	"TYPES.Actor.Demon": "Demon the Fallen (deprecated)",
@@ -90,6 +87,9 @@
 			"werewolferatext": "Werewolf sheet default era"
 		},
 		"settings": {
+			"spiritFormTraits": "Use form Attributes and Abilities",
+			"spiritHealthTrack": "Show and configure bodily health levels",
+			"spiritKind": "Spirit type",
 			"nonotuse": "Do not use",
 			"alwaysuse": "Always use",
 			"usewithspeciality": "Use with speciality",

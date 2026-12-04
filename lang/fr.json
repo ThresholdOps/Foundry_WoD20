@@ -83,6 +83,9 @@
 			"werewolferatext": "Époque par défaut de la feuille Garou"
 		},
 		"settings": {
+			"spiritFormTraits": "Utiliser les Attributs et les Capacités de la forme",
+			"spiritHealthTrack": "Afficher et configurer les niveaux de santé du corps",
+			"spiritKind": "Type d’esprit",
 			"nonotuse": "Ne pas utiliser",
 			"alwaysuse": "Toujours utiliser",
 			"usewithspeciality": "Utiliser avec une spécialité",

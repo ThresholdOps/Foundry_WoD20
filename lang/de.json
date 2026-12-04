@@ -83,6 +83,9 @@
 			"werewolferatext": "Werwolf Standard-Ära"
 		},
 		"settings": {
+			"spiritFormTraits": "Attribute und Fähigkeiten der Gestalt verwenden",
+			"spiritHealthTrack": "Gesundheitsstufen des Körpers anzeigen und konfigurieren",
+			"spiritKind": "Geisterart",
 			"nonotuse": "Nicht verwenden",
 			"alwaysuse": "Immer verwenden",
 			"usewithspeciality": "Verwendung mit Spezialität",

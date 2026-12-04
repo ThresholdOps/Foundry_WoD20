@@ -83,6 +83,9 @@
 			"werewolferatext": "Ficha de lobisomem era padrão"
 		},
 		"settings": {
+			"spiritFormTraits": "Usar Atributos e Habilidades da forma",
+			"spiritHealthTrack": "Mostrar e configurar os níveis de Vitalidade do corpo",
+			"spiritKind": "Tipo de espírito",
 			"nonotuse": "Não usar",
 			"alwaysuse": "Sempre usar",
 			"usewithspeciality": "Usar com especialidade",

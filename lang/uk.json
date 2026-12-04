@@ -83,6 +83,9 @@
 			"werewolferatext": "Werewolf sheet default era"
 		},
 		"settings": {
+			"spiritFormTraits": "Використовувати Атрибути та Здібності форми",
+			"spiritHealthTrack": "Показувати й налаштовувати рівні здоров’я тіла",
+			"spiritKind": "Тип духа",
 			"nonotuse": "Не використовувати",
 			"alwaysuse": "Завжди використовувати",
 			"usewithspeciality": "Використовувати зі спеціалізацією",

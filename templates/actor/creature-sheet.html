@@ -67,7 +67,7 @@
 			{{!-- Combat Tab --}}
 			<div class="tab combat sheet-inner-area" data-group="primary" data-tab="combat">
 
-				{{> "systems/worldofdarkness/templates/actor/parts/combat.html"}}
+				{{> "systems/worldofdarkness/templates/actor/parts/combat.html" hideBodilyHealth=(and (eq actor.system.settings.variant "spirit") (not actor.flags.worldofdarkness.spiritHealthTrack))}}
 
 			</div>
 

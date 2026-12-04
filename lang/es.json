@@ -83,6 +83,9 @@
 			"werewolferatext": "Época por defecto para fichas de Hombre Lobo"
 		},
 		"settings": {
+			"spiritFormTraits": "Usar los Atributos y Habilidades de la forma",
+			"spiritHealthTrack": "Mostrar y configurar los niveles de Salud del cuerpo",
+			"spiritKind": "Tipo de espíritu",
 			"nonotuse": "No usar",
 			"alwaysuse": "Usar siempre",
 			"usewithspeciality": "Usar sólo en especializadas",

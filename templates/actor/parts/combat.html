@@ -40,11 +40,13 @@
                 {{> "systems/worldofdarkness/templates/actor/parts/conditions.html"}}
             </div>
 
-            <div class="pullRight combat-bottomhealth">
-                <div class="pullLeft healthBox" style="width: 100%;">
-                    {{> "systems/worldofdarkness/templates/actor/parts/stats_health.html"}}
+            {{#unless hideBodilyHealth}}
+                <div class="pullRight combat-bottomhealth">
+                    <div class="pullLeft healthBox" style="width: 100%;">
+                        {{> "systems/worldofdarkness/templates/actor/parts/stats_health.html"}}
+                    </div>
                 </div>
-            </div>
+            {{/unless}}
         </div>
     </div>
 
