@@ -1497,6 +1497,8 @@
 				"noability": "No ability",
 				"noabilityselected": "No ability selected",
 				"rollable": "Rollable",
+				"rollresult": "Roll result",
+				"powertest": "Power test",
 				"combat": "Used in combat",
 				"system": "System",
 				"clearpower": "Clear main power connection",
