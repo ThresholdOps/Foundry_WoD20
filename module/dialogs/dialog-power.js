@@ -63,6 +63,9 @@ export class Charm extends BasePower {
         super(item);
 
         this.sheettype = "spiritDialog";
+        if (Object.hasOwn(CONFIG.worldofdarkness.damageTypes, item.system.rollresult)) {
+            this.damageType = item.system.rollresult;
+        }
     }
 }
 
@@ -1151,7 +1154,13 @@ export class DialogPower extends FormApplication {
         powerRoll.systemText = this.object.system;
         powerRoll.usewillpower = this.object.useWillpower;
         
-        DiceRoller(powerRoll);
+        if (this.object.damageType) {
+            powerRoll.origin = "damage";
+            const resultLabel = CONFIG.worldofdarkness.charmRollResults[this.object.damageType];
+            powerRoll.action = `${this.object.name} (${game.i18n.localize(resultLabel)})`;
+        }
+
+        await DiceRoller(powerRoll);
     }
 
     /* clicked to close form */

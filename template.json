@@ -1642,7 +1642,8 @@
 			],
 			"game": "",
 			"arttype": "",
-			"charmtype": ""
+			"charmtype": "",
+			"rollresult": "power"
 		},
 		"Item": {
 			"templates": [

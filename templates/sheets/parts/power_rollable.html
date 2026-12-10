@@ -3,6 +3,17 @@
         <div class="headlineItem headlineBio splatFont">{{localize "wod.dice.roll"}}</div>
     </div>
 
+    {{#if (eq data.system.type "wod.types.charm")}}
+        <div class="infobox">
+            <label class="bioInformationArea floating-label-group">
+                <select class="sheet-infoValues editable" name="system.rollresult">
+                    {{selectOptions config.charmRollResults selected=data.system.rollresult localize=true}}
+                </select>
+                <span class="floating-label">{{localize "wod.dialog.power.rollresult"}}</span>
+            </label>
+        </div>
+    {{/if}}
+
     <div class="infobox clearareaBox">
 
         <div class="pullLeft" style="margin-right: 10px;">

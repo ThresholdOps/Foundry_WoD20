@@ -309,6 +309,13 @@ wod.damageTypes = {
     aggravated: "wod.health.aggravated"
 }
 
+wod.charmRollResults = {
+    power: "wod.dialog.power.powertest",
+    bashing: "wod.dialog.power.bashingdamage",
+    lethal: "wod.dialog.power.lethaldamage",
+    aggravated: "wod.dialog.power.aggravateddamage"
+}
+
 wod.woundLevels = {
     bruised: "wod.health.bruised",
     hurt: "wod.health.hurt",
