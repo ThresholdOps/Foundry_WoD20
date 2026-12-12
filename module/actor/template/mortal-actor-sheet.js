@@ -14,6 +14,13 @@ import BonusHelper from "../../scripts/bonus-helpers.js";
 import { calculateHealth } from "../../scripts/health.js";
 import * as selectbox from "../../scripts/spec-select.js";
 
+const biographyFieldsByType = {
+	Mage: ["focus.paradigm", "focus.practice", "focus.instruments"],
+	Changeling: ["threshold", "legacyseelie", "legacyunseelie"],
+	Mummy: ["rebirth"],
+	Exalted: ["intimacy", "animapowers"]
+};
+
 export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 	
 	/** @override */
@@ -59,35 +66,24 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		data.graphicsettings = ActionHelper._getGraphicSettings();
 		data.listData = SelectHelper.SetupItem(this.actor, true);
 
-		data.locked = this.locked;
+		data.locked = this.locked || !data.editable;
 		data.isCharacter = this.isCharacter;
 		data.isGM = this.isGM;		
 
 		await ItemHelper.sortActorItems(data.actor, data.config);
 
-		data.actor.system.appearance = await foundry.applications.ux.TextEditor.implementation.enrichHTML(data.actor.system.appearance, {async: true});
-		data.actor.system.background = await foundry.applications.ux.TextEditor.implementation.enrichHTML(data.actor.system.background, {async: true});
-		data.actor.system.gear = await foundry.applications.ux.TextEditor.implementation.enrichHTML(data.actor.system.gear, {async: true});
-
-		if (data.actor.type == CONFIG.worldofdarkness.sheettype.mage) {
-			data.actor.system.focus.paradigm = await foundry.applications.ux.TextEditor.implementation.enrichHTML(data.actor.system.focus.paradigm, {async: true});
-			data.actor.system.focus.practice = await foundry.applications.ux.TextEditor.implementation.enrichHTML(data.actor.system.focus.practice, {async: true});
-			data.actor.system.focus.instruments = await foundry.applications.ux.TextEditor.implementation.enrichHTML(data.actor.system.focus.instruments, {async: true});
-		}
-
-		if (data.actor.type == CONFIG.worldofdarkness.sheettype.changeling) {
-			data.actor.system.threshold = await foundry.applications.ux.TextEditor.implementation.enrichHTML(data.actor.system.threshold, {async: true});
-			data.actor.system.legacyseelie = await foundry.applications.ux.TextEditor.implementation.enrichHTML(data.actor.system.legacyseelie, {async: true});
-			data.actor.system.legacyunseelie = await foundry.applications.ux.TextEditor.implementation.enrichHTML(data.actor.system.legacyunseelie, {async: true});
-		}
-
-		if (data.actor.type == CONFIG.worldofdarkness.sheettype.mummy) {
-			data.actor.system.rebirth = await foundry.applications.ux.TextEditor.implementation.enrichHTML(data.actor.system.rebirth, {async: true});
-		}
-
-		if (data.actor.type == CONFIG.worldofdarkness.sheettype.exalted) {
-			data.actor.system.intimacy = await foundry.applications.ux.TextEditor.implementation.enrichHTML(data.actor.system.intimacy, {async: true});
-			data.actor.system.animapowers = await foundry.applications.ux.TextEditor.implementation.enrichHTML(data.actor.system.animapowers, {async: true});
+		if (data.locked) {
+			// ActorSheet V1 exposes the live Actor to both getData and ProseMirror.
+			// Keep rendered links, dice results and permission-filtered secrets in the view.
+			data.enrichedBio = {};
+			const options = {secrets: this.actor.isOwner, relativeTo: this.actor};
+			const editor = foundry.applications.ux.TextEditor.implementation;
+			const fields = ["appearance", "background", "gear", ...(biographyFieldsByType[this.actor.type] ?? [])];
+			for (const field of fields) {
+				const source = foundry.utils.getProperty(this.actor.system, field);
+				if (typeof source !== "string") continue;
+				foundry.utils.setProperty(data.enrichedBio, field, await editor.enrichHTML(source, options));
+			}
 		}
 
 		data.actor.system.listdata.health = await calculateHealth(data.actor, data.config.sheettype.mortal);
@@ -120,6 +116,18 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 
 		return data;
 	}	
+
+	/** @override */
+	_getSubmitData(updateData = {}) {
+		const data = super._getSubmitData(updateData);
+		// V1 serializes every mounted ProseMirror editor even when only the name changed.
+		for (const [field, editor] of Object.entries(this.editors)) {
+			if (editor.instance?.isDirty?.() === false && !foundry.utils.hasProperty(updateData, field)) {
+				delete data[field];
+			}
+		}
+		return data;
+	}
 
 	/** @override */
 	activateListeners(html) {
