@@ -1,0 +1,26 @@
+# wod.types.disciplinepower PC path+: {"a":7,"an":"wod.advantages.path.humanity","b":0,"bn":"","rolled":7}
+# wod.types.disciplinepower legacy path+: {"a":7,"an":"wod.advantages.path.humanity","b":0,"bn":"","rolled":7}
+# wod.types.disciplinepower PC manipulation+path: {"a":3,"an":"wod.attributes.manipulation","b":0,"rolled":3}
+# wod.types.disciplinepower legacy manipulation+path: {"a":3,"an":"wod.attributes.manipulation","b":7,"bn":"wod.advantages.path.humanity","rolled":10}
+# wod.types.disciplinepower PC selfcontrol+: {"a":4,"an":"wod.advantages.virtue.selfcontrol","b":0,"bn":"","rolled":4}
+# wod.types.disciplinepower legacy selfcontrol+: {"a":4,"an":"wod.advantages.virtue.selfcontrol","b":0,"bn":"","rolled":4}
+# wod.types.disciplinepower PC manipulation+selfcontrol: {"a":3,"an":"wod.attributes.manipulation","b":4,"bn":"wod.advantages.virtue.selfcontrol","rolled":7}
+# wod.types.disciplinepower legacy manipulation+selfcontrol: {"a":3,"an":"wod.attributes.manipulation","b":4,"bn":"wod.advantages.virtue.selfcontrol","rolled":7}
+# wod.types.combination PC path+: {"a":7,"an":"wod.advantages.path.humanity","b":0,"bn":"","rolled":7}
+# wod.types.combination legacy path+: {"a":7,"an":"wod.advantages.path.humanity","b":0,"bn":"","rolled":7}
+# wod.types.combination PC manipulation+path: {"a":3,"an":"wod.attributes.manipulation","b":0,"rolled":3}
+# wod.types.combination legacy manipulation+path: {"a":3,"an":"wod.attributes.manipulation","b":7,"bn":"wod.advantages.path.humanity","rolled":10}
+# wod.types.combination PC selfcontrol+: {"a":4,"an":"wod.advantages.virtue.selfcontrol","b":0,"bn":"","rolled":4}
+# wod.types.combination legacy selfcontrol+: {"a":4,"an":"wod.advantages.virtue.selfcontrol","b":0,"bn":"","rolled":4}
+# wod.types.combination PC manipulation+selfcontrol: {"a":3,"an":"wod.attributes.manipulation","b":4,"bn":"wod.advantages.virtue.selfcontrol","rolled":7}
+# wod.types.combination legacy manipulation+selfcontrol: {"a":3,"an":"wod.attributes.manipulation","b":4,"bn":"wod.advantages.virtue.selfcontrol","rolled":7}
+# wod.types.combination PC dice1 path=true conscience=true selfcontrol=true courage=false glory=false | dice2 path=false conscience=false selfcontrol=false courage=false glory=false
+# wod.types.combination legacy dice1 path=false conscience=false selfcontrol=false courage=false glory=false | dice2 path=false conscience=false selfcontrol=false courage=false glory=false
+# wod.types.combination bez aktora dice1 path=false conscience=false selfcontrol=false courage=false glory=false | dice2 path=false conscience=false selfcontrol=false courage=false glory=false
+# wod.types.disciplinepower PC dice1 path=true conscience=true selfcontrol=true courage=true glory=false | dice2 path=true conscience=true selfcontrol=true courage=true glory=false
+# wod.types.disciplinepower legacy dice1 path=true conscience=true selfcontrol=true courage=true glory=false | dice2 path=true conscience=true selfcontrol=true courage=true glory=false
+# wod.types.disciplinepower bez aktora dice1 path=true conscience=true selfcontrol=true courage=true glory=false | dice2 path=true conscience=true selfcontrol=true courage=true glory=false
+# gift PC dice1 glory= false dice2 glory= false
+# othertraits PC dice1 glory= true
+# gift PC glory: {"a":0,"an":"wod.advantages.glory","b":0,"bn":"","rolled":0}
+# othertrait PC glory: {"a":0,"rolled":0}
