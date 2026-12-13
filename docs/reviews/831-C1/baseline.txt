@@ -1,0 +1,16 @@
+ok 1 - dependency: all sixteen PC IDs resolve independently without mutating their Items
+ok 2 - dependency: legacy sheet maps the same physical slot differently by owner
+ok 3 - current bare keys retain explicit roll, custom Advantage, Rank and same-ID Ability
+not ok 4 - contract: an ownerless Gift offers each portable track once in both lists
+ok 5 - other power editors do not acquire Gift options
+not ok 6 - contract: PC portable tracks use the selected category in either slot
+not ok 7 - contract: four Honor pools on both actor models
+not ok 8 - contract: a compendium Honor Gift reads Gurahl's first slot, not its Succor
+not ok 9 - contract: legacy positional honor on Ratkin reads and labels Obligation
+not ok 10 - contract: changing temporary alone does not affect a real zero or positive rating
+not ok 11 - contract: explicit category retains configured useroll even beside a same-ID Ability
+not ok 12 - contract: a missing explicit track does not send a partial chat card
+not ok 13 - contract: three legacy positions resolve to their named categories in both Gift slots
+# tests 13
+# pass 4
+# fail 9
