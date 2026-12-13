@@ -17,7 +17,7 @@ Moros, 2026-12-13. Kod systemu nie był zmieniany. Raport jest przeznaczony do n
 | Źródło | Co mówi | Status |
 |---|---|---|
 | **W20: Changing Ways**, Firm Stance | Philodox, Rank 2, koszt 1 Willpower. Rzut samym **Honor**; sukcesy odejmuje się od sukcesów rzutu społecznego przeciw Philodoxowi. Dar nie działa przeciw Garou z wyższym Honor. | **Źródło pierwotne niedostępne.** Podręcznika nie ma w folderze WoDv20 na Macu „air”, a w udostępnionej mi części dysku też go nie ma. Treść znam z [wyrmfoe.com/2650/firm-stance](https://www.wyrmfoe.com/2650/firm-stance/) (bez numeru strony i bez trudności) i z `analiza-mechaniki.md` (s. 153). Status INFERRED (dwa źródła wtórne, zgodne). |
-| W20 Core, s. 245 (PDF 247) | „Temporary Renown awards have no mechanical impact until the player amasses 10 or more points in any one category.” | VERIFIED, odczyt PDF |
+| W20 Core, s. 245 (PDF 247) | temporary Renown „have no mechanical impact” do zebrania 10 punktów w kategorii, które zamieniają się na kropkę permanent | VERIFIED, odczyt PDF |
 | W20 Core, s. 142 (PDF 144) | kropki = permanent Renown rating; kwadraty = pula temporary Renown | VERIFIED |
 | W20 Core, s. 250 (PDF 252) | zyski i utrata permanent Renown, progi Rank | VERIFIED |
 | W20 Core, s. 183 (PDF 185) | Trick Shot: „adds his character's permanent Glory rating to his dice pool”; Fu Xi's Honor: za 1 Rage +1 kość do Atrybutów fizycznych na każdy punkt permanent Honor | VERIFIED |
