@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: ownerless Power sheet lists in both slots, both attribute editions
+ok 1 - ownerless Power sheet lists in both slots, both attribute editions
+  ---
+  duration_ms: 6.605353
+  type: 'test'
+  ...
+# Subtest: rollable Combination renders both named selects in the ownerless sheet dice section
+ok 2 - rollable Combination renders both named selects in the ownerless sheet dice section
+  ---
+  duration_ms: 70.225983
+  type: 'test'
+  ...
+# Subtest: single virtue and Road in either slot; mixed Road, custom label and alias
+ok 3 - single virtue and Road in either slot; mixed Road, custom label and alias
+  ---
+  duration_ms: 24.547798
+  type: 'test'
+  ...
+# Subtest: Honor alone and Glory as a separate user-supplied modifier
+ok 4 - Honor alone and Glory as a separate user-supplied modifier
+  ---
+  duration_ms: 4.029942
+  type: 'test'
+  ...
+# Subtest: persisted alias keys and actor-specific labels in English and German
+ok 5 - persisted alias keys and actor-specific labels in English and German
+  ---
+  duration_ms: 11.947335
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 204.325811

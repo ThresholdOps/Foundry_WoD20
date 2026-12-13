@@ -1,0 +1,59 @@
+[
+  {
+    "actor": "PC",
+    "splat": "werewolf",
+    "type": "gift",
+    "dice1": "honor",
+    "dice2": "wits",
+    "first": 0,
+    "second": 3,
+    "d10": 3
+  },
+  {
+    "actor": "Werewolf",
+    "type": "gift",
+    "dice1": "honor",
+    "dice2": "wits",
+    "first": 0,
+    "second": 3,
+    "d10": 3
+  },
+  {
+    "actor": "PC",
+    "splat": "hunter",
+    "type": "edgepower",
+    "dice1": "",
+    "dice2": "zeal",
+    "first": 0,
+    "second": 1,
+    "d10": 1
+  },
+  {
+    "actor": "Hunter",
+    "type": "edgepower",
+    "dice1": "",
+    "dice2": "zeal",
+    "first": 0,
+    "second": 4,
+    "d10": 4
+  },
+  {
+    "actor": "PC",
+    "splat": "vampire",
+    "type": "combination",
+    "dice1": "conscience",
+    "dice2": "",
+    "first": 4,
+    "second": 0,
+    "d10": 4
+  },
+  {
+    "actor": "Vampire",
+    "type": "combination",
+    "dice1": "conscience",
+    "dice2": "",
+    "first": 4,
+    "second": 0,
+    "d10": 4
+  }
+]

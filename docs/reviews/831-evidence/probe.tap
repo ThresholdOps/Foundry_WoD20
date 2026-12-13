@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: exact selector inventory for both editions, every shipped splat, every legacy actor and unowned Items
+ok 1 - exact selector inventory for both editions, every shipped splat, every legacy actor and unowned Items
+  ---
+  duration_ms: 538.624301
+  type: 'test'
+  ...
+# Subtest: Combination and Discipline use the same dialog; Road in slot two differs by actor model
+ok 2 - Combination and Discipline use the same dialog; Road in slot two differs by actor model
+  ---
+  duration_ms: 23.102699
+  type: 'test'
+  ...
+# Subtest: Renown with four permanent dots, visible PC Advantage and legacy renown structure
+ok 3 - Renown with four permanent dots, visible PC Advantage and legacy renown structure
+  ---
+  duration_ms: 14.727069
+  type: 'test'
+  ...
+# Subtest: Ability in slot one: a second trait can overwrite its contribution on PC
+ok 4 - Ability in slot one: a second trait can overwrite its contribution on PC
+  ---
+  duration_ms: 4.35563
+  type: 'test'
+  ...
+# Subtest: legacy flat resource in slot two is ignored; Hunter is tested on stock fc15340
+ok 5 - legacy flat resource in slot two is ignored; Hunter is tested on stock fc15340
+  ---
+  duration_ms: 16.939097
+  type: 'test'
+  ...
+# Subtest: fixed Art slots and controls across other Power dispatchers
+ok 6 - fixed Art slots and controls across other Power dispatchers
+  ---
+  duration_ms: 29.148699
+  type: 'test'
+  ...
+# Subtest: resource lookup in each slot across the shipped character models
+ok 7 - resource lookup in each slot across the shipped character models
+  ---
+  duration_ms: 599.98626
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1513.495811

@@ -1,0 +1,208 @@
+TAP version 13
+# Subtest: tests/aspect-helpers.test.mjs
+ok 1 - tests/aspect-helpers.test.mjs
+  ---
+  duration_ms: 117.462713
+  type: 'test'
+  ...
+# Subtest: tests/attribute-augmentation-helpers.test.mjs
+ok 2 - tests/attribute-augmentation-helpers.test.mjs
+  ---
+  duration_ms: 372.453402
+  type: 'test'
+  ...
+# Subtest: tests/attribute-augmentation-popup.test.mjs
+ok 3 - tests/attribute-augmentation-popup.test.mjs
+  ---
+  duration_ms: 228.72639
+  type: 'test'
+  ...
+# Subtest: tests/attribute-category-bonus.test.mjs
+ok 4 - tests/attribute-category-bonus.test.mjs
+  ---
+  duration_ms: 269.691247
+  type: 'test'
+  ...
+# Subtest: tests/bio-visibility.test.mjs
+ok 5 - tests/bio-visibility.test.mjs
+  ---
+  duration_ms: 146.180062
+  type: 'test'
+  ...
+# Subtest: tests/bonus-helpers.test.mjs
+ok 6 - tests/bonus-helpers.test.mjs
+  ---
+  duration_ms: 212.551914
+  type: 'test'
+  ...
+# Subtest: tests/combat-helpers.test.mjs
+ok 7 - tests/combat-helpers.test.mjs
+  ---
+  duration_ms: 143.713925
+  type: 'test'
+  ...
+# Subtest: tests/damage-penalty-settings.test.mjs
+ok 8 - tests/damage-penalty-settings.test.mjs
+  ---
+  duration_ms: 194.282827
+  type: 'test'
+  ...
+# Subtest: tests/dialog-generalroll.test.mjs
+ok 9 - tests/dialog-generalroll.test.mjs
+  ---
+  duration_ms: 245.614186
+  type: 'test'
+  ...
+# Subtest: tests/dice-roll.test.mjs
+ok 10 - tests/dice-roll.test.mjs
+  ---
+  duration_ms: 257.662647
+  type: 'test'
+  ...
+# Subtest: tests/drop-splat-flow.test.mjs
+ok 11 - tests/drop-splat-flow.test.mjs
+  ---
+  duration_ms: 251.994691
+  type: 'test'
+  ...
+# Subtest: tests/drop-splat-invalid-ability.test.mjs
+ok 12 - tests/drop-splat-invalid-ability.test.mjs
+  ---
+  duration_ms: 237.754574
+  type: 'test'
+  ...
+# Subtest: tests/drop-splat-limits.test.mjs
+ok 13 - tests/drop-splat-limits.test.mjs
+  ---
+  duration_ms: 196.798711
+  type: 'test'
+  ...
+# Subtest: tests/drop-splat.test.mjs
+ok 14 - tests/drop-splat.test.mjs
+  ---
+  duration_ms: 172.850443
+  type: 'test'
+  ...
+# Subtest: tests/frenzy-blood-pool-limit.test.mjs
+ok 15 - tests/frenzy-blood-pool-limit.test.mjs
+  ---
+  duration_ms: 248.062998
+  type: 'test'
+  ...
+# Subtest: tests/gift-categories.test.mjs
+ok 16 - tests/gift-categories.test.mjs
+  ---
+  duration_ms: 180.578115
+  type: 'test'
+  ...
+# Subtest: tests/health.test.mjs
+ok 17 - tests/health.test.mjs
+  ---
+  duration_ms: 236.770513
+  type: 'test'
+  ...
+# Subtest: tests/high-generation-blood-pool.test.mjs
+ok 18 - tests/high-generation-blood-pool.test.mjs
+  ---
+  duration_ms: 289.818903
+  type: 'test'
+  ...
+# Subtest: tests/item-rich-text.test.mjs
+ok 19 - tests/item-rich-text.test.mjs
+  ---
+  duration_ms: 272.315116
+  type: 'test'
+  ...
+# Subtest: tests/legacy-actor-rich-text.test.mjs
+ok 20 - tests/legacy-actor-rich-text.test.mjs
+  ---
+  duration_ms: 168.221388
+  type: 'test'
+  ...
+# Subtest: tests/mage-spell-reroll.test.mjs
+ok 21 - tests/mage-spell-reroll.test.mjs
+  ---
+  duration_ms: 337.010569
+  type: 'test'
+  ...
+# Subtest: tests/migration-version.test.mjs
+ok 22 - tests/migration-version.test.mjs
+  ---
+  duration_ms: 190.207873
+  type: 'test'
+  ...
+# Subtest: tests/movement-bonuses.test.mjs
+ok 23 - tests/movement-bonuses.test.mjs
+  ---
+  duration_ms: 273.488742
+  type: 'test'
+  ...
+# Subtest: tests/printed-ability-order.test.mjs
+ok 24 - tests/printed-ability-order.test.mjs
+  ---
+  duration_ms: 393.977449
+  type: 'test'
+  ...
+# Subtest: tests/release.test.mjs
+ok 25 - tests/release.test.mjs
+  ---
+  duration_ms: 5067.182751
+  type: 'test'
+  ...
+# Subtest: tests/soak-damage.test.mjs
+ok 26 - tests/soak-damage.test.mjs
+  ---
+  duration_ms: 339.423901
+  type: 'test'
+  ...
+# Subtest: tests/spirit-charm-damage.test.mjs
+ok 27 - tests/spirit-charm-damage.test.mjs
+  ---
+  duration_ms: 216.12288
+  type: 'test'
+  ...
+# Subtest: tests/spirit-weapon-pools.test.mjs
+ok 28 - tests/spirit-weapon-pools.test.mjs
+  ---
+  duration_ms: 184.761889
+  type: 'test'
+  ...
+# Subtest: tests/totals.test.mjs
+ok 29 - tests/totals.test.mjs
+  ---
+  duration_ms: 217.563276
+  type: 'test'
+  ...
+# Subtest: tests/weapon-attack-bonus.test.mjs
+ok 30 - tests/weapon-attack-bonus.test.mjs
+  ---
+  duration_ms: 245.904214
+  type: 'test'
+  ...
+# Subtest: tests/weapon-damage-penalties.test.mjs
+ok 31 - tests/weapon-damage-penalties.test.mjs
+  ---
+  duration_ms: 205.649945
+  type: 'test'
+  ...
+# Subtest: tests/weapon-local-bonuses.test.mjs
+ok 32 - tests/weapon-local-bonuses.test.mjs
+  ---
+  duration_ms: 307.135233
+  type: 'test'
+  ...
+# Subtest: tests/weapon-spray-single-target.test.mjs
+ok 33 - tests/weapon-spray-single-target.test.mjs
+  ---
+  duration_ms: 163.225342
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5740.35271
