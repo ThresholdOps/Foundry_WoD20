@@ -7,6 +7,8 @@ Moros, 2026-12-13. Kod systemu nie był zmieniany. Raport jest przeznaczony do n
 - materiały Codexa: `docs/831-evidence` @ `76337e7`;
 - PR #1541 (Cnoty Łowcy PC, niescalony).
 
+> **Aktualizacja 2026-12-13:** §2.4 (mechanizm PC przez #1541) wycofany na rzecz odczytu w chwili rzutu. Zob. `831-C1-renown-review-codex.md` (P-1..P-4).
+
 ## 0. Werdykt
 1. **Do rzutu wchodzi permanent Renown, nigdy temporary.**
 2. **Glory, Honor i Wisdom, a także kategorie Changing Breeds, można traktować jednolicie jako „kategorię Renown”.** Rank do tej grupy nie należy.
