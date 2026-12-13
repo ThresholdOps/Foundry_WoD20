@@ -1,13 +1,25 @@
-# #831: niezależna recenzja analizy i kontrakt etapu 831-A
+# Kontrakt implementacyjny etapu 831-A, wersja 2
 
-Moros, 2026-12-13. Bez zmian w kodzie systemu, nic nie poszło do upstreamu.
-**Baza: upstream `JohanFalt/Foundry_WoD20` main `fc15340ee24fddd1102cb1d3bc05df201f0b801c` (7.6.0).** Sprawdzone `git fetch` 2026-12-13 ok. 15:30 UTC: main nadal na fc15340. PR #1541 (#1540) nie jest scalony i nie wchodzi do bazy.
-Próba Node: `issue-831/probe-831.test.mjs` (sha256 `7c9b1e569d1ac444504418ef141efcc35a5af079ddcb1596f5a774208596483a`), wynik: `issue-831/probe-831-output-fc15340.txt`. Node 22.23.5 z atrapami Foundry z `tests/helpers`, nie Foundry.
-Podręcznik: W20 Core Rulebook (PDF z Maca „air”, odczyt tekstu `pdftotext`; strona drukowana = PDF − 2, sprawdzone na stopce strony 183).
+Moros, 2026-12-13. Kod systemu nie był zmieniany i nic nie poszło do upstreamu.
+**Baza: upstream `JohanFalt/Foundry_WoD20` main `fc15340ee24fddd1102cb1d3bc05df201f0b801c` (7.6.0).** PR #1541 nie należy do bazy.
+**Materiały Codexa:** fork `ThresholdOps/Foundry_WoD20`, gałąź `docs/831-evidence` @ `76337e7ebba49706daa8b5a68dc8ed3d25bcabe8`, katalog `docs/reviews/831-evidence/`.
+**Wersja 1:** commit `52e95726ae0878b50a73b2ce98b397d2211e94c9` na tej gałęzi. Recenzja Codexa dała werdykt REWORK dla AC-2 i T-A1.
+**Zmiany w v2:** AC-2, T-A1 i T-A3 brzmią teraz według doprecyzowań przyjętych przez Mandora 2026-12-13. Zakres §5.1 został dostosowany do AC-2. Doszły §0 (werdykty), §3.1 (Firm Stance) i §8 (próba v2). Pozostałe kryteria są bez zmian.
+**Próby Node:**
+- v1: `probe-831.test.mjs` (sha256 `7c9b1e56…483a`), na gałęzi `docs/architecture-7.4.0` @ 9b4a654, `docs/architecture/7.4.0/reviews/issue-831/`.
+- v2: §8.
 
-## 0. Werdykt dla obu raportów Codexa
+Node 22 z atrapami Foundry z `tests/helpers`. To nie jest Foundry.
 
-**Brak werdyktu: oba raporty są niedostępne.** Ani raportu Implementatora (macierz selektorów, 1738 rzutów), ani raportu Recenzenta (`diagnosis-831/analiza-mechaniki.md`) nie ma w plikach projektu, na żadnej z 15 gałęzi forka ani w folderze WoDv20. Poniższe ustalenia są niezależne. Porównanie z raportami polega na zestawieniu §1–§3 z ich wnioskami. Rozbieżność w którymkolwiek punkcie oznacza, że jedna ze stron się myli i trzeba to rozstrzygnąć próbą przed implementacją.
+## 0. Werdykt dla raportów Codexa
+
+| Raport | Werdykt | Uzasadnienie |
+|---|---|---|
+| **Implementator:** `raport.md` (macierz 128 kontekstów, 1738 rzutów), z uzupełnieniem `recenzja-831-a.md` (44 rzuty pojedynczego pola) | **PRZYJĘTY** (diagnoza i plan końcowy) | Kluczowe liczby odtworzyłem niezależnie na fc15340 (§8). Dice2 Combination ma 51 pozycji, a Discipline Power 66, w 20th i w 5th, w każdym z trzech kontekstów. Brakuje 15 pozycji: 9 Atrybutów edycji, Path i 5 wpisów Cnót. Path w dice2 na PC daje 0 (sam) albo 3 (z Wits 3/Manipulation 3), a legacy daje poprawną wartość. Pierwotną rekomendację `raport.md`, czyli bez Path w dice2 Combination, autor sam wycofał w `recenzja-831-a.md`, bo kontrakt naprawia odczyt. Wycofanie jest słuszne. Ustalenia spoza 831-A (Hekau PC 2 vs legacy 6, Art, Arcanoi) przyjmuję jako charakterystykę bazy, bez weryfikacji. |
+| **Recenzent:** `analiza-mechaniki.md` | **PRZYJĘTY z zastrzeżeniami co do źródeł** | Rozdział „bezpośredni składnik puli / premia / trudność / koszt / warunek” jest zgodny z moim §4. Granica 831-A (Path, Cnoty) jest uzasadniona przykładami: Eye of Unforgiving Heaven (sama Conscience), Moment of Grace (sama Road), Drawing Out the Beast. Zastrzeżenia: (1) Część odnośników prowadzi do kopii podręczników w serwisach bez widocznej licencji wydawcy (scribd, anyflip, pdfcoffee, studylib i inne). Strony nie są przez to wiarygodnie sprawdzalne. (2) Moment of Grace autor sprawdził tylko w opracowaniu pomocniczym, co sam przyznaje. (3) Odczyt Honor jako kropek stałych w Firm Stance to wnioskowanie z ogólnej reguły W20 (s. 250), a nie z tekstu Daru. Żaden z tych punktów nie zmienia 831-A. Dotyczą etapu Honor (§6). |
+| **Recenzja kontraktu:** `contract-review.md`, REWORK | **ZASADNA** | Słusznie wykazała lukę w v1: AC-2 wymagało tylko Path i Cnót, więc formularz bez 9 Atrybutów w dice2 przeszedłby odbiór. Pozostałe uwagi przyjmuję zgodnie z doprecyzowaniami Mandora. |
+
+Rozbieżności między raportami: brak w zakresie 831-A po wycofaniu przez Implementatora rekomendacji „bez Path w dice2”. Oba raporty zgadzają się, że Renown nie należy do 831-A.
 
 ## 1. Combination Disciplines: Path/Road i Cnoty w polach wyboru (VERIFIED, Node)
 
@@ -38,7 +50,7 @@ Podręcznik: W20 Core Rulebook (PDF z Maca „air”, odczyt tekstu `pdftotext`;
 ## 3. Renown (W20)
 
 ### 3.1 Firm Stance
-**Nie znalazłem Firm Stance w W20 Core Rulebook.** Brak w tekście całego PDF-u (556 stron, wyszukiwanie „firm stance”, a osobno „firm” i „stance”). Brak też w paczkach systemu 7.6.0 (wszystkie `packs/*`). Źródło tego Daru jest dla mnie nieznane (UNKNOWN). Możliwe, że pochodzi z dodatku, którego nie ma w folderze WoDv20. Bez źródła nie rozstrzygam, czy używa Renown jako puli.
+Według Mandora i `analiza-mechaniki.md` Dar pochodzi z **W20: Changing Ways**, s. 153 (Philodox). Philodox wydaje Willpower i rzuca **samym Honor**. Tego dodatku nie mam w folderze WoDv20, więc nie czytałem źródła pierwotnego. Status: INFERRED z dwóch źródeł wtórnych (wyrmfoe.com, raport Recenzenta). Mandor zlecił weryfikację w źródle pierwotnym później. **W W20 Core Dar nie występuje**, co potwierdza mój odczyt z v1.
 
 ### 3.2 Jak W20 Core używa Renown (VERIFIED odczytem PDF)
 | Miejsce | Użycie | Klasa |
@@ -49,10 +61,13 @@ Podręcznik: W20 Core Rulebook (PDF z Maca „air”, odczyt tekstu `pdftotext`;
 | s. 142, 250 (wg Mandora) | wartości stałe i tymczasowe Renown, ranga | dane, nie pula |
 | s. 277, 282, 373-377 | zyski i straty tymczasowego Renown, Bany totemów | **zmiana zasobu**, nie rzut |
 
-Wyszukiwanie wzorców „roll Glory/Honor/Wisdom”, „X + Glory”, „Glory + X”, „Renown roll” nie zwróciło żadnej puli, w której Renown byłby samodzielnym składnikiem (INFERRED: tekst z dwukolumnowego PDF-u, wzorce mogły przeoczyć sformułowania nietypowe).
+W samym W20 Core wyszukiwanie wzorców „roll Glory/Honor/Wisdom”, „X + Glory”, „Glory + X”, „Renown roll” nie zwróciło żadnej puli, w której Renown byłby samodzielnym składnikiem (INFERRED: tekst z dwukolumnowego PDF-u, wzorce mogły przeoczyć sformułowania nietypowe).
 
 ### 3.3 Rozstrzygnięcie
-**Honor, Glory i Wisdom nie powinny trafić do 831-A jako samodzielne składniki pul.** W W20 Core pełnią rolę premii do istniejącej puli, trudności, kosztu albo warunku, a nie składnika „Atrybut + X”. Właściwe miejsce to etap premii (#1446: kości równe wartości cechy), a nie lista dice1/dice2.
+- **Honor:** Firm Stance jest przykładem samodzielnej puli (wg źródeł wtórnych), więc Honor jako składnik dice1/dice2 Giftu ma uzasadnienie. To jest jednak **osobny etap** (§6, 831-C), poza 831-A, zgodnie z decyzją Mandora.
+- **Glory:** jest premią do istniejącej puli (Trick Shot) albo trudnością. Należy do #1446, a nie do list.
+- **Wisdom:** nie znalazłem samodzielnej puli. W materiałach Recenzenta Wisdom wyznacza zasięg (Enemy Ways). Nie trafia do list.
+- **Rank:** wyznacza budżet kości na scenę (Shining Sigils wg Recenzenta) albo stanowi warunek. Nie trafia do list.
 
 ### 3.4 Defekt poboczny (VERIFIED, Node), poza 831-A
 Na PC Glory, Honor i Wisdom **są** na liście dice1 Other Trait (`power-roll.js:94-99` dokleja wszystkie widoczne Zalety), ale rzut daje **0** kości przy dowolnej ocenie. Paczka ma `useroll=false` i `roll: 0`, a nic tego nie przelicza. To ten sam mechanizm co #1540, którego poprawka (#1541) obejmuje tylko Cnoty Łowcy. Rekomendacja: osobne zgłoszenie po scaleniu #1541 (decyzja Mandora). Tego nie poprawiać w 831-A.
@@ -67,17 +82,17 @@ Na PC Glory, Honor i Wisdom **są** na liście dice1 Other Trait (`power-roll.js
 | Koszt | wydanie zasobu (Rage, Willpower, krew) | nie ma ogólnego mechanizmu | poza #831 |
 | Warunek użycia | minimalna ranga, Renown, okoliczność | nie ma | poza #831 |
 
-## 5. Kontrakt implementacyjny 831-A (ZAMKNIĘTY)
+## 5. Kontrakt implementacyjny 831-A, v2 (ZAMKNIĘTY)
 
 ### 5.1 Zakres
-1. `power-roll.js`: `wod.types.combination` dostaje w dice1 i dice2 te same opcje Path i Cnót co `wod.types.disciplinepower`, niezależnie od aktora (PC, legacy, bez aktora).
-2. `dialog-power.js`: `dice2 == "path"` na PC czyta Path tak jak `_handleDice1PathPC` (wartość `system.roll`, etykieta `system.label`). Legacy bez zmian.
+1. `module/scripts/select/power-roll.js`: dopisać `wod.types.combination` do dwóch **istniejących** warunków rodziny Discipline Power (dice1 l. 159, dice2 l. 242). Nie powielać tablic opcji i nie zmieniać warunków innych typów. Skutek: dice1 Combination dostaje Path i Cnoty, a dice2 dostaje 9 Atrybutów wybranej edycji, Path i Cnoty. Obie listy Combination są wtedy identyczne z listami Discipline Power w tym samym kontekście.
+2. `module/dialogs/dialog-power.js`: dla `dice2 == "path"` na PC czytać Path tak jak `_handleDice1PathPC`, czyli wartość z `advantages.path.system.roll` i etykietę z `advantages.path.system.label` (klucz lokalizacji albo tekst wpisany przez MG). Legacy bez zmian. Ta poprawka dotyczy także istniejących Discipline Power i generic Power z zapisanym `dice2 = "path"`. To świadoma zmiana zachowania wspólnego czytnika. Selektory tych typów się nie zmieniają.
 
-**Poza zakresem:** Renown w jakiejkolwiek formie; Cnoty Łowcy (#1540/#1541); Other Trait i jego `roll` (§3.4); aliasy Conviction/Instinct (§6, 831-B); resolver cech; premie; trudność, koszt, warunki; zmiany danych paczek; migracje.
+**Poza zakresem:** Renown w jakiejkolwiek formie, także Honor; Cnoty Łowcy (#1540/#1541, osobny etap po scaleniu #1541); Other Trait i jego `roll` (§3.4); aliasy Conviction/Instinct (831-B); gałąź `label === "custom"` na PC (§6); resolver cech; premie; trudność, koszt, warunki; kosmetyka „(0) + …” przy pustym pierwszym polu; dane paczek; migracje; wiersz mocy na arkuszu PC.
 
 ### 5.2 Kryteria akceptacji
 - **AC-1:** lista dice1 dla `combination` zawiera `path`, `conscience` (Conscience i Conviction), `selfcontrol` (Self-Control i Instinct), `courage` w trzech kontekstach: Item na PC, Item na legacy, Item bez aktora.
-- **AC-2:** to samo dla dice2 we wszystkich trzech kontekstach.
+- **AC-2:** dla rzutowalnej Combination uporządkowana lista opcji dice2 (wartość, etykieta i grupa, łącznie z pustą opcją) jest w pełni zgodna z listą dice2 Discipline Power na tym samym aktorze i przy tej samej edycji Atrybutów. Obejmuje to dziewięć Atrybutów właściwych dla wybranej edycji (20th: m.in. Appearance i Perception; 5th: m.in. Composure i Resolve), Path oraz istniejące wpisy Cnót. Dotyczy PC, legacy i samodzielnego Itemu bez aktora.
 - **AC-3:** zawartość obu list dla `disciplinepower`, `power`, `edgepower`, `othertraits`, `gift`, `charm` jest identyczna jak na fc15340 (bez dodanych i usuniętych pozycji, ta sama kolejność).
 - **AC-4:** na PC, `combination` i `disciplinepower`, Manipulation 3 + Path 7 w dice2 = 10 kości, karta czatu „<etykieta Path> (7)”, tak samo jak dice1 = Path na PC.
 - **AC-5:** na legacy dice2 = Path nadal daje 10 kości i tę samą nazwę co na fc15340.
@@ -88,22 +103,29 @@ Na PC Glory, Honor i Wisdom **są** na liście dice1 Other Trait (`power-roll.js
 - **AC-10:** `npm test` = 448 + nowe, bez czerwonych.
 
 ### 5.3 Testy regresji
-- **T-A1 (AC-1, AC-2), Node:** macierz typ × kontekst × pole dla `combination`. **Pada na fc15340.**
-- **T-A2 (AC-3), Node:** zrzut list dla pozostałych typów na fc15340 jako wzorzec (snapshot), porównanie po zmianie.
-- **T-A3 (AC-4), Node:** `DialogPower` PC, `combination` i `disciplinepower`, dice2 = Path → 10 rzuconych kości, `abilityName` = etykieta Path. **Pada na fc15340 (dziś 3).**
-- **T-A4 (AC-5..AC-8), Node:** legacy dice2 = Path, dice1 = Path (PC i legacy), Cnoty w obu polach, PC bez Itemu Path. Wszystkie przechodzą przed zmianą i po niej.
+- **T-A1 (AC-1, AC-2), Node:** dla edycji Atrybutów 20th i 5th, w trzech kontekstach (Item na PC, Item na legacy, samodzielny Item bez aktora), dla dice1 i dice2: porównanie pełnych, uporządkowanych tablic opcji Combination z Discipline Power. Porównywane są wartość, etykieta, grupa i kolejność, łącznie z pustą opcją i z powtórzonymi wartościami o różnych etykietach (Conscience/Conviction, Self-Control/Instinct). Rozstrzyga kontekst bez aktora, bo na PC dynamiczne dopisywanie Zalet może maskować brak w dice1. **Pada na fc15340** (dice2: 51 zamiast 66 pozycji; dice1 bez aktora i na legacy: 11 zamiast 17).
+- **T-A2 (AC-3), Node:** zrzut list dla pozostałych typów na fc15340 jako wzorzec (snapshot), porównanie pozycji (wartość, etykieta, grupa, kolejność), a nie samych zbiorów kluczy.
+- **T-A3 (AC-4), Node:** PC, `combination` i `disciplinepower`, Manipulation 3 w dice1 i Path 7 w dice2, przez produkcyjne `DialogPower.getData()` → `_rollPower()` → `DiceRoller`. Asercje na karcie czatu utworzonej w teście (`ChatMessage.create` w atrapie): (a) wiadomość ma dokładnie 10 obiektów rzutu `1d10`, a liczba rzuconych kości wynosi 10; (b) dane karty przekazane do `templates/dialogs/roll-template.hbs` mają w `data.title` etykietę Path/Road z wartością, np. `QA Road (7)`, w dwóch wariantach etykiety PC: klucz lokalizacji i tekst wpisany przez MG. Kontrola: dice2 = sama Path daje 7 kości i tę samą etykietę. **Pada na fc15340** (dziś 3 kości i tytuł `… + undefined (0)`; sama Path daje 0).
+- **T-A4 (AC-5..AC-8), Node:** legacy dice2 = Path; dice1 = Path (PC i legacy); Cnoty w obu polach; PC bez Itemu Path. Wszystkie przechodzą przed zmianą i po niej.
 - **T-A5 (AC-9), Foundry:** ręcznie; wynik w raporcie z wersją serwowanych plików.
 
 ## 6. Kolejne etapy (osobno, bez kontraktu)
 
-- **831-B, aliasy Cnót.** Lista daje wartość `conscience` z etykietą Conviction i `selfcontrol` z etykietą Instinct. Na PC Demon (i każdym PC z Itemem `id: "conviction"`) wybór „Conviction” z listy statycznej szuka `conscience`, a obok pojawia się druga pozycja „Conviction” doklejona z `useroll` z wartością `conviction`. Do sprawdzenia w Node: która pozycja daje poprawną pulę na PC wampira na Ścieżce Oświecenia i na PC Demona.
-- **831-C, Renown jako premia do puli.** Np. Trick Shot: „+ stały Glory”. Należy do #1446 (`advantage_dice_buff` z wartością równą cesze), nie do list.
-- **831-D, resolver cech.** Jedno rozwiązywanie klucza cechy dla PC i legacy, które zastępuje rozgałęzienia `dialog-power`, `dialog-trait`, `dialog-generalroll`. Po 831-A i #1541, z testami charakteryzującymi.
-- **Otwarte, poza 831-A:** Path z etykietą `custom` na PC. `_handleDice1PathPC` czyta wtedy `advantages.path.custom` z poziomu mapy, a `AdvantageDataModel` nie ma pola `custom` (odczyt kodu). Nazwa własnej Ścieżki na PC prawdopodobnie się nie wyświetla w dice1 ani w dice2. Do sprawdzenia przed decyzją o zakresie.
-- **Poza #831:** `roll` dla Zalet z `useroll=false` w Other Trait (Renown, §3.4) jako osobne zgłoszenie; trudność, koszt i warunki mocy.
+- **831-B, aliasy Cnót.** Wartość `conscience` ma etykietę Conviction, a `selfcontrol` etykietę Instinct. Na PC z Itemem `id: "conviction"` (Demon) lista dice1 ma obok statycznego „Conviction” (`conscience`) drugą pozycję doklejoną przez `useroll` (`conviction`). Do sprawdzenia: która pozycja daje poprawną pulę.
+- **831-C, Renown.** (a) Honor jako samodzielny składnik puli Giftu (Firm Stance; najpierw weryfikacja W20 Changing Ways s. 153 w źródle pierwotnym, odczyt wartości stałej przy `useroll=false` i `roll=0` z paczki, PC i legacy `system.renown`). (b) Glory jako premia do puli (Trick Shot) w ramach #1446. Wymaga potwierdzenia zakresu przez Mandora.
+- **Cnoty Łowców:** osobny etap po scaleniu PR #1541 (decyzja Mandora 2026-12-13).
+- **831-D, resolver cech.** Jedno rozwiązywanie klucza dla PC i legacy, po 831-A i #1541.
+- **Gałąź `custom` dla Path na PC.** Próba v2: etykieta PC wpisana wprost w `system.label` (np. „QA Road”) już się wyświetla, bo `localize` zwraca tekst bez zmian. Martwa jest tylko gałąź `system.label === "custom"`, która czyta `advantages.path.custom` z poziomu mapy (`AdvantageDataModel` nie ma takiego pola). Poza 831-A.
+- **Poza #831:** `roll` dla Zalet z `useroll=false` w Other Trait (§3.4); Hekau PC (wkład Zdolności nadpisywany, wg `raport.md`); trudność, koszt i warunki mocy.
 
 ## 7. Ograniczenia
 - Wyniki z Node, nie z Foundry. Foundry dla 831-A: NOT RUN.
-- Firm Stance: źródło nieznane.
-- Odczyt W20 to wyszukiwanie w tekście, a nie lektura całości. Przy dwóch kolumnach wzorce mogą przeoczyć część zdań.
-- Raporty Codexa: niedostępne (§0).
+- Firm Stance: źródło pierwotne nieprzeczytane (§3.1).
+- Odczyt W20 Core to wyszukiwanie w tekście, a nie lektura całości.
+- Raportów Codexa nie uruchamiałem ponownie ich skryptami. Liczby z §0 sprawdziłem własną próbą (§8).
+
+## 8. Próba v2 (Moros, Node, fc15340)
+Plik `831-A-probe-v2.test.mjs` obok tego kontraktu (uruchomienie z katalogu `tests/` czystego fc15340), wynik `831-A-probe-v2-output-fc15340.txt`. Wyniki:
+- Dice2 Combination vs Discipline Power: 51 vs 66 w 20th i 5th, bez aktora, na PC i na legacy. Combination jest uporządkowanym podciągiem Discipline. Brakuje: strength, dexterity, stamina, charisma, manipulation, appearance, perception, intelligence, wits (20th) albo composure i resolve w miejsce appearance i perception (5th), dalej path oraz 5 wpisów Cnót.
+- Dice1: bez aktora i na legacy 11 vs 17 (brak path i 5 wpisów Cnót). Na PC Combination ma 4 pozycje doklejone z `useroll` w innym miejscu listy, więc listy różnią się kolejnością, a nie tylko brakami.
+- Karta czatu, Combination, Path 7, Manipulation 3: PC dice1 = Path daje 10 kości i tytuł „QA Road (7) + … (3)”; PC dice2 = Path daje 3 kości i tytuł „… (3) + undefined (0)”; PC sama Path w dice2 daje 0 kości. Legacy we wszystkich wariantach daje 10 albo 7 kości z nazwą Road.
