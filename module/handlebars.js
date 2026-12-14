@@ -1,3 +1,4 @@
+import { giftRenownComponent } from "./scripts/renown-helpers.js";
 import BonusHelper from "./scripts/bonus-helpers.js";
 import ItemHelper from "./scripts/item-helpers.js";
 import Functions from "./functions.js";
@@ -20,6 +21,10 @@ function getMeaningfulBonuses(bonuslist) {
  * This function registers over 50 Handlebars helpers for various template operations.
  */
 export const registerHandlebarsHelpers = function () {
+	Handlebars.registerHelper("giftRenownLabel", (actor, type, key, field) => {
+		const track = giftRenownComponent(actor, type, key, field);
+		return track ? game.i18n.localize(track.label) : "";
+	});
 	Handlebars.registerHelper("displayBonusValue", displayBonusValue);
 		
 	Handlebars.registerHelper("add", function (num1, num2) {

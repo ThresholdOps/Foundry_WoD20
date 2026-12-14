@@ -2057,6 +2057,8 @@
 			"save": "Guardar",
 			"reset": "Reiniciar",
 			"close": "Cerrar",
+			"missingRenown": "Falta la categoría de Renombre: {label}",
+			"savedTraitOption": "{label} (guardado, fuera de las opciones actuales)",
 			"missingdifficulty": "Debes seleccionar una dificultad",
 			"usingspeciality": "Usando especialidad",
 			"successesrolled": "Éxitos acumulados",

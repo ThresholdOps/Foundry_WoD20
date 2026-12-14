@@ -18,7 +18,7 @@
                 {{else if (and (eq item.type "Power") (eq item.system.type "wod.types.artpower"))}}
                     {{localize item.system.arttype}}
                 {{else}}
-                    {{localize (getAttributes item.system.dice1)}}
+                    {{#with (giftRenownLabel actor item.system.type item.system.dice1 "dice1")}}{{this}}{{else}}{{localize (getAttributes item.system.dice1)}}{{/with}}
                 {{/if}}
             </div>
             <div class="width-abilitybox">
@@ -27,7 +27,7 @@
                 {{else if (eq item.system.dice2 'custom')}}
                     {{getSecondaryAbility item.system.dice2 actor item.system.secondaryabilityid}}
                 {{else}}
-                    {{localize (getAbility item.system.dice2  actor)}}
+                    {{#with (giftRenownLabel actor item.system.type item.system.dice2 "dice2")}}{{this}}{{else}}{{localize (getAbility item.system.dice2  actor)}}{{/with}}
                 {{/if}}</div>
             <div class="width-smallbox centerText">
                 {{#if (eq item.system.difficulty "-1")}}

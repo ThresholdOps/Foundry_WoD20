@@ -2057,6 +2057,8 @@
 			"save": "Salva",
 			"reset": "Resetta",
 			"close": "Chiudi",
+			"missingRenown": "Categoria di Rinomanza mancante: {label}",
+			"savedTraitOption": "{label} (salvato, fuori dalle opzioni attuali)",
 			"missingdifficulty": "Seleziona la difficoltà",
 			"usingspeciality": "Usa specializzazione",
 			"successesrolled": "Successi già ottenuti",

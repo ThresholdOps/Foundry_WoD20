@@ -2057,6 +2057,8 @@
 			"save": "Sauver",
 			"reset": "Remettre à zéro",
 			"close": "Fermer",
+			"missingRenown": "Catégorie de Renom manquante : {label}",
+			"savedTraitOption": "{label} (enregistré, hors des choix actuels)",
 			"missingdifficulty": "Choisissez une difficulté",
 			"usingspeciality": "Utilise une spécialité",
 			"successesrolled": "Succès déjà lancés",

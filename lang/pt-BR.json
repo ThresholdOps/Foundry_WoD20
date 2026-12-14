@@ -2057,6 +2057,8 @@
 			"save": "Salvar",
 			"reset": "Redefinir",
 			"close": "Fechar",
+			"missingRenown": "Categoria de Renome ausente: {label}",
+			"savedTraitOption": "{label} (salvo, fora das opções atuais)",
 			"missingdifficulty": "Você precisa selecionar uma dificuldade",
 			"usingspeciality": "Está usando especialidade",
 			"successesrolled": "Sucessos já obtidos",

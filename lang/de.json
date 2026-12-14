@@ -2057,6 +2057,8 @@
 			"save": "speichern",
 			"reset": "zurücksetzen",
 			"close": "schließen",
+			"missingRenown": "Fehlender Ruhm: {label}",
+			"savedTraitOption": "{label} (gespeichert, außerhalb der aktuellen Auswahl)",
 			"missingdifficulty": "Du musst eine Schwierigkeit auswählen",
 			"usingspeciality": "Verwendet Spezialität",
 			"successesrolled": "Erfolge bereits gewürfelt",

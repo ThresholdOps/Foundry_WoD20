@@ -1,3 +1,4 @@
+import { appendGiftRenownOptions } from "../renown-helpers.js";
 /**
  * Power roll selector lists used by `templates/sheets/parts/power_rollable.html`.
  *
@@ -177,6 +178,7 @@ export function getPowerDice1List(itemData) {
     for (const advantage of advantages) {
       const id = advantage.system?.id;
       if (!id || existingValues.has(id)) continue;
+      if (type === "wod.types.gift" && id.startsWith("renown:")) continue;
 
       list.push({
         value: id,
@@ -187,7 +189,7 @@ export function getPowerDice1List(itemData) {
     }
   }
 
-  return list;
+  return appendGiftRenownOptions(list, itemData, "dice1");
 }
 
 export function getPowerDice2List(itemData) {
@@ -273,7 +275,7 @@ export function getPowerDice2List(itemData) {
 
   // keep `attrSetting` to preserve signature parity (even if not used beyond above)
   void attrSetting;
-  return list;
+  return appendGiftRenownOptions(list, itemData, "dice2");
 }
 
 

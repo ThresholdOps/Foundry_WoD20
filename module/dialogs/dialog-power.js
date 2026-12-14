@@ -1,3 +1,4 @@
+import { giftRenownComponent } from "../scripts/renown-helpers.js";
 import { DiceRoller } from "../scripts/roll-dice.js";
 import { DiceRollContainer } from "../scripts/roll-dice.js";
 
@@ -24,10 +25,10 @@ export class BasePower {
         this.dice2 = item.system["dice2"];
 
         if (typeof this.dice1 === "string" && this.dice1 !== "") {
-            this.dice1 = this.dice1.toLowerCase();
+            if (this.type !== "wod.types.gift" || !this.dice1.startsWith("renown:")) this.dice1 = this.dice1.toLowerCase();
         }
         if (typeof this.dice2 === "string" && this.dice2 !== "") {
-            this.dice2 = this.dice2.toLowerCase();
+            if (this.type !== "wod.types.gift" || !this.dice2.startsWith("renown:")) this.dice2 = this.dice2.toLowerCase();
         }
 
         this.bonus = parseInt(item.system["bonus"]);
@@ -327,13 +328,19 @@ export class DialogPower extends FormApplication {
         
         const actortype = this._getActorType();
 
-        // Handle dice1 (attribute/primary dice)
-        if ((this.actor.type == "PC") && (data.object.dice1 == "path")) {
+        const first = giftRenownComponent(this.actor, this.object.type, this.object.dice1, "dice1");
+        const second = giftRenownComponent(this.actor, this.object.type, this.object.dice2, "dice2");
+        // A prefixed key selects the Renown category even when an Ability has the same ID.
+        if (first) {
+            data.object.attributeValue = first.value ?? 0;
+            data.object.attributeName = game.i18n.localize(first.label);
+        }
+        else if ((this.actor.type == "PC") && (data.object.dice1 == "path")) {
             await this._handleDice1PathPC(data);
         }
         else if ((this.actor.type != "PC") && (data.object.dice1 == "path")) {
             this._handleDice1PathLegacy(data);
-        }                    
+        }
         else if (data.object.dice1 == "custom") {
             await this._handleDice1Custom(data, abilitySpeciality);
         }
@@ -347,6 +354,10 @@ export class DialogPower extends FormApplication {
             const abilityItem = this.actor.api.getAbility(data.object.dice1);
             if (abilityItem) {
                 this._handleDice1AbilityPC(data, actortype, abilitySpeciality);
+                if (second) {
+                    data.object.attributeName = data.object.abilityName;
+                    data.object.attributeValue = data.object.abilityValue;
+                }
             }
             else {
                 const advantage = this.actor.api.getAdvantage(data.object.dice1);
@@ -369,7 +380,11 @@ export class DialogPower extends FormApplication {
         }
 
         // Handle dice2 (ability/secondary dice)
-        if (data.object.dice2 != "") {
+        if (second) {
+            data.object.abilityValue = second.value ?? 0;
+            data.object.abilityName = game.i18n.localize(second.label);
+        }
+        else if (data.object.dice2 != "") {
             if (data.object.dice2 == "path") {
                 this._handleDice2Path(data);
             }
@@ -412,9 +427,18 @@ export class DialogPower extends FormApplication {
         // Combine specialities and apply final calculations
         data.object.specialityText = this._combineSpecialityText(data, attributeSpeciality.value, abilitySpeciality.value);
         this._handleNightmareDice(data);
-        await this._applyAbilityBuffs(data);
+        if (!second || !data.object.dice2.startsWith("renown:")) await this._applyAbilityBuffs(data);
+        if (this.object.type === "wod.types.gift") {
+            this.object.soloRenown = !this.object.dice1 && Boolean(second);
+            this.object.missingRenown = this._missingGiftRenown(first, second);
+        }
 
         return data;
+    }
+
+    _missingGiftRenown(first, second) {
+        const missing = [first, second].find(track => track?.unavailable);
+        return missing ? game.i18n.format("wod.dialog.missingRenown", {label: game.i18n.localize(missing.label)}) : "";
     }
 
     /**
@@ -1066,6 +1090,24 @@ export class DialogPower extends FormApplication {
 
         let selectedRealms = [];
 
+        if (this.object.type === "wod.types.gift") {
+            // The owner or a track may have changed since the dialog opened.
+            const first = this.object.dice1?.startsWith("renown:") && giftRenownComponent(this.actor, this.object.type, this.object.dice1, "dice1");
+            const second = this.object.dice2?.startsWith("renown:") && giftRenownComponent(this.actor, this.object.type, this.object.dice2, "dice2");
+            const missing = this._missingGiftRenown(first, second);
+            if (missing) {
+                ui.notifications.warn(missing);
+                return;
+            }
+            if (first) {
+                this.object.attributeName = game.i18n.localize(first.label);
+                this.object.attributeValue = first.value;
+            }
+            if (second) {
+                this.object.abilityName = game.i18n.localize(second.label);
+                this.object.abilityValue = second.value;
+            }
+        }
         if (!this.object.canRoll) {
             ui.notifications.warn(game.i18n.localize("wod.dialog.missingdifficulty"));
             return;
@@ -1078,7 +1120,7 @@ export class DialogPower extends FormApplication {
             await item.update(itemData);
         }
 
-        template.push(`${this.object.attributeName} (${this.object.attributeValue})`);
+        if (!this.object.soloRenown) template.push(`${this.object.attributeName} (${this.object.attributeValue})`);
 
         if (this.object.abilityName != "") {
             template.push(`${this.object.abilityName} (${this.object.abilityValue})`);

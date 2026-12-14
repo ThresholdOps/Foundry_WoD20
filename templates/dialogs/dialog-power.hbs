@@ -7,16 +7,18 @@
     <div class="dialog-area">
         <div class="infobox headline splatFont">{{localize "wod.dialog.dicepool"}}</div>
         <div class="infobox">
-            {{object.attributeName}} ({{object.attributeValue}})
+            {{#unless object.soloRenown}}{{object.attributeName}} ({{object.attributeValue}}){{/unless}}
             
             {{#if (ne object.abilityName "")}}
-                + {{object.abilityName}} ({{object.abilityValue}})
+                {{#unless object.soloRenown}}+ {{/unless}}{{object.abilityName}} ({{object.abilityValue}})
             {{/if}}
             
             {{#if (gt object.bonus 0)}} 
                 + {{object.bonus}}
             {{/if}}
         </div>
+
+        {{#if object.missingRenown}}<p role="alert">{{object.missingRenown}}</p>{{/if}}
 
         {{#if object.hasSpeciality}}
             <div class="infobox headline splatFont">{{localize "wod.labels.specialty"}}</div>

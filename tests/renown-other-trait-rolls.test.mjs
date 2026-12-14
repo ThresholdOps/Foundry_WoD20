@@ -194,7 +194,9 @@ test("both selector lists retain the upstream options, labels, order and groups"
         {type: "Changing Breed", system: {settings: {hasrage: true, hasgnosis: true}}}, null]) {
         for (const key of types) {
             const item = {actor, system: {type: "wod.types." + key}};
-            digest.update(JSON.stringify([getPowerDice1List(item), getPowerDice2List(item)]));
+            const lists = [getPowerDice1List(item), getPowerDice2List(item)];
+            const baseline = key === "gift" ? lists.map(list => list.filter(o => !o.value.startsWith("renown:"))) : lists;
+            digest.update(JSON.stringify(baseline));
         }
     }
     // Reference from upstream fc15340, including its default branch for unlisted types.

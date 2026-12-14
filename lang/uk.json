@@ -2057,6 +2057,8 @@
 			"save": "Зберегти",
 			"reset": "Скинути",
 			"close": "Закрити",
+			"missingRenown": "Відсутня категорія слави: {label}",
+			"savedTraitOption": "{label} (збережено, поза поточним списком)",
 			"missingdifficulty": "Вам потрібно вибрати складність",
 			"usingspeciality": "Використовується спеціалізація",
 			"successesrolled": "Успіхи вже викинуті",
