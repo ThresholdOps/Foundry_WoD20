@@ -699,3 +699,15 @@ test("untagged PC Gurahl categories and portable Ratkin tags use the owner's liv
         assert.equal((await cast(owner(type, "Ratkin", ratings), "", renown("obligation"))).dice, rating);
     }
 });
+
+test("an imported Gift with PC Brawl in dice1 keeps both named contributions", async () => {
+    const actor = owner("PC", "Garou", { honor: 4 });
+    actor.items.push({
+        _id: "local-brawl",
+        type: "Ability",
+        system: { id: "brawl", label: "Brawl", value: 2, settings: {} },
+    });
+    actor.api.getAdvantage("honor").system.label = "Honor";
+    const result = await cast(actor, "brawl", "renown:honor");
+    assert.deepEqual(result, { dice: 6, title: "Brawl (2) + Honor (4)" });
+});
