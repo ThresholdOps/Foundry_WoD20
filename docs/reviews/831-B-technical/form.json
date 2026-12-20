@@ -1,0 +1,72 @@
+[
+  {
+    "key": "system.dice1",
+    "label": "Conscience",
+    "saved": "conscience",
+    "reopened": "Conviction"
+  },
+  {
+    "key": "system.dice1",
+    "label": "Conviction",
+    "saved": "conscience",
+    "reopened": "Conviction"
+  },
+  {
+    "key": "system.dice1",
+    "label": "Self-Control",
+    "saved": "selfcontrol",
+    "reopened": "Instinct"
+  },
+  {
+    "key": "system.dice1",
+    "label": "Instinct",
+    "saved": "selfcontrol",
+    "reopened": "Instinct"
+  },
+  {
+    "key": "system.dice1",
+    "label": "Courage",
+    "saved": "courage",
+    "reopened": "Courage"
+  },
+  {
+    "key": "system.dice1",
+    "unoffered": "conviction",
+    "submitted": ""
+  },
+  {
+    "key": "system.dice2",
+    "label": "Conscience",
+    "saved": "conscience",
+    "reopened": "Conviction"
+  },
+  {
+    "key": "system.dice2",
+    "label": "Conviction",
+    "saved": "conscience",
+    "reopened": "Conviction"
+  },
+  {
+    "key": "system.dice2",
+    "label": "Self-Control",
+    "saved": "selfcontrol",
+    "reopened": "Instinct"
+  },
+  {
+    "key": "system.dice2",
+    "label": "Instinct",
+    "saved": "selfcontrol",
+    "reopened": "Instinct"
+  },
+  {
+    "key": "system.dice2",
+    "label": "Courage",
+    "saved": "courage",
+    "reopened": "Courage"
+  },
+  {
+    "key": "system.dice2",
+    "unoffered": "conviction",
+    "submitted": ""
+  }
+]

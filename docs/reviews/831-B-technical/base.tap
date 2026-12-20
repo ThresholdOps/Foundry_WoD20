@@ -1,0 +1,178 @@
+TAP version 13
+# Subtest: selector matrix from the published splats and independent legacy Virtue and Path flags
+ok 1 - selector matrix from the published splats and independent legacy Virtue and Path flags
+  ---
+  duration_ms: 576.908726
+  type: 'test'
+  ...
+# Subtest: Vampire Humanity
+ok 2 - Vampire Humanity
+  ---
+  duration_ms: 83.855132
+  type: 'test'
+  ...
+# Subtest: Vampire Road
+ok 3 - Vampire Road
+  ---
+  duration_ms: 12.767743
+  type: 'test'
+  ...
+# Subtest: Road second virtue
+ok 4 - Road second virtue
+  ---
+  duration_ms: 5.8921
+  type: 'test'
+  ...
+# Subtest: Humanity second virtue
+ok 5 - Humanity second virtue
+  ---
+  duration_ms: 4.29123
+  type: 'test'
+  ...
+# Subtest: legacy second virtue
+ok 6 - legacy second virtue
+  ---
+  duration_ms: 4.647349
+  type: 'test'
+  ...
+# Subtest: legacy first virtue
+ok 7 - legacy first virtue
+  ---
+  duration_ms: 3.915473
+  type: 'test'
+  ...
+# Subtest: control Courage
+ok 8 - control Courage
+  ---
+  duration_ms: 4.207328
+  type: 'test'
+  ...
+# Subtest: legacy Courage
+ok 9 - legacy Courage
+  ---
+  duration_ms: 4.571354
+  type: 'test'
+  ...
+# Subtest: literal missing
+ok 10 - literal missing
+  ---
+  duration_ms: 4.177573
+  type: 'test'
+  ...
+# Subtest: literal missing Instinct
+ok 11 - literal missing Instinct
+  ---
+  duration_ms: 4.557511
+  type: 'test'
+  ...
+# Subtest: zero present
+ok 12 - zero present
+  ---
+  duration_ms: 4.483467
+  type: 'test'
+  ...
+# Subtest: Demon first slot
+ok 13 - Demon first slot
+  ---
+  duration_ms: 4.158759
+  type: 'test'
+  ...
+# Subtest: Demon independent virtue
+ok 14 - Demon independent virtue
+  ---
+  duration_ms: 4.179926
+  type: 'test'
+  ...
+# Subtest: legacy Demon second slot
+ok 15 - legacy Demon second slot
+  ---
+  duration_ms: 6.831018
+  type: 'test'
+  ...
+# Subtest: legacy Demon literal missing
+ok 16 - legacy Demon literal missing
+  ---
+  duration_ms: 3.668905
+  type: 'test'
+  ...
+# Subtest: Hunter resource
+ok 17 - Hunter resource
+  ---
+  duration_ms: 3.543002
+  type: 'test'
+  ...
+# Subtest: hidden and useroll off
+ok 18 - hidden and useroll off
+  ---
+  duration_ms: 3.682941
+  type: 'test'
+  ...
+# Subtest: custom other group first
+ok 19 - custom other group first
+  ---
+  duration_ms: 5.116842
+  type: 'test'
+  ...
+# Subtest: custom other group last
+ok 20 - custom other group last
+  ---
+  duration_ms: 3.877005
+  type: 'test'
+  ...
+# Subtest: Ability shadows Advantage
+ok 21 - Ability shadows Advantage
+  ---
+  duration_ms: 4.486041
+  type: 'test'
+  ...
+# Subtest: Ability document ID shadows Advantage
+ok 22 - Ability document ID shadows Advantage
+  ---
+  duration_ms: 3.740806
+  type: 'test'
+  ...
+# Subtest: same saved Combination across recipient and road edits
+ok 23 - same saved Combination across recipient and road edits
+  ---
+  duration_ms: 4.87121
+  type: 'test'
+  ...
+# Subtest: Path in both slots and legacy Hunter independent resource
+ok 24 - Path in both slots and legacy Hunter independent resource
+  ---
+  duration_ms: 5.755234
+  type: 'test'
+  ...
+# Subtest: Advantage calculation uses its configured roll
+ok 25 - Advantage calculation uses its configured roll
+  ---
+  duration_ms: 2.073381
+  type: 'test'
+  ...
+# Subtest: shipped Demon selector ambiguity; hidden and renamed PC traits
+ok 26 - shipped Demon selector ambiguity; hidden and renamed PC traits
+  ---
+  duration_ms: 1.241217
+  type: 'test'
+  ...
+# Subtest: real legacy preparation supplies the permanent rating and preserves actor labels
+ok 27 - real legacy preparation supplies the permanent rating and preserves actor labels
+  ---
+  duration_ms: 12.642401
+  type: 'test'
+  ...
+# Subtest: compendium drop keeps both fields; recipients roll their own values
+ok 28 - compendium drop keeps both fields; recipients roll their own values
+  ---
+  duration_ms: 5.750708
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1017.514018

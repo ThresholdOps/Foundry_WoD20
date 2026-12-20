@@ -1,0 +1,1586 @@
+[
+  {
+    "fixture": "Vampire Humanity",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 2,
+    "title": "Conscience (2)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Vampire Humanity",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 5,
+    "title": "Wits (3) + Conscience (2)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Vampire Humanity",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 2,
+    "title": "Conscience (2)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Vampire Humanity",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 5,
+    "title": "Wits (3) + Conscience (2)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Vampire Road",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 4,
+    "title": "Conviction (4)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Vampire Road",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 7,
+    "title": "Wits (3) + Conviction (4)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Vampire Road",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 4,
+    "title": "Conviction (4)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Vampire Road",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 7,
+    "title": "Wits (3) + Conviction (4)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Road second virtue",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "selfcontrol",
+    "dice2": "",
+    "d10": 1,
+    "title": "Instinct (1)",
+    "listHelpers": [
+      "Self-Control",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Road second virtue",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "selfcontrol",
+    "d10": 4,
+    "title": "Wits (3) + Instinct (1)",
+    "listHelpers": [
+      "Wits",
+      "Self-Control"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Road second virtue",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "selfcontrol",
+    "dice2": "",
+    "d10": 1,
+    "title": "Instinct (1)",
+    "listHelpers": [
+      "Self-Control",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Road second virtue",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "selfcontrol",
+    "d10": 4,
+    "title": "Wits (3) + Instinct (1)",
+    "listHelpers": [
+      "Wits",
+      "Self-Control"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Humanity second virtue",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "selfcontrol",
+    "dice2": "",
+    "d10": 3,
+    "title": "Self-Control (3)",
+    "listHelpers": [
+      "Self-Control",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Humanity second virtue",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "selfcontrol",
+    "d10": 6,
+    "title": "Wits (3) + Self-Control (3)",
+    "listHelpers": [
+      "Wits",
+      "Self-Control"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Humanity second virtue",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "selfcontrol",
+    "dice2": "",
+    "d10": 3,
+    "title": "Self-Control (3)",
+    "listHelpers": [
+      "Self-Control",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Humanity second virtue",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "selfcontrol",
+    "d10": 6,
+    "title": "Wits (3) + Self-Control (3)",
+    "listHelpers": [
+      "Wits",
+      "Self-Control"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy second virtue",
+    "model": "Vampire",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "selfcontrol",
+    "dice2": "",
+    "d10": 1,
+    "title": "Instinct (1)",
+    "listHelpers": [
+      "Self-Control",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy second virtue",
+    "model": "Vampire",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "selfcontrol",
+    "d10": 4,
+    "title": "Wits (3) + Instinct (1)",
+    "listHelpers": [
+      "Wits",
+      "Self-Control"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy second virtue",
+    "model": "Vampire",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "selfcontrol",
+    "dice2": "",
+    "d10": 1,
+    "title": "Instinct (1)",
+    "listHelpers": [
+      "Self-Control",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy second virtue",
+    "model": "Vampire",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "selfcontrol",
+    "d10": 4,
+    "title": "Wits (3) + Instinct (1)",
+    "listHelpers": [
+      "Wits",
+      "Self-Control"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy first virtue",
+    "model": "Vampire",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 4,
+    "title": "Conviction (4)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy first virtue",
+    "model": "Vampire",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 7,
+    "title": "Wits (3) + Conviction (4)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy first virtue",
+    "model": "Vampire",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 4,
+    "title": "Conviction (4)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy first virtue",
+    "model": "Vampire",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 7,
+    "title": "Wits (3) + Conviction (4)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "control Courage",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "courage",
+    "dice2": "",
+    "d10": 5,
+    "title": "Courage (5)",
+    "listHelpers": [
+      "Courage",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "control Courage",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "courage",
+    "d10": 8,
+    "title": "Wits (3) + Courage (5)",
+    "listHelpers": [
+      "Wits",
+      "Courage"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "control Courage",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "courage",
+    "dice2": "",
+    "d10": 5,
+    "title": "Courage (5)",
+    "listHelpers": [
+      "Courage",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "control Courage",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "courage",
+    "d10": 8,
+    "title": "Wits (3) + Courage (5)",
+    "listHelpers": [
+      "Wits",
+      "Courage"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy Courage",
+    "model": "Vampire",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "courage",
+    "dice2": "",
+    "d10": 5,
+    "title": "Courage (5)",
+    "listHelpers": [
+      "Courage",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy Courage",
+    "model": "Vampire",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "courage",
+    "d10": 8,
+    "title": "Wits (3) + Courage (5)",
+    "listHelpers": [
+      "Wits",
+      "Courage"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy Courage",
+    "model": "Vampire",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "courage",
+    "dice2": "",
+    "d10": 5,
+    "title": "Courage (5)",
+    "listHelpers": [
+      "Courage",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy Courage",
+    "model": "Vampire",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "courage",
+    "d10": 8,
+    "title": "Wits (3) + Courage (5)",
+    "listHelpers": [
+      "Wits",
+      "Courage"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "literal missing",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "conviction",
+    "dice2": "",
+    "d10": 0,
+    "title": " (0)",
+    "listHelpers": [
+      "Conviction",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "literal missing",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conviction",
+    "d10": 3,
+    "title": "Wits (3)",
+    "listHelpers": [
+      "Wits",
+      "Conviction"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "literal missing",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "conviction",
+    "dice2": "",
+    "d10": 0,
+    "title": " (0)",
+    "listHelpers": [
+      "Conviction",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "literal missing",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conviction",
+    "d10": 3,
+    "title": "Wits (3)",
+    "listHelpers": [
+      "Wits",
+      "Conviction"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "literal missing Instinct",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "instinct",
+    "dice2": "",
+    "d10": 0,
+    "title": " (0)",
+    "listHelpers": [
+      "Instinct",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "literal missing Instinct",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "instinct",
+    "d10": 3,
+    "title": "Wits (3)",
+    "listHelpers": [
+      "Wits",
+      "Instinct"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "literal missing Instinct",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "instinct",
+    "dice2": "",
+    "d10": 0,
+    "title": " (0)",
+    "listHelpers": [
+      "Instinct",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "literal missing Instinct",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "instinct",
+    "d10": 3,
+    "title": "Wits (3)",
+    "listHelpers": [
+      "Wits",
+      "Instinct"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "zero present",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 0,
+    "title": "Merciful (0)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "zero present",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 3,
+    "title": "Wits (3) + Merciful (0)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "zero present",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 0,
+    "title": "Merciful (0)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "zero present",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 3,
+    "title": "Wits (3) + Merciful (0)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Demon first slot",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 2,
+    "title": "Conscience (2)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Demon first slot",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 5,
+    "title": "Wits (3) + Conscience (2)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Demon first slot",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 2,
+    "title": "Conscience (2)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Demon first slot",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 5,
+    "title": "Wits (3) + Conscience (2)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Demon independent virtue",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "conviction",
+    "dice2": "",
+    "d10": 4,
+    "title": "Conviction (4)",
+    "listHelpers": [
+      "Conviction",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Demon independent virtue",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conviction",
+    "d10": 7,
+    "title": "Wits (3) + Conviction (4)",
+    "listHelpers": [
+      "Wits",
+      "Conviction"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Demon independent virtue",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "conviction",
+    "dice2": "",
+    "d10": 4,
+    "title": "Conviction (4)",
+    "listHelpers": [
+      "Conviction",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Demon independent virtue",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conviction",
+    "d10": 7,
+    "title": "Wits (3) + Conviction (4)",
+    "listHelpers": [
+      "Wits",
+      "Conviction"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy Demon second slot",
+    "model": "Demon",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "selfcontrol",
+    "dice2": "",
+    "d10": 4,
+    "title": "Conviction (4)",
+    "listHelpers": [
+      "Self-Control",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy Demon second slot",
+    "model": "Demon",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "selfcontrol",
+    "d10": 7,
+    "title": "Wits (3) + Conviction (4)",
+    "listHelpers": [
+      "Wits",
+      "Self-Control"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy Demon second slot",
+    "model": "Demon",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "selfcontrol",
+    "dice2": "",
+    "d10": 4,
+    "title": "Conviction (4)",
+    "listHelpers": [
+      "Self-Control",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy Demon second slot",
+    "model": "Demon",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "selfcontrol",
+    "d10": 7,
+    "title": "Wits (3) + Conviction (4)",
+    "listHelpers": [
+      "Wits",
+      "Self-Control"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy Demon literal missing",
+    "model": "Demon",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "conviction",
+    "dice2": "",
+    "d10": 0,
+    "title": " (0)",
+    "listHelpers": [
+      "Conviction",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy Demon literal missing",
+    "model": "Demon",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conviction",
+    "d10": 3,
+    "title": "Wits (3)",
+    "listHelpers": [
+      "Wits",
+      "Conviction"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy Demon literal missing",
+    "model": "Demon",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "conviction",
+    "dice2": "",
+    "d10": 0,
+    "title": " (0)",
+    "listHelpers": [
+      "Conviction",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "legacy Demon literal missing",
+    "model": "Demon",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conviction",
+    "d10": 3,
+    "title": "Wits (3)",
+    "listHelpers": [
+      "Wits",
+      "Conviction"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Hunter resource",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "conviction",
+    "dice2": "",
+    "d10": 0,
+    "title": "Conviction (0)",
+    "listHelpers": [
+      "Conviction",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Hunter resource",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conviction",
+    "d10": 3,
+    "title": "Wits (3) + Conviction (0)",
+    "listHelpers": [
+      "Wits",
+      "Conviction"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Hunter resource",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "conviction",
+    "dice2": "",
+    "d10": 0,
+    "title": "Conviction (0)",
+    "listHelpers": [
+      "Conviction",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Hunter resource",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conviction",
+    "d10": 3,
+    "title": "Wits (3) + Conviction (0)",
+    "listHelpers": [
+      "Wits",
+      "Conviction"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "hidden and useroll off",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 5,
+    "title": "Local (5)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "hidden and useroll off",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 8,
+    "title": "Wits (3) + Local (5)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "hidden and useroll off",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 5,
+    "title": "Local (5)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "hidden and useroll off",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 8,
+    "title": "Wits (3) + Local (5)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "custom other group first",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 1,
+    "title": "Local (1)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "custom other group first",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 4,
+    "title": "Wits (3) + Local (1)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "custom other group first",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 1,
+    "title": "Local (1)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "custom other group first",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 4,
+    "title": "Wits (3) + Local (1)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "custom other group last",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 2,
+    "title": "Conscience (2)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "custom other group last",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 5,
+    "title": "Wits (3) + Conscience (2)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "custom other group last",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 2,
+    "title": "Conscience (2)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "custom other group last",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 5,
+    "title": "Wits (3) + Conscience (2)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Ability shadows Advantage",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 1,
+    "title": " (0) + Custom ability (1)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Ability shadows Advantage",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 4,
+    "title": "Wits (3) + Custom ability (1)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Ability shadows Advantage",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 1,
+    "title": " (0) + Custom ability (1)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Ability shadows Advantage",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 4,
+    "title": "Wits (3) + Custom ability (1)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Ability document ID shadows Advantage",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 1,
+    "title": " (0) + Document collision (1)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Ability document ID shadows Advantage",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 4,
+    "title": "Wits (3) + Document collision (1)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Ability document ID shadows Advantage",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "conscience",
+    "dice2": "",
+    "d10": 1,
+    "title": " (0) + Document collision (1)",
+    "listHelpers": [
+      "Conscience",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Ability document ID shadows Advantage",
+    "model": "PC",
+    "edition": "5th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conscience",
+    "d10": 4,
+    "title": "Wits (3) + Document collision (1)",
+    "listHelpers": [
+      "Wits",
+      "Conscience"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "PC",
+    "model": "PC",
+    "edition": "20th",
+    "type": "combination",
+    "dice1": "conscience",
+    "dice2": "selfcontrol",
+    "d10": 5,
+    "title": "Conscience (2) + Self-Control (3)",
+    "listHelpers": [
+      "Conscience",
+      "Self-Control"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "PC",
+    "model": "PC",
+    "edition": "20th",
+    "type": "combination",
+    "dice1": "conscience",
+    "dice2": "selfcontrol",
+    "d10": 5,
+    "title": "Conscience (2) + Self-Control (3)",
+    "listHelpers": [
+      "Conscience",
+      "Self-Control"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "PC",
+    "model": "PC",
+    "edition": "20th",
+    "type": "combination",
+    "dice1": "conscience",
+    "dice2": "selfcontrol",
+    "d10": 5,
+    "title": "Conviction (2) + Self-Control (3)",
+    "listHelpers": [
+      "Conscience",
+      "Self-Control"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "PC",
+    "model": "PC",
+    "edition": "20th",
+    "type": "combination",
+    "dice1": "conscience",
+    "dice2": "selfcontrol",
+    "d10": 5,
+    "title": "Conviction (4) + Instinct (1)",
+    "listHelpers": [
+      "Conscience",
+      "Self-Control"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Demon",
+    "model": "Demon",
+    "edition": "20th",
+    "type": "combination",
+    "dice1": "conscience",
+    "dice2": "selfcontrol",
+    "d10": 6,
+    "title": "Conscience (2) + Conviction (4)",
+    "listHelpers": [
+      "Conscience",
+      "Self-Control"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "PC",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "path",
+    "dice2": "",
+    "d10": 7,
+    "title": "Humanity (7)",
+    "listHelpers": [
+      "path",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "PC",
+    "model": "PC",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "path",
+    "d10": 10,
+    "title": "Wits (3) + Humanity (7)",
+    "listHelpers": [
+      "Wits",
+      "path"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Vampire",
+    "model": "Vampire",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "path",
+    "dice2": "",
+    "d10": 7,
+    "title": "Humanity (7)",
+    "listHelpers": [
+      "path",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Vampire",
+    "model": "Vampire",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "path",
+    "d10": 10,
+    "title": "Wits (3) + Humanity (7)",
+    "listHelpers": [
+      "Wits",
+      "path"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Hunter",
+    "model": "Hunter",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "conviction",
+    "dice2": "",
+    "d10": 5,
+    "title": "Hunter resource (5)",
+    "listHelpers": [
+      "Conviction",
+      ""
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Hunter",
+    "model": "Hunter",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "conviction",
+    "d10": 3,
+    "title": "Wits (3)",
+    "listHelpers": [
+      "Wits",
+      "Conviction"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Demon",
+    "model": "Demon",
+    "edition": "20th",
+    "type": "disciplinepower",
+    "dice1": "wits",
+    "dice2": "selfcontrol",
+    "d10": 7,
+    "title": "Wits (3) + Conviction (4)",
+    "listHelpers": [
+      "Wits",
+      "Self-Control"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "PC",
+    "model": "PC",
+    "edition": "20th",
+    "type": "combination",
+    "dice1": "conscience",
+    "dice2": "selfcontrol",
+    "d10": 5,
+    "title": "Conscience (2) + Self-Control (3)",
+    "listHelpers": [
+      "Conscience",
+      "Self-Control"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "PC",
+    "model": "PC",
+    "edition": "20th",
+    "type": "combination",
+    "dice1": "conscience",
+    "dice2": "selfcontrol",
+    "d10": 5,
+    "title": "Conviction (4) + Instinct (1)",
+    "listHelpers": [
+      "Conscience",
+      "Self-Control"
+    ],
+    "warnings": [],
+    "writes": []
+  },
+  {
+    "fixture": "Demon",
+    "model": "Demon",
+    "edition": "20th",
+    "type": "combination",
+    "dice1": "conscience",
+    "dice2": "selfcontrol",
+    "d10": 6,
+    "title": "Conscience (2) + Conviction (4)",
+    "listHelpers": [
+      "Conscience",
+      "Self-Control"
+    ],
+    "warnings": [],
+    "writes": []
+  }
+]

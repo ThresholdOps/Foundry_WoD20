@@ -1,0 +1,3644 @@
+{
+  "splats": [
+    {
+      "name": "Mokolé - Champsa",
+      "_id": "06bo7cmzCqz2Bg7m",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "mokole",
+      "traits": []
+    },
+    {
+      "name": "Enchanted [modern]",
+      "_id": "0B2Qq1q6JcBRfD8s",
+      "game": "changeling",
+      "era": "modern",
+      "splat": "mortal",
+      "variant": "enchanted",
+      "traits": []
+    },
+    {
+      "name": "Demon [modern] Malefactor (Mummu)",
+      "_id": "1U6iRpE56wIs50Cd",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orpheus [modern]",
+      "_id": "1ZBqVQoKs9QvBqip",
+      "game": "wraith",
+      "era": "modern",
+      "splat": "mortal",
+      "variant": "orpheus",
+      "traits": []
+    },
+    {
+      "name": "Infernal Exalted [devil-beast]",
+      "_id": "36vbpZ55I0yeSo6N",
+      "game": "exalted",
+      "era": "modern",
+      "splat": "exalted",
+      "variant": "infernal",
+      "traits": []
+    },
+    {
+      "name": "Lunar Exalted [lord of fangs]",
+      "_id": "3YLcinAOGxMeU2qG",
+      "game": "exalted",
+      "era": "modern",
+      "splat": "exalted",
+      "variant": "lunar",
+      "traits": []
+    },
+    {
+      "name": "Mokolé - Karna",
+      "_id": "3mTXa8MvbkfEwnz9",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "mokole",
+      "traits": []
+    },
+    {
+      "name": "Earthbound [modern] - blank",
+      "_id": "4FHt1FDiSBbJtfHI",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "earthbound",
+      "traits": []
+    },
+    {
+      "name": "Dauntain [modern]",
+      "_id": "4cqWhgpT6q8rTkiR",
+      "game": "changeling",
+      "era": "modern",
+      "splat": "changeling",
+      "variant": "dauntain",
+      "traits": []
+    },
+    {
+      "name": "Bastet - Pumonca",
+      "_id": "5OvKdvw9ndq42cZA",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "bastet",
+      "traits": []
+    },
+    {
+      "name": "Thrall [modern]",
+      "_id": "65aHPOk2Jclzr5Lk",
+      "game": "demon",
+      "era": "modern",
+      "splat": "mortal",
+      "variant": "thrall",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sidereal Exalted",
+      "_id": "7bt3AmpRzJNR3SMh",
+      "game": "exalted",
+      "era": "modern",
+      "splat": "exalted",
+      "variant": "sidereal",
+      "traits": []
+    },
+    {
+      "name": "Liminal Exalted",
+      "_id": "8eSV77pBYrnRIox2",
+      "game": "exalted",
+      "era": "modern",
+      "splat": "exalted",
+      "variant": "liminal",
+      "traits": []
+    },
+    {
+      "name": "Mortal [modern]",
+      "_id": "8mcypXXUEqxCxmA1",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "mortal",
+      "variant": "general",
+      "traits": []
+    },
+    {
+      "name": "Thallain [modern]",
+      "_id": "9JCC3vYzG68UOhN8",
+      "game": "changeling",
+      "era": "modern",
+      "splat": "changeling",
+      "variant": "thallain",
+      "traits": []
+    },
+    {
+      "name": "Ratkin - metis",
+      "_id": "B9vGZZITyFcuzCpm",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "ratkin",
+      "traits": []
+    },
+    {
+      "name": "Ghoul [modern]",
+      "_id": "Br4rkSYqMFZu5l0E",
+      "game": "vampire",
+      "era": "modern",
+      "splat": "mortal",
+      "variant": "ghoul",
+      "traits": [
+        {
+          "name": "Path - Humanity",
+          "source": "NR05PWTphg7e4pam",
+          "id": "path",
+          "label": "wod.advantages.path.humanity",
+          "group": "",
+          "roll": 7,
+          "permanent": 7,
+          "temporary": 0,
+          "max": 10,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conscience",
+          "source": "24WEgKRIC8mY4fL5",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Self-control",
+          "source": "EwEbrwUu8YNInGgB",
+          "id": "selfcontrol",
+          "label": "wod.advantages.virtue.selfcontrol",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "owv85OZUMKhIZaXh",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Demon [modern] Slayer (Nergal)",
+      "_id": "C8xqhI5GcJmgH5gc",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Human [savage age]",
+      "_id": "CWXIyNgMmsEtZ0w7",
+      "game": "werewolf",
+      "era": "savage",
+      "splat": "mortal",
+      "variant": "general",
+      "traits": []
+    },
+    {
+      "name": "Lunar Exalted [beastman]",
+      "_id": "Cl9HsQoCSqTTkjIV",
+      "game": "exalted",
+      "era": "modern",
+      "splat": "exalted",
+      "variant": "lunar",
+      "traits": []
+    },
+    {
+      "name": "Saksom Aknami [savage age]",
+      "_id": "DkIZAPB4oZRFzIiN",
+      "game": "werewolf",
+      "era": "savage",
+      "splat": "saksomaknami",
+      "variant": "saksomaknami",
+      "traits": []
+    },
+    {
+      "name": "Solar Exalted",
+      "_id": "DuQOYQ7i4jlzVxE7",
+      "game": "exalted",
+      "era": "modern",
+      "splat": "exalted",
+      "variant": "solar",
+      "traits": []
+    },
+    {
+      "name": "Vampire [modern]",
+      "_id": "DzvMAiNxSLTy1pcH",
+      "game": "vampire",
+      "era": "modern",
+      "splat": "vampire",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Path - Humanity",
+          "source": "NR05PWTphg7e4pam",
+          "id": "path",
+          "label": "wod.advantages.path.humanity",
+          "group": "",
+          "roll": 7,
+          "permanent": 7,
+          "temporary": 0,
+          "max": 10,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conscience",
+          "source": "24WEgKRIC8mY4fL5",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Self-control",
+          "source": "EwEbrwUu8YNInGgB",
+          "id": "selfcontrol",
+          "label": "wod.advantages.virtue.selfcontrol",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "owv85OZUMKhIZaXh",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bastet - Ceilican",
+      "_id": "EAGNIal2bs0B1zqp",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "bastet",
+      "traits": []
+    },
+    {
+      "name": "Vampire [dark ages]",
+      "_id": "FLiKCjmYj8nrLAKs",
+      "game": "vampire",
+      "era": "darkages",
+      "splat": "vampire",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Path - Humanity",
+          "source": "NR05PWTphg7e4pam",
+          "id": "path",
+          "label": "wod.advantages.path.humanity",
+          "group": "",
+          "roll": 7,
+          "permanent": 7,
+          "temporary": 0,
+          "max": 10,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conscience",
+          "source": "24WEgKRIC8mY4fL5",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Self-control",
+          "source": "EwEbrwUu8YNInGgB",
+          "id": "selfcontrol",
+          "label": "wod.advantages.virtue.selfcontrol",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "owv85OZUMKhIZaXh",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mortal [modern]",
+      "_id": "Hej6pOjm7OBXMPXs",
+      "game": "changeling",
+      "era": "modern",
+      "splat": "mortal",
+      "variant": "general",
+      "traits": []
+    },
+    {
+      "name": "Sorcerer [modern]",
+      "_id": "IMazQRCw7pkA7zY3",
+      "game": "mage",
+      "era": "modern",
+      "splat": "mortal",
+      "variant": "sorcerer",
+      "traits": []
+    },
+    {
+      "name": "Nunnehi [modern]",
+      "_id": "IRSdpzh2mqJyO8wK",
+      "game": "changeling",
+      "era": "modern",
+      "splat": "changeling",
+      "variant": "nunnehi",
+      "traits": []
+    },
+    {
+      "name": "Demon [modern] Defiler (Mammetum)",
+      "_id": "IuUU8U9h9poJrE0a",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lunar Exalted [scutterling]",
+      "_id": "JCnz2ETclBdCGUYW",
+      "game": "exalted",
+      "era": "modern",
+      "splat": "exalted",
+      "variant": "lunar",
+      "traits": []
+    },
+    {
+      "name": "Mokolé - Syrta",
+      "_id": "JeDfSJZxuun3RchZ",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "mokole",
+      "traits": []
+    },
+    {
+      "name": "Khara [savage age]",
+      "_id": "LRfqkZfWof4VNKuH",
+      "game": "werewolf",
+      "era": "savage",
+      "splat": "khara",
+      "variant": "khara",
+      "traits": []
+    },
+    {
+      "name": "Demon [modern] Devil (Qingu)",
+      "_id": "LxvoEhE3w0eoAFcj",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Demon [modern] Malefactor (Kishar)",
+      "_id": "M3vHf1W1tm9WSsQx",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Naghaluu [savage age]",
+      "_id": "Ms8CYDY4tbV3w2xs",
+      "game": "werewolf",
+      "era": "savage",
+      "splat": "naghaluu",
+      "variant": "naghaluu",
+      "traits": []
+    },
+    {
+      "name": "Mokolé - Paisa",
+      "_id": "MxebIt6ZAq8gheBN",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "mokole",
+      "traits": []
+    },
+    {
+      "name": "Kitsune",
+      "_id": "NOSR7r0VBqSxL7KJ",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "kitsune",
+      "traits": []
+    },
+    {
+      "name": "Demon [modern] Defiler (Adad)",
+      "_id": "NYlD8r0eCy1rTno2",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Demon [modern] Scourge (Ellil)",
+      "_id": "NvhcOXneJ6u0eQUf",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Abyssal Exalted",
+      "_id": "O0YdC1kcolrgVLaG",
+      "game": "exalted",
+      "era": "modern",
+      "splat": "exalted",
+      "variant": "abyssal",
+      "traits": []
+    },
+    {
+      "name": "Nagah",
+      "_id": "O7HyX5mlQZTMpl2f",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "nagah",
+      "traits": []
+    },
+    {
+      "name": "Mummy [modern]",
+      "_id": "OHDi0aA9QhqxETZG",
+      "game": "mummy",
+      "era": "modern",
+      "splat": "mummy",
+      "variant": "general",
+      "traits": []
+    },
+    {
+      "name": "Infernal Exalted [incarnate apotheosis]",
+      "_id": "OjQNYnyYOuqOE9Vr",
+      "game": "exalted",
+      "era": "modern",
+      "splat": "exalted",
+      "variant": "infernal",
+      "traits": []
+    },
+    {
+      "name": "Dragon-Born Exalted",
+      "_id": "PPpW7w2TUKgfDOJI",
+      "game": "exalted",
+      "era": "modern",
+      "splat": "exalted",
+      "variant": "dragon",
+      "traits": []
+    },
+    {
+      "name": "Demon [modern] Scourge (Dagan)",
+      "_id": "PTxuvDc7LBQR6FTX",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wlewa [savage age]",
+      "_id": "PcBo2ruod6EwNedu",
+      "game": "werewolf",
+      "era": "savage",
+      "splat": "wlewa",
+      "variant": "wlewa",
+      "traits": []
+    },
+    {
+      "name": "Infernal Exalted [demon emperor]",
+      "_id": "R5K8zwPT13Ohef4E",
+      "game": "exalted",
+      "era": "modern",
+      "splat": "exalted",
+      "variant": "infernal",
+      "traits": []
+    },
+    {
+      "name": "Werewolf [wild west]",
+      "_id": "S135ikG9K40U27Ek",
+      "game": "werewolf",
+      "era": "victorian",
+      "splat": "werewolf",
+      "variant": "general",
+      "traits": []
+    },
+    {
+      "name": "Werewolf [dark ages]",
+      "_id": "S7LiDR2wrsK0oujc",
+      "game": "werewolf",
+      "era": "darkages",
+      "splat": "werewolf",
+      "variant": "general",
+      "traits": []
+    },
+    {
+      "name": "Infernal Exalted [devil-tyrant]",
+      "_id": "SQgZthyDMPfb4FNd",
+      "game": "exalted",
+      "era": "modern",
+      "splat": "exalted",
+      "variant": "infernal",
+      "traits": []
+    },
+    {
+      "name": "Garou [savage age]",
+      "_id": "ScWjllpo6Bm03KRL",
+      "game": "werewolf",
+      "era": "savage",
+      "splat": "bilai",
+      "variant": "general",
+      "traits": []
+    },
+    {
+      "name": "Mortal [modern]",
+      "_id": "T0lVPWuPZM5UltrA",
+      "game": "mage",
+      "era": "modern",
+      "splat": "mortal",
+      "variant": "general",
+      "traits": []
+    },
+    {
+      "name": "Ceilican [savage age]",
+      "_id": "VHE4c2NMRsrgdjH2",
+      "game": "werewolf",
+      "era": "savage",
+      "splat": "ceilican",
+      "variant": "ceilican",
+      "traits": []
+    },
+    {
+      "name": "Shadow [modern]",
+      "_id": "VPVp4UIzKF0hW1Wb",
+      "game": "wraith",
+      "era": "modern",
+      "splat": "wraith",
+      "variant": "shadow",
+      "traits": []
+    },
+    {
+      "name": "Menehune [modern]",
+      "_id": "Vm53jLy3QXLaNSGX",
+      "game": "changeling",
+      "era": "modern",
+      "splat": "changeling",
+      "variant": "menehune",
+      "traits": []
+    },
+    {
+      "name": "Vampire [victorian age]",
+      "_id": "W0PPDhPlsNSQGxg2",
+      "game": "vampire",
+      "era": "victorian",
+      "splat": "vampire",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Path - Humanity",
+          "source": "NR05PWTphg7e4pam",
+          "id": "path",
+          "label": "wod.advantages.path.humanity",
+          "group": "",
+          "roll": 7,
+          "permanent": 7,
+          "temporary": 0,
+          "max": 10,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conscience",
+          "source": "24WEgKRIC8mY4fL5",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Self-control",
+          "source": "EwEbrwUu8YNInGgB",
+          "id": "selfcontrol",
+          "label": "wod.advantages.virtue.selfcontrol",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "owv85OZUMKhIZaXh",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bastet - Khan",
+      "_id": "WP7CMmctlyYzyCoq",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "bastet",
+      "traits": []
+    },
+    {
+      "name": "Mage [sorcerers crusade]",
+      "_id": "WrXmRHlD0BfTMBSH",
+      "game": "mage",
+      "era": "victorian",
+      "splat": "mage",
+      "variant": "general",
+      "traits": []
+    },
+    {
+      "name": "Demon [modern] Devourer (Zaltu)",
+      "_id": "WvwYTFo6i8f9qNcj",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Apis [savage age]",
+      "_id": "XNgl9oNrAcsmQ1Qo",
+      "game": "werewolf",
+      "era": "savage",
+      "splat": "apis",
+      "variant": "apis",
+      "traits": []
+    },
+    {
+      "name": "Demon [modern] - blank",
+      "_id": "XNh2iIL90FQBPA3T",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Demon [modern] Scourge (Anshar)",
+      "_id": "XPATZUIY1e0xvuVZ",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kindred of the East [modern]",
+      "_id": "XT116hykBKuVTwqe",
+      "game": "vampire",
+      "era": "modern",
+      "splat": "vampire",
+      "variant": "kindredeast",
+      "traits": []
+    },
+    {
+      "name": "Lunar Exalted [earthshaker]",
+      "_id": "XZc2EmvuqkQsQAGw",
+      "game": "exalted",
+      "era": "modern",
+      "splat": "exalted",
+      "variant": "lunar",
+      "traits": []
+    },
+    {
+      "name": "Demon [modern] Slayer (Namtar)",
+      "_id": "YSUD5lJuRD9HXTqu",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alchemical Exalted",
+      "_id": "YX23GxniMYHyBlir",
+      "game": "exalted",
+      "era": "modern",
+      "splat": "exalted",
+      "variant": "alchemical",
+      "traits": []
+    },
+    {
+      "name": "Bastet - Swara",
+      "_id": "ZGmpHi29rApsSAd3",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "bastet",
+      "traits": []
+    },
+    {
+      "name": "Demon [modern] Fiend (Nedu)",
+      "_id": "ZImDnQknuAZUIiHQ",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Demon [modern] Devourer (Aruru)",
+      "_id": "a1XmvpdR7xq9SkhW",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mokolé - Makara",
+      "_id": "a1qgb3knKdzEyQOY",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "mokole",
+      "traits": []
+    },
+    {
+      "name": "Ratkin",
+      "_id": "a2A2x29cQe33SRFa",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "ratkin",
+      "traits": []
+    },
+    {
+      "name": "Grondr",
+      "_id": "aJVildkiTEEVVOjJ",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "grondr",
+      "traits": []
+    },
+    {
+      "name": "Bastet - Khara",
+      "_id": "alFaOpysiaQtKmwh",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "bastet",
+      "traits": []
+    },
+    {
+      "name": "Demon [modern] Devourer (Ninurtu)",
+      "_id": "c8eVWd6l7DEpl8nr",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dark-kin [modern]",
+      "_id": "dft0KFAppsswuJub",
+      "game": "changeling",
+      "era": "modern",
+      "splat": "changeling",
+      "variant": "darkkin",
+      "traits": []
+    },
+    {
+      "name": "Wraith [modern]",
+      "_id": "diAE3ZARAmJAiRI6",
+      "game": "wraith",
+      "era": "modern",
+      "splat": "wraith",
+      "variant": "general",
+      "traits": []
+    },
+    {
+      "name": "Ajaba",
+      "_id": "eWW70nYSWzTl7mmH",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "ajaba",
+      "traits": []
+    },
+    {
+      "name": "Demon [modern] Fiend (Ninsun)",
+      "_id": "g2S8tiocuy2P87rR",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Demon [modern] Malefactor (Antu)",
+      "_id": "g3zj7qC8O4VeBl21",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Grondr [savage age]",
+      "_id": "g5ZOSBhCbRO5W93Z",
+      "game": "werewolf",
+      "era": "savage",
+      "splat": "grondir",
+      "variant": "grondr",
+      "traits": []
+    },
+    {
+      "name": "Hsien [modern]",
+      "_id": "hHIlWYx3h6uojHtg",
+      "game": "changeling",
+      "era": "modern",
+      "splat": "changeling",
+      "variant": "hsien",
+      "traits": []
+    },
+    {
+      "name": "Nuwisha",
+      "_id": "haD9iBPUdjxs67H4",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "nuwisha",
+      "traits": []
+    },
+    {
+      "name": "Bastet - Simba",
+      "_id": "had4HQ7d44GTuqbR",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "bastet",
+      "traits": []
+    },
+    {
+      "name": "Mokolé - Halpatee",
+      "_id": "hdK60SIND6distfd",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "mokole",
+      "traits": []
+    },
+    {
+      "name": "Mortal [modern]",
+      "_id": "hp7v8fAofTDwRL84",
+      "game": "vampire",
+      "era": "modern",
+      "splat": "mortal",
+      "variant": "general",
+      "traits": []
+    },
+    {
+      "name": "Gurahl",
+      "_id": "hx3uNPEg0OiGttWm",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "gurahl",
+      "traits": []
+    },
+    {
+      "name": "Lunar Exalted [farstrider]",
+      "_id": "iDUWuIWcOOxFJmHc",
+      "game": "exalted",
+      "era": "modern",
+      "splat": "exalted",
+      "variant": "lunar",
+      "traits": []
+    },
+    {
+      "name": "Werewolf [modern]",
+      "_id": "iZIbuVK2k919yBL8",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "werewolf",
+      "variant": "general",
+      "traits": []
+    },
+    {
+      "name": "Mokolé - Ora",
+      "_id": "ijWe8LFPhLupCCrW",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "mokole",
+      "traits": []
+    },
+    {
+      "name": "Mage [victorian age]",
+      "_id": "jGuw3ThrqSbcUEvY",
+      "game": "mage",
+      "era": "victorian",
+      "splat": "mage",
+      "variant": "general",
+      "traits": []
+    },
+    {
+      "name": "Anupa-Ba-El [savage age]",
+      "_id": "jvAs0hs1BLC9vwoS",
+      "game": "werewolf",
+      "era": "savage",
+      "splat": "anupabael",
+      "variant": "general",
+      "traits": []
+    },
+    {
+      "name": "Apis",
+      "_id": "kkpHc2MCJOtdQ7tX",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "apis",
+      "traits": []
+    },
+    {
+      "name": "Demon [modern] Fiend (Shamash)",
+      "_id": "l9FpK13HDfJp35ja",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mokolé - Gharial",
+      "_id": "lsNpy9rusVqemwIi",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "mokole",
+      "traits": []
+    },
+    {
+      "name": "Bastet - Bubasti",
+      "_id": "nyXDFbP9sHuay92v",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "bastet",
+      "traits": []
+    },
+    {
+      "name": "Demon [modern] Devil (Nusku)",
+      "_id": "o6jfnBaCFvjD7H7M",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Camazotz",
+      "_id": "pUhfcVnRPHmew3qa",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "camazotz",
+      "traits": []
+    },
+    {
+      "name": "Demon [modern] Devil (Bel)",
+      "_id": "pfdP3EKs9HQd42L5",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kinfolk [modern]",
+      "_id": "pyShiXW1GooWXuQr",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "mortal",
+      "variant": "kinfolk",
+      "traits": []
+    },
+    {
+      "name": "Vampire [classical age]",
+      "_id": "r2jUandiughwvrqj",
+      "game": "vampire",
+      "era": "classical",
+      "splat": "vampire",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Path - Humanity",
+          "source": "NR05PWTphg7e4pam",
+          "id": "path",
+          "label": "wod.advantages.path.humanity",
+          "group": "",
+          "roll": 7,
+          "permanent": 7,
+          "temporary": 0,
+          "max": 10,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conscience",
+          "source": "24WEgKRIC8mY4fL5",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Self-control",
+          "source": "EwEbrwUu8YNInGgB",
+          "id": "selfcontrol",
+          "label": "wod.advantages.virtue.selfcontrol",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "owv85OZUMKhIZaXh",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bastet - Balam",
+      "_id": "tDQDEWidAK999Wlb",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "bastet",
+      "traits": []
+    },
+    {
+      "name": "Bastet - Qualmi",
+      "_id": "teCjqEX5izH9lqlg",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "bastet",
+      "traits": []
+    },
+    {
+      "name": "Inanimae [modern]",
+      "_id": "thqgY0D8P65FIgsJ",
+      "game": "changeling",
+      "era": "modern",
+      "splat": "changeling",
+      "variant": "inanimae",
+      "traits": []
+    },
+    {
+      "name": "Bastet - Bagheera",
+      "_id": "tyTzq0Ct8zBAUfDS",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "bastet",
+      "traits": []
+    },
+    {
+      "name": "Mokolé - Unktehi",
+      "_id": "u0hCirc5Y0Z4Y6XI",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "mokole",
+      "traits": []
+    },
+    {
+      "name": "Vampire [age of the living gods]",
+      "_id": "uVtgesyvRNFxmIPL",
+      "game": "vampire",
+      "era": "livinggods",
+      "splat": "vampire",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Path - Humanity",
+          "source": "NR05PWTphg7e4pam",
+          "id": "path",
+          "label": "wod.advantages.path.humanity",
+          "group": "",
+          "roll": 7,
+          "permanent": 7,
+          "temporary": 0,
+          "max": 10,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conscience",
+          "source": "24WEgKRIC8mY4fL5",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Self-control",
+          "source": "EwEbrwUu8YNInGgB",
+          "id": "selfcontrol",
+          "label": "wod.advantages.virtue.selfcontrol",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "owv85OZUMKhIZaXh",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lunar Exalted [nightstalker]",
+      "_id": "usaP0p99eKJdx0S4",
+      "game": "exalted",
+      "era": "modern",
+      "splat": "exalted",
+      "variant": "lunar",
+      "traits": []
+    },
+    {
+      "name": "Demon [modern] Defiler (Ishhara)",
+      "_id": "vsVjb0cnisavXFGt",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mage [modern]",
+      "_id": "wDkSXq0D3pPzKUhA",
+      "game": "mage",
+      "era": "modern",
+      "splat": "mage",
+      "variant": "general",
+      "traits": []
+    },
+    {
+      "name": "Changeling [modern]",
+      "_id": "wGlOJcpYocWAbkvB",
+      "game": "changeling",
+      "era": "modern",
+      "splat": "changeling",
+      "variant": "general",
+      "traits": []
+    },
+    {
+      "name": "Hunter [modern]",
+      "_id": "wXciA1SkLwzwSXMz",
+      "game": "hunter",
+      "era": "modern",
+      "splat": "hunter",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Conviction",
+          "source": "F175PqW4I7CnP5s1",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "",
+          "roll": 0,
+          "permanent": 0,
+          "temporary": 0,
+          "max": 10,
+          "settings": {
+            "isvisible": true,
+            "useroll": false,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Mercy",
+          "source": "PM6y0oW3kayAK6R1",
+          "id": "mercy",
+          "label": "wod.advantages.virtue.mercy",
+          "group": "huntervirtue",
+          "roll": 1,
+          "permanent": 0,
+          "temporary": 0,
+          "max": 10,
+          "settings": {
+            "isvisible": true,
+            "useroll": false,
+            "usepermanent": true,
+            "usetemporary": true,
+            "usebothrolls": false,
+            "highertemporary": true
+          }
+        },
+        {
+          "name": "Virtue - Vision",
+          "source": "bbI7zid5Urz0TiJS",
+          "id": "vision",
+          "label": "wod.advantages.virtue.vision",
+          "group": "huntervirtue",
+          "roll": 1,
+          "permanent": 0,
+          "temporary": 0,
+          "max": 10,
+          "settings": {
+            "isvisible": true,
+            "useroll": false,
+            "usepermanent": true,
+            "usetemporary": true,
+            "usebothrolls": false,
+            "highertemporary": true
+          }
+        },
+        {
+          "name": "Virtue - Zeal",
+          "source": "SxkmBzj0dKhDqhoG",
+          "id": "zeal",
+          "label": "wod.advantages.virtue.zeal",
+          "group": "huntervirtue",
+          "roll": 1,
+          "permanent": 0,
+          "temporary": 0,
+          "max": 10,
+          "settings": {
+            "isvisible": true,
+            "useroll": false,
+            "usepermanent": true,
+            "usetemporary": true,
+            "usebothrolls": false,
+            "highertemporary": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rokea",
+      "_id": "ytgcIb40jRI7rs6U",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "rokea",
+      "traits": []
+    },
+    {
+      "name": "Ananasi",
+      "_id": "zL4GIEBr4KPKdK7j",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "ananasi",
+      "traits": []
+    },
+    {
+      "name": "Corax",
+      "_id": "zbgNuU4e9T61UZPV",
+      "game": "werewolf",
+      "era": "modern",
+      "splat": "changingbreed",
+      "variant": "corax",
+      "traits": []
+    },
+    {
+      "name": "Demon [modern] Slayer (Ereshkigal)",
+      "_id": "zsyDKpurzB9IcqGn",
+      "game": "demon",
+      "era": "modern",
+      "splat": "demon",
+      "variant": "general",
+      "traits": [
+        {
+          "name": "Virtue - Conscience",
+          "source": "cQX5YFinEvFWOtvm",
+          "id": "conscience",
+          "label": "wod.advantages.virtue.conscience",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Conviction",
+          "source": "EUmjeSPWW4uh3Jht",
+          "id": "conviction",
+          "label": "wod.advantages.virtue.conviction",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        },
+        {
+          "name": "Virtue - Courage",
+          "source": "dvu5k2KFL1ve4MI8",
+          "id": "courage",
+          "label": "wod.advantages.virtue.courage",
+          "group": "virtue",
+          "roll": 1,
+          "permanent": 1,
+          "temporary": 0,
+          "max": 5,
+          "settings": {
+            "isvisible": true,
+            "useroll": true,
+            "usepermanent": true,
+            "usetemporary": false,
+            "usebothrolls": false,
+            "highertemporary": false
+          }
+        }
+      ]
+    }
+  ],
+  "advantages": [
+    {
+      "name": "Virtue - Conscience",
+      "source": "24WEgKRIC8mY4fL5",
+      "id": "conscience",
+      "label": "wod.advantages.virtue.conscience",
+      "group": "virtue",
+      "roll": 1,
+      "permanent": 1,
+      "temporary": 0,
+      "max": 5,
+      "settings": {
+        "isvisible": true,
+        "useroll": true,
+        "usepermanent": true,
+        "usetemporary": false
+      }
+    },
+    {
+      "name": "Virtue - Conviction",
+      "source": "EUmjeSPWW4uh3Jht",
+      "id": "conviction",
+      "label": "wod.advantages.virtue.conviction",
+      "group": "virtue",
+      "roll": 1,
+      "permanent": 1,
+      "temporary": 0,
+      "max": 5,
+      "settings": {
+        "isvisible": true,
+        "useroll": true,
+        "usepermanent": true,
+        "usetemporary": false,
+        "usebothrolls": false,
+        "highertemporary": false
+      }
+    },
+    {
+      "name": "Virtue - Self-control",
+      "source": "EwEbrwUu8YNInGgB",
+      "id": "selfcontrol",
+      "label": "wod.advantages.virtue.selfcontrol",
+      "group": "virtue",
+      "roll": 1,
+      "permanent": 1,
+      "temporary": 0,
+      "max": 5,
+      "settings": {
+        "isvisible": true,
+        "useroll": true,
+        "usepermanent": true,
+        "usetemporary": false
+      }
+    },
+    {
+      "name": "Conviction",
+      "source": "F175PqW4I7CnP5s1",
+      "id": "conviction",
+      "label": "wod.advantages.virtue.conviction",
+      "group": "",
+      "roll": 0,
+      "permanent": 0,
+      "temporary": 0,
+      "max": 10,
+      "settings": {
+        "isvisible": true,
+        "useroll": false,
+        "usepermanent": true,
+        "usetemporary": false,
+        "usebothrolls": false,
+        "highertemporary": false
+      }
+    },
+    {
+      "name": "Path - Humanity",
+      "source": "NR05PWTphg7e4pam",
+      "id": "path",
+      "label": "wod.advantages.path.humanity",
+      "roll": 7,
+      "permanent": 7,
+      "temporary": 0,
+      "max": 10,
+      "settings": {
+        "isvisible": true,
+        "useroll": true,
+        "usepermanent": true,
+        "usetemporary": false
+      }
+    },
+    {
+      "name": "Virtue - Mercy",
+      "source": "PM6y0oW3kayAK6R1",
+      "id": "mercy",
+      "label": "wod.advantages.virtue.mercy",
+      "group": "huntervirtue",
+      "roll": 1,
+      "permanent": 0,
+      "temporary": 0,
+      "max": 10,
+      "settings": {
+        "isvisible": true,
+        "useroll": false,
+        "usepermanent": true,
+        "usetemporary": true,
+        "usebothrolls": false,
+        "highertemporary": true
+      }
+    },
+    {
+      "name": "Virtue - Zeal",
+      "source": "SxkmBzj0dKhDqhoG",
+      "id": "zeal",
+      "label": "wod.advantages.virtue.zeal",
+      "group": "huntervirtue",
+      "roll": 1,
+      "permanent": 0,
+      "temporary": 0,
+      "max": 10,
+      "settings": {
+        "isvisible": true,
+        "useroll": false,
+        "usepermanent": true,
+        "usetemporary": true,
+        "usebothrolls": false,
+        "highertemporary": true
+      }
+    },
+    {
+      "name": "Virtue - Vision",
+      "source": "bbI7zid5Urz0TiJS",
+      "id": "vision",
+      "label": "wod.advantages.virtue.vision",
+      "group": "huntervirtue",
+      "roll": 1,
+      "permanent": 0,
+      "temporary": 0,
+      "max": 10,
+      "settings": {
+        "isvisible": true,
+        "useroll": false,
+        "usepermanent": true,
+        "usetemporary": true,
+        "usebothrolls": false,
+        "highertemporary": true
+      }
+    },
+    {
+      "name": "Virtue - Conscience",
+      "source": "cQX5YFinEvFWOtvm",
+      "id": "conscience",
+      "label": "wod.advantages.virtue.conscience",
+      "group": "virtue",
+      "roll": 1,
+      "permanent": 1,
+      "temporary": 0,
+      "max": 5,
+      "settings": {
+        "isvisible": true,
+        "useroll": true,
+        "usepermanent": true,
+        "usetemporary": false,
+        "usebothrolls": false,
+        "highertemporary": false
+      }
+    },
+    {
+      "name": "Virtue - Courage",
+      "source": "dvu5k2KFL1ve4MI8",
+      "id": "courage",
+      "label": "wod.advantages.virtue.courage",
+      "group": "virtue",
+      "roll": 1,
+      "permanent": 1,
+      "temporary": 0,
+      "max": 5,
+      "settings": {
+        "isvisible": true,
+        "useroll": true,
+        "usepermanent": true,
+        "usetemporary": false,
+        "usebothrolls": false,
+        "highertemporary": false
+      }
+    },
+    {
+      "name": "Virtue - Courage",
+      "source": "owv85OZUMKhIZaXh",
+      "id": "courage",
+      "label": "wod.advantages.virtue.courage",
+      "group": "virtue",
+      "roll": 1,
+      "permanent": 1,
+      "temporary": 0,
+      "max": 5,
+      "settings": {
+        "isvisible": true,
+        "useroll": true,
+        "usepermanent": true,
+        "usetemporary": false
+      }
+    }
+  ],
+  "legacy": {
+    "Mortal": {
+      "templates": [
+        "base",
+        "ability",
+        "mortal"
+      ],
+      "virtues": {
+        "conscience": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.conscience"
+        },
+        "selfcontrol": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.selfcontrol"
+        },
+        "courage": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.courage"
+        }
+      },
+      "conviction": null,
+      "path": {
+        "permanent": 0,
+        "value": 0,
+        "max": 10,
+        "roll": 0,
+        "bearing": 0,
+        "bearingtext": "",
+        "label": "wod.advantages.path.humanity",
+        "custom": ""
+      }
+    },
+    "Werewolf": {
+      "templates": [
+        "base",
+        "ability",
+        "mortal",
+        "werewolf"
+      ],
+      "virtues": {
+        "conscience": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.conscience"
+        },
+        "selfcontrol": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.selfcontrol"
+        },
+        "courage": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.courage"
+        }
+      },
+      "conviction": null,
+      "path": {
+        "permanent": 0,
+        "value": 0,
+        "max": 10,
+        "roll": 0,
+        "bearing": 0,
+        "bearingtext": "",
+        "label": "wod.advantages.path.humanity",
+        "custom": ""
+      }
+    },
+    "Mage": {
+      "templates": [
+        "base",
+        "ability",
+        "mortal",
+        "mage"
+      ],
+      "virtues": {
+        "conscience": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.conscience"
+        },
+        "selfcontrol": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.selfcontrol"
+        },
+        "courage": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.courage"
+        }
+      },
+      "conviction": null,
+      "path": {
+        "permanent": 0,
+        "value": 0,
+        "max": 10,
+        "roll": 0,
+        "bearing": 0,
+        "bearingtext": "",
+        "label": "wod.advantages.path.humanity",
+        "custom": ""
+      }
+    },
+    "Vampire": {
+      "templates": [
+        "base",
+        "ability",
+        "mortal",
+        "vampire"
+      ],
+      "virtues": {
+        "conscience": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.conscience"
+        },
+        "selfcontrol": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.selfcontrol"
+        },
+        "courage": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.courage"
+        }
+      },
+      "conviction": null,
+      "path": {
+        "permanent": 0,
+        "value": 0,
+        "max": 10,
+        "roll": 0,
+        "bearing": 0,
+        "bearingtext": "",
+        "label": "wod.advantages.path.humanity",
+        "custom": ""
+      }
+    },
+    "Changeling": {
+      "templates": [
+        "base",
+        "ability",
+        "mortal",
+        "changeling"
+      ],
+      "virtues": {
+        "conscience": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.conscience"
+        },
+        "selfcontrol": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.selfcontrol"
+        },
+        "courage": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.courage"
+        }
+      },
+      "conviction": null,
+      "path": {
+        "permanent": 0,
+        "value": 0,
+        "max": 10,
+        "roll": 0,
+        "bearing": 0,
+        "bearingtext": "",
+        "label": "wod.advantages.path.humanity",
+        "custom": ""
+      }
+    },
+    "Hunter": {
+      "templates": [
+        "base",
+        "ability",
+        "mortal",
+        "hunter"
+      ],
+      "virtues": {
+        "conscience": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.conscience"
+        },
+        "selfcontrol": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.selfcontrol"
+        },
+        "courage": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.courage"
+        },
+        "mercy": {
+          "permanent": 0,
+          "spent": 0,
+          "max": 10,
+          "roll": 0,
+          "label": "wod.advantages.virtue.mercy"
+        },
+        "vision": {
+          "permanent": 0,
+          "spent": 0,
+          "max": 10,
+          "roll": 0,
+          "label": "wod.advantages.virtue.vision"
+        },
+        "zeal": {
+          "permanent": 0,
+          "spent": 0,
+          "max": 10,
+          "roll": 0,
+          "label": "wod.advantages.virtue.zeal"
+        }
+      },
+      "conviction": {
+        "permanent": 0,
+        "temporary": 0,
+        "max": 10,
+        "roll": 0,
+        "label": "wod.advantages.conviction"
+      },
+      "path": {
+        "permanent": 0,
+        "value": 0,
+        "max": 10,
+        "roll": 0,
+        "bearing": 0,
+        "bearingtext": "",
+        "label": "wod.advantages.path.humanity",
+        "custom": ""
+      }
+    },
+    "Demon": {
+      "templates": [
+        "base",
+        "ability",
+        "mortal",
+        "demon"
+      ],
+      "virtues": {
+        "conscience": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.conscience"
+        },
+        "selfcontrol": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.selfcontrol"
+        },
+        "courage": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.courage"
+        }
+      },
+      "conviction": null,
+      "path": {
+        "permanent": 0,
+        "value": 0,
+        "max": 10,
+        "roll": 0,
+        "bearing": 0,
+        "bearingtext": "",
+        "label": "wod.advantages.path.humanity",
+        "custom": ""
+      }
+    },
+    "Wraith": {
+      "templates": [
+        "base",
+        "ability",
+        "mortal",
+        "wraith"
+      ],
+      "virtues": {
+        "conscience": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.conscience"
+        },
+        "selfcontrol": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.selfcontrol"
+        },
+        "courage": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.courage"
+        }
+      },
+      "conviction": null,
+      "path": {
+        "permanent": 0,
+        "value": 0,
+        "max": 10,
+        "roll": 0,
+        "bearing": 0,
+        "bearingtext": "",
+        "label": "wod.advantages.path.humanity",
+        "custom": ""
+      }
+    },
+    "Mummy": {
+      "templates": [
+        "base",
+        "ability",
+        "mortal",
+        "mummy"
+      ],
+      "virtues": {
+        "conscience": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.conscience"
+        },
+        "selfcontrol": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.selfcontrol"
+        },
+        "courage": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.courage"
+        }
+      },
+      "conviction": null,
+      "path": {
+        "permanent": 0,
+        "value": 0,
+        "max": 10,
+        "roll": 0,
+        "bearing": 0,
+        "bearingtext": "",
+        "label": "wod.advantages.path.humanity",
+        "custom": ""
+      }
+    },
+    "Exalted": {
+      "templates": [
+        "base",
+        "mortal",
+        "ability",
+        "exalted"
+      ],
+      "virtues": {
+        "conscience": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.conscience"
+        },
+        "selfcontrol": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.selfcontrol"
+        },
+        "courage": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.courage"
+        }
+      },
+      "conviction": null,
+      "path": {
+        "permanent": 0,
+        "value": 0,
+        "max": 10,
+        "roll": 0,
+        "bearing": 0,
+        "bearingtext": "",
+        "label": "wod.advantages.path.humanity",
+        "custom": ""
+      }
+    },
+    "Changing Breed": {
+      "templates": [
+        "base",
+        "ability",
+        "mortal",
+        "werewolf"
+      ],
+      "virtues": {
+        "conscience": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.conscience"
+        },
+        "selfcontrol": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.selfcontrol"
+        },
+        "courage": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.courage"
+        }
+      },
+      "conviction": null,
+      "path": {
+        "permanent": 0,
+        "value": 0,
+        "max": 10,
+        "roll": 0,
+        "bearing": 0,
+        "bearingtext": "",
+        "label": "wod.advantages.path.humanity",
+        "custom": ""
+      }
+    },
+    "Creature": {
+      "templates": [
+        "base",
+        "ability",
+        "mortal",
+        "creature"
+      ],
+      "virtues": {
+        "conscience": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.conscience"
+        },
+        "selfcontrol": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.selfcontrol"
+        },
+        "courage": {
+          "permanent": 0,
+          "temporary": 0,
+          "max": 5,
+          "roll": 0,
+          "label": "wod.advantages.virtue.courage"
+        }
+      },
+      "conviction": null,
+      "path": {
+        "permanent": 0,
+        "value": 0,
+        "max": 10,
+        "roll": 0,
+        "bearing": 0,
+        "bearingtext": "",
+        "label": "wod.advantages.path.humanity",
+        "custom": ""
+      }
+    }
+  },
+  "packScan": {
+    "counts": {
+      "abilities": 0,
+      "abilityknowledge": 35,
+      "abilityskill": 20,
+      "abilitytalent": 22,
+      "advantages": 80,
+      "defileradadform": 8,
+      "defilerishharaform": 8,
+      "defilermammetumform": 8,
+      "devilbelform": 8,
+      "devilnuskuform": 8,
+      "devilqinguform": 8,
+      "devoureraruruform": 8,
+      "devourerninurtuform": 8,
+      "devourerzaltuform": 8,
+      "features": 146,
+      "fiendneduform": 8,
+      "fiendninsunform": 8,
+      "fiendshamashform": 8,
+      "infernalaspects": 26,
+      "infernalshapeshifting": 4,
+      "lunaraspects": 25,
+      "lunarshapeshifting": 6,
+      "malefactorantuform": 8,
+      "malefactorkisharform": 8,
+      "malefactormummuform": 8,
+      "powers": 15,
+      "scourgeansharform": 8,
+      "scourgedaganform": 8,
+      "scourgeellilform": 8,
+      "slayerereshkigalform": 8,
+      "slayernamtarform": 8,
+      "slayernergalform": 8,
+      "splats": 115
+    },
+    "matches": []
+  }
+}
