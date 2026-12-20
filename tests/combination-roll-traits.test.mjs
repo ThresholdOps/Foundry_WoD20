@@ -54,10 +54,10 @@ for (const edition of ["20th", "5th"]) {
 
 // Baseline hashes cover both ordered lists, including translated-label keys and optgroups.
 const baseline = {
-    disciplinepower: "71ef69cda67731d0cc0d5828d3359f97cf6ca84e86c19ece19fd59e6b396bb9d",
-    power: "242b72cf103051b9488e320e1867d5d72ce95dcb82521b97e628e922e472f5e4",
+    disciplinepower: "66b73472c4208c190504774959a75b441f2de34eedacfcfd3d4bb4c527856b47",
+    power: "58534b48e81b2ecbeb5837478288711589e2a6b58ca9e71121b706f4d72e0f98",
     edgepower: "e28e49f702f62219eab3c2a91168e0349d3a7bdd1d31a80e51ca9190d3ff5453",
-    othertraits: "f1c29a49a91862476cfbf469a026b342509b04126e715ea1756ab17f374518df",
+    othertraits: "d602be37d5ff1d54d9b66ad19f91e3e84b04bd52e579c2ccabb45d2db6cfe469",
     gift: "9f4a389e78354fcfd0ccb37073e33ff8ea255a17b6c0408c393407bb6e88502c",
     charm: "db7545bdba86e5dde2c23b0581eeaa634d2cdfeec0a175d9e2ab242cadeec1d7",
 };

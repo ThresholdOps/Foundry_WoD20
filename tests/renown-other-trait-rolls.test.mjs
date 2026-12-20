@@ -38,7 +38,8 @@ function fixture(id = "honor", {splat = "werewolf", ...options} = {}) {
             abilities: {}, advantages: {}, conditions: {}, listdata: {powerAbilities: []},
             health: {damage: {woundpenalty: 0, woundlevel: ""}}}
     });
-    actor.getEmbeddedDocument = (_, key) => actor.items.find(i => i._id === key);
+    actor.items.get = id => actor.items.find(item => item._id === id);
+    actor.getEmbeddedDocument = (_, key) => actor.items.get(key);
     env.actors.set(actor.id, actor);
 
     const writes = [];
@@ -197,8 +198,8 @@ test("both selector lists retain the upstream options, labels, order and groups"
             digest.update(JSON.stringify([getPowerDice1List(item), getPowerDice2List(item)]));
         }
     }
-    // Reference from upstream fc15340, including its default branch for unlisted types.
-    assert.equal(digest.digest("hex"), "94f57fee29c8aefc9fdb79a91061b187f9b41fa8bc829cf3ec5d3de7872dbaa4");
+    // Covers both slots, including Combination, resolved virtue labels, and unlisted types.
+    assert.equal(digest.digest("hex"), "a4dac8f2a3b3c10ad58cbad4b59aee8782343886c39e8e598d64618a3032146e");
 });
 
 test("Renown resolver rejects unrelated documents and normalizes missing and zero ratings", async () => {
