@@ -152,7 +152,7 @@ export function getPowerDice1List(itemData) {
     list.push({ value: "essence", label: game.i18n.localize("wod.advantages.essence"), group: advGroup });
   }
 
-  if (type === "wod.types.disciplinepower" || type === "wod.types.power") {
+  if (type === "wod.types.disciplinepower" || type === "wod.types.combination" || type === "wod.types.power") {
     list.push({ value: "path", label: game.i18n.localize("wod.advantages.path.headline"), group: advGroup });
 
     appendVirtues(list, itemData, "dice1");
@@ -230,7 +230,7 @@ export function getPowerDice2List(itemData) {
   }
 
   // Discipline powers can use attributes + path/virtues
-  if (type === "wod.types.disciplinepower" /*|| type === "disciplinepathpower"*/ || type === "wod.types.power") {
+  if (type === "wod.types.disciplinepower" || type === "wod.types.combination" || type === "wod.types.power") {
     const attrGroup = game.i18n.localize("wod.attributes.attributes");
 
     if (attrSetting === "5th") {
