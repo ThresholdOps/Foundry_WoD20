@@ -1,12 +1,22 @@
-# Compendium Gift Renown rolls in Foundry
+# Gift Renown in Foundry 14.371
 
-Tested commit: `b92483aec4f733c96f37ce626f9f1be5f6c993d0`
+WoD20 7.6.0 on `337f8f5f2cd0f3fea14a1d9b36925e12feaca6cd`. Upstream base: `2908c2b3c24d35a3b3a9e14205b0dc653751515a`.
 
-Foundry VTT 14.371, WoD20 7.6.0. Both rolls passed on the same PC Werewolf with Wits 3, Honor permanent 4 and Honor temporary 9.
+I saved a Gift in an editable world compendium, reloaded Foundry, reopened the editor, dragged the Gift onto the PC sheet, and rolled the embedded copy. I used an existing Gift with Wits already saved in the second field for each reverse-order test. Both PCs had Wits 3 and a Renown track with 4 permanent and 9 temporary dots.
 
-I saved each Gift in an editable world compendium, reloaded the client, reopened the item, dragged it onto the sheet and rolled the embedded copy. Glory, Honor and Wisdom appeared once in each selector. The second Gift already had Wits saved in its second field.
-
-| Fields after F5 | Fields on the actor | Chat card | d10 results | ChatMessage ID |
+| PC | Saved keys after F5 and after the drop | Chat caption | Individual d10s | Message ID |
 |---|---|---|---|---|
-| `wits + honor` | `wits + honor` | Wits (3) + Honor (4) | 6, 8, 2, 8, 7, 9, 7 | `EAQVhY8o3MqCXBQr` |
-| `honor + wits` | `honor + wits` | Honor (4) + Wits (3) | 2, 8, 3, 3, 3, 6, 9 | `eWVJ5XVl9QJUR7hr` |
+| Garou | wits + honor | Wits (3) + Honor (4) | 10, 7, 8, 6, 2, 9, 4 | `4vTbE5D9tOMzi8xy` |
+| Garou | honor + wits | Honor (4) + Wits (3) | 5, 2, 2, 4, 9, 4, 5 | `lDPhX3NsjArwM56y` |
+| Ratkin | wits + obligation | Wits (3) + Obligation (4) | 5, 2, 6, 1, 6, 4, 3 | `gIN83Qq845OFdSIy` |
+| Ratkin | obligation + wits | Obligation (4) + Wits (3) | 1, 5, 2, 2, 3, 4, 7 | `2bVRvIsWoBtoE7z3` |
+
+## Editor controls
+
+Both fields of the unowned compendium Gift offered the same 16 track IDs: succor, harmony, humor, obedience, innovation, glory, ferocity, chie, obligation, kagayaki, toku, wisdom, valor, cunning, honor, infamy. Rank was absent.
+
+I imported the PC Ratkin into a world Actor compendium. Both fields on its embedded Gift offered only the visible tracks on that PC: infamy, obligation, cunning. An unowned Gift in the world Items directory had no Renown group.
+
+I emptied the catalogue in memory to simulate an unavailable pack in the form. After editing only the bonus and reloading the client, the bonus was 1 and both saved keys were intact: `wits` and `obligation`. The Node suite separately exercises a rejected pack read.
+
+The isolated world finished with zero connected users. [Node tests and trial merge](https://github.com/ThresholdOps/wod20-qa/blob/ci-results/results/manual-50831204062.md).
