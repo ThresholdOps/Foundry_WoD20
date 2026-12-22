@@ -59,6 +59,9 @@ async function enrich(value) {
 function traitLabel(actor, system, slot) {
     const value = system[slot];
     if (!value) return "";
+    if (system.strictVirtue[slot]) {
+        return game.i18n.format("wod.dialog.power.exactvirtue", {virtue: game.i18n.localize("wod.advantages.virtue." + value)});
+    }
     const helpers = Handlebars.helpers;
     if (value === "path") {
         const path = actor.system?.advantages?.path;
@@ -110,8 +113,8 @@ async function buildRows(diffs, actor, localSystem, sourceSystem) {
     return rows;
 }
 
-function selectedValues(keys, system) {
-    return SYNC_GROUPS.filter(group => keys.includes(group.key)).map(group => groupValues(group, system));
+function selectedValues(keys, item) {
+    return SYNC_GROUPS.filter(group => keys.includes(group.key)).map(group => groupValues(group, item));
 }
 
 function sameJson(a, b) {
@@ -121,16 +124,16 @@ function sameJson(a, b) {
 export async function syncPowerFromCompendium(actorUuid, itemId) {
     const pair = await loadPair(actorUuid, itemId);
     if (!pair) return;
-    const localSystem = pair.target.toObject(true).system;
-    const sourceSystem = pair.source.toObject(true).system;
-    const diffs = diffPower(localSystem, sourceSystem);
+    const local = pair.target.toObject(true);
+    const source = pair.source.toObject(true);
+    const diffs = diffPower(local, source);
     if (!diffs.length) {
         ui.notifications.info(game.i18n.localize("wod.powerSync.noChanges"));
         return;
     }
 
     const modifiedTime = pair.target._stats?.modifiedTime;
-    const differences = await buildRows(diffs, foundry.utils.fromUuidSync(actorUuid), localSystem, sourceSystem);
+    const differences = await buildRows(diffs, foundry.utils.fromUuidSync(actorUuid), local.system, source.system);
     const content = await foundry.applications.handlebars.renderTemplate(TEMPLATE, {
         localName: pair.target.name, sourceName: pair.source.name, sourceUuid: pair.uuid, differences
     });
@@ -143,19 +146,19 @@ export async function syncPowerFromCompendium(actorUuid, itemId) {
         ]
     });
     if (!Array.isArray(selected)) return;
-    const changes = buildPowerChanges(diffs, selected, localSystem);
-    if (!Object.keys(changes).length) return;
     const keys = diffs.map(diff => diff.key).filter(key => selected.includes(key));
+
+    if (!keys.length) return;
 
     // Read the target and the source again, and stop if anything shown has changed.
     const current = await loadPair(actorUuid, itemId);
     if (!current) return;
     if (current.target !== pair.target || current.uuid !== pair.uuid
         || current.target._stats?.modifiedTime !== modifiedTime
-        || !sameJson(selectedValues(keys, current.target.toObject(true).system), selectedValues(keys, localSystem))
-        || !sameJson(selectedValues(keys, current.source.toObject(true).system), selectedValues(keys, sourceSystem))) {
+        || !sameJson(selectedValues(keys, current.target.toObject(true)), selectedValues(keys, local))
+        || !sameJson(selectedValues(keys, current.source.toObject(true)), selectedValues(keys, source))) {
         return warn("wod.powerSync.changed");
     }
-    await current.target.update(changes);
+    await current.target.update(buildPowerChanges(diffs, keys, current.target));
     ui.notifications.info(game.i18n.localize("wod.powerSync.updated"));
 }

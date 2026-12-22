@@ -1,6 +1,5 @@
 // Pure helpers for updating a Power on a PC from its compendium source.
-// No imports and no Foundry globals, so the file can be tested directly and
-// imported by handlebars.js without creating an import cycle.
+import { strictVirtueKey, supportsStrictVirtues } from "./select/virtue-labels.js";
 
 /**
  * The groups of fields that can be synced. Add new fields here.
@@ -38,8 +37,12 @@ function sameValue(group, before, after) {
 }
 
 /** The values of one group, keyed by path. */
-export function groupValues(group, system) {
-    return Object.fromEntries(group.paths.map(path => [path, system?.[path]]));
+export function groupValues(group, item) {
+    const values = Object.fromEntries(group.paths.map(path => [path, item.system?.[path]]));
+    if (group.key === "pool") {
+        values.strictVirtue = Object.fromEntries(POOL_SLOTS.map(slot => [slot, strictVirtueKey(item, slot)]));
+    }
+    return values;
 }
 
 /**
@@ -47,34 +50,46 @@ export function groupValues(group, system) {
  * source is not a difference. The pool is not offered when the source uses a
  * secondary ability ("custom"), since that points at an item on another actor.
  */
-export function diffPower(localSystem, sourceSystem) {
+export function diffPower(target, source) {
     const diffs = [];
     for (const group of SYNC_GROUPS) {
-        if (group.key === "pool" && usesCustomSlot(sourceSystem)) continue;
-        const differs = group.paths.some(path => sourceSystem?.[path] !== undefined
-            && !sameValue(group, localSystem?.[path], sourceSystem[path]));
+        if (group.key === "pool" && usesCustomSlot(source.system)) continue;
+        const local = groupValues(group, target);
+        const incoming = groupValues(group, source);
+        const differs = group.paths.some(path => incoming[path] !== undefined &&
+            (!sameValue(group, local[path], incoming[path]) || local.strictVirtue?.[path] !== incoming.strictVirtue?.[path]));
         if (!differs) continue;
         diffs.push({
             key: group.key,
             label: group.label,
             group,
-            local: groupValues(group, localSystem),
-            source: groupValues(group, sourceSystem)
+            local,
+            source: incoming
         });
     }
     return diffs;
 }
 
-/** { "system.<path>": value } for the selected groups. */
-export function buildPowerChanges(diffs, selectedKeys, localSystem) {
+/** One embedded Item update for all selected fields and their pool modes. */
+export function buildPowerChanges(diffs, selectedKeys, target) {
     const changes = {};
     for (const diff of diffs) {
         if (!selectedKeys.includes(diff.key)) continue;
-        for (const [path, value] of Object.entries(diff.source)) {
+        for (const path of diff.group.paths) {
+            const value = diff.source[path];
             if (value !== undefined) changes["system." + path] = value;
         }
+        if (diff.key === "pool" && supportsStrictVirtues(target)) {
+            for (const slot of POOL_SLOTS) {
+                if (diff.source[slot] === undefined) continue;
+                if (diff.source.strictVirtue[slot]) changes["flags.worldofdarkness.strictVirtue." + slot] = true;
+                else if (Object.hasOwn(target.flags?.worldofdarkness?.strictVirtue ?? {}, slot)) {
+                    changes["flags.worldofdarkness.strictVirtue.-=" + slot] = null;
+                }
+            }
+        }
         // A local secondary ability belongs to the old pool; clear it when the pool is replaced.
-        if (diff.key === "pool" && usesCustomSlot(localSystem)) {
+        if (diff.key === "pool" && usesCustomSlot(target.system)) {
             changes["system.secondaryabilityid"] = "";
         }
     }

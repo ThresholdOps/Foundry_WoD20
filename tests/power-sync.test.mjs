@@ -36,13 +36,19 @@ function setup({system = localData, source = sourceData} = {}) {
     actor.items.set("copy", target);
     for (const doc of [target, sourceDoc]) doc.toObject = raw => {
         assert.equal(raw, true);
-        return {system: structuredClone(doc.system)};
+        return structuredClone({type: doc.type, system: doc.system, flags: doc.flags});
     };
     target.update = async change => {
         f.updates.push(change);
-        for (const [path, value] of Object.entries(change)) target.system[path.slice("system.".length)] = value;
+        for (const [path, value] of Object.entries(change)) {
+            const parts = path.split(".");
+            const leaf = parts.pop();
+            const parent = parts.reduce((obj, key) => obj[key] ??= {}, target);
+            if (leaf.startsWith("-=")) delete parent[leaf.slice(2)];
+            else parent[leaf] = value;
+        }
     };
-    globalThis.game = {user, packs: new Map([[sourceDoc.pack, pack]]), i18n: {localize: key => key}};
+    globalThis.game = {user, packs: new Map([[sourceDoc.pack, pack]]), i18n: {localize: key => key, format: (key, {virtue}) => key + ": " + virtue}};
     globalThis.ui = {notifications: {info: s => f.notices.push(s), warn: s => f.warnings.push(s)}};
     globalThis.Handlebars = {helpers: {
         getAttributes: value => "attr:" + value,
@@ -139,12 +145,12 @@ test("SYNC_GROUPS lists description, system, difficulty and the pool", () => {
 test("a field missing in the source is not a difference", () => {
     const {details, ...source} = sourceData;
     assert.ok(details);
-    assert.deepEqual(diffPower(localData, source).map(diff => diff.key), ["description", "difficulty"]);
+    assert.deepEqual(diffPower({system: localData}, {system: source}).map(diff => diff.key), ["description", "difficulty"]);
 });
 
 test("buildPowerChanges writes only the selected groups", () => {
-    const diffs = diffPower(localData, {...sourceData, dice1: "dexterity"});
-    assert.deepEqual(buildPowerChanges(diffs, ["details", "pool"], localData), {
+    const diffs = diffPower({system: localData}, {system: {...sourceData, dice1: "dexterity"}});
+    assert.deepEqual(buildPowerChanges(diffs, ["details", "pool"], {system: localData}), {
         "system.details": "Printed rule",
         "system.dice1": "dexterity", "system.dice2": "glory", "system.bonus": 1, "system.isrollable": true
     });
@@ -224,6 +230,86 @@ test("replacing a local secondary-ability pool clears secondaryabilityid in the 
     assert.equal(f.preview.differences[0].local.pool, "attr:wits + secondary:abilityItem + 1");
     assert.deepEqual(f.updates, [{"system.dice1": "wits", "system.dice2": "glory", "system.bonus": 1,
         "system.isrollable": true, "system.secondaryabilityid": ""}]);
+});
+
+function virtuePool() {
+    const system = {...sourceData, type: "wod.types.disciplinepower", dice1: "conscience", dice2: "conscience"};
+    const f = setup({system, source: system});
+    for (const doc of [f.target, f.source]) doc.flags = {worldofdarkness: {strictVirtue: {}, other: 12}, otherModule: {keep: true}};
+    return f;
+}
+
+for (const slot of ["dice1", "dice2"]) {
+    for (const exact of [true, false]) {
+        test(`Pool changes only the mode of ${slot} to ${exact ? "exact" : "ordinary"}`, async () => {
+            const f = virtuePool();
+            (exact ? f.source : f.target).flags.worldofdarkness.strictVirtue[slot] = true;
+            const other = slot === "dice1" ? "dice2" : "dice1";
+            for (const doc of [f.source, f.target]) doc.flags.worldofdarkness.strictVirtue[other] = true;
+            f.selected = ["pool"];
+            await f.run();
+            assert.deepEqual(f.rows(), ["pool"]);
+            const row = f.preview.differences[0];
+            const index = slot === "dice1" ? 0 : 1;
+            const field = side => row[side].pool.split(" + ")[index];
+            assert.match(field(exact ? "source" : "local"), /exactvirtue.*conscience/);
+            assert.doesNotMatch(field(exact ? "local" : "source"), /exactvirtue/);
+            assert.equal(f.updates.length, 1);
+            assert.equal(f.updates[0]["system." + slot], "conscience");
+            const path = "flags.worldofdarkness.strictVirtue." + (exact ? "" : "-=") + slot;
+            assert.equal(f.updates[0][path], exact ? true : null);
+            assert.deepEqual(f.target.flags, f.source.flags);
+            assert.deepEqual(f.warnings, []);
+        });
+    }
+    for (const side of ["target", "source"]) {
+        test(`a ${side} mode-only change in ${slot} blocks a pending Pool write`, async () => {
+            const f = virtuePool();
+            f.source.system.bonus++;
+            f.duringPreview = () => { f[side].flags.worldofdarkness.strictVirtue[slot] = true; };
+            f.selected = ["pool"];
+            await f.run();
+            assert.deepEqual(f.warnings, ["wod.powerSync.changed"]);
+            assert.deepEqual(f.updates, []);
+        });
+    }
+}
+
+test("syncing difficulty leaves both pool modes alone", async () => {
+    const f = virtuePool();
+    f.target.flags.worldofdarkness.strictVirtue.dice1 = true;
+    f.source.flags.worldofdarkness.strictVirtue.dice2 = true;
+    f.source.system.difficulty = 8;
+    f.selected = ["difficulty"];
+    await f.run();
+    assert.deepEqual(f.rows(), ["difficulty", "pool"]);
+    assert.deepEqual(f.updates, [{"system.difficulty": 8}]);
+    assert.deepEqual(f.target.flags.worldofdarkness.strictVirtue, {dice1: true});
+});
+
+test("matching ordinary pools ignore inactive flags", async () => {
+    for (const [type, key] of [["wod.types.disciplinepower", "wits"], ["wod.types.gift", "conscience"]]) {
+        const system = {...sourceData, type, dice1: key};
+        const f = setup({system, source: system});
+        f.source.flags = {worldofdarkness: {strictVirtue: {dice1: true}}};
+        await f.run();
+        assert.equal(f.preview, undefined);
+        assert.deepEqual(f.notices, ["wod.powerSync.noChanges"]);
+        assert.deepEqual(f.updates, []);
+    }
+});
+
+test("a stale flag on a local custom slot cannot make the incoming ordinary virtue exact", async () => {
+    const f = virtuePool();
+    f.target.system.dice1 = "custom";
+    f.target.system.secondaryabilityid = "abilityItem";
+    f.target.flags.worldofdarkness.strictVirtue.dice1 = true;
+    f.selected = ["pool"];
+    await f.run();
+    assert.equal(f.updates.length, 1);
+    assert.deepEqual(f.target.flags.worldofdarkness.strictVirtue, {});
+    assert.equal(f.target.system.secondaryabilityid, "");
+    assert.equal(f.target.system.dice1, "conscience");
 });
 
 // --- Difficulty ------------------------------------------------------------------------------
