@@ -1,0 +1,618 @@
+{
+  "mode": "prototype",
+  "cases": [
+    {
+      "phase": "owner-removes-then-spends",
+      "initial": [
+        {
+          "client": "Gamemaster",
+          "card": [
+            12,
+            12
+          ],
+          "map": [
+            12,
+            12
+          ],
+          "item": [
+            12,
+            12
+          ],
+          "perturn": 1
+        },
+        {
+          "client": "Race Owner",
+          "card": [
+            12,
+            12
+          ],
+          "map": [
+            12,
+            12
+          ],
+          "item": [
+            12,
+            12
+          ],
+          "perturn": 1
+        }
+      ],
+      "atEight": [
+        {
+          "client": "Gamemaster",
+          "card": [
+            8,
+            10
+          ],
+          "map": [
+            8,
+            10
+          ],
+          "item": [
+            8,
+            10
+          ],
+          "perturn": 1
+        },
+        {
+          "client": "Race Owner",
+          "card": [
+            8,
+            10
+          ],
+          "map": [
+            8,
+            10
+          ],
+          "item": [
+            8,
+            10
+          ],
+          "perturn": 1
+        }
+      ],
+      "afterF5": [
+        {
+          "client": "Gamemaster",
+          "card": [
+            10,
+            10
+          ],
+          "map": [
+            10,
+            10
+          ],
+          "item": [
+            10,
+            10
+          ],
+          "perturn": 1
+        },
+        {
+          "client": "Race Owner",
+          "card": [
+            10,
+            10
+          ],
+          "map": [
+            10,
+            10
+          ],
+          "item": [
+            10,
+            10
+          ],
+          "perturn": 1
+        }
+      ],
+      "pass": false
+    },
+    {
+      "phase": "GM-removes-during-owner-spend",
+      "initial": [
+        {
+          "client": "Gamemaster",
+          "card": [
+            12,
+            12
+          ],
+          "map": [
+            12,
+            12
+          ],
+          "item": [
+            12,
+            12
+          ],
+          "perturn": 1
+        },
+        {
+          "client": "Race Owner",
+          "card": [
+            12,
+            12
+          ],
+          "map": [
+            12,
+            12
+          ],
+          "item": [
+            12,
+            12
+          ],
+          "perturn": 1
+        }
+      ],
+      "atEight": [
+        {
+          "client": "Gamemaster",
+          "card": [
+            8,
+            10
+          ],
+          "map": [
+            8,
+            10
+          ],
+          "item": [
+            8,
+            10
+          ],
+          "perturn": 1
+        },
+        {
+          "client": "Race Owner",
+          "card": [
+            8,
+            10
+          ],
+          "map": [
+            8,
+            10
+          ],
+          "item": [
+            8,
+            10
+          ],
+          "perturn": 1
+        }
+      ],
+      "afterF5": [
+        {
+          "client": "Gamemaster",
+          "card": [
+            10,
+            10
+          ],
+          "map": [
+            10,
+            10
+          ],
+          "item": [
+            10,
+            10
+          ],
+          "perturn": 1
+        },
+        {
+          "client": "Race Owner",
+          "card": [
+            10,
+            10
+          ],
+          "map": [
+            10,
+            10
+          ],
+          "item": [
+            10,
+            10
+          ],
+          "perturn": 1
+        }
+      ],
+      "pass": false
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "phase": "owner-removes-then-spends",
+      "kind": "send",
+      "doc": "Actor",
+      "fields": {
+        "flags.worldofdarkness.qaBloodCapacity": false
+      },
+      "author": "Race Owner",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 2,
+      "phase": "owner-removes-then-spends",
+      "kind": "ack",
+      "doc": "Actor",
+      "fields": {
+        "flags.worldofdarkness.qaBloodCapacity": false
+      },
+      "author": "Race Owner",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 3,
+      "phase": "owner-removes-then-spends",
+      "kind": "applied",
+      "doc": "Actor",
+      "fields": {
+        "flags.worldofdarkness.qaBloodCapacity": false
+      },
+      "author": "Race Owner",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 4,
+      "phase": "owner-removes-then-spends",
+      "kind": "send",
+      "doc": "Item",
+      "fields": {
+        "system.max": 10,
+        "system.temporary": 10
+      },
+      "author": "Race Owner",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 5,
+      "phase": "owner-removes-then-spends",
+      "kind": "applied",
+      "doc": "Actor",
+      "fields": {
+        "flags.worldofdarkness.qaBloodCapacity": false
+      },
+      "author": "Race Owner",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 6,
+      "phase": "owner-removes-then-spends",
+      "kind": "held-clamp",
+      "doc": "Item",
+      "fields": {
+        "system.max": 10,
+        "system.temporary": 10
+      },
+      "author": "Gamemaster",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 7,
+      "phase": "owner-removes-then-spends",
+      "kind": "applied",
+      "doc": "Item",
+      "fields": {
+        "system.max": 10,
+        "system.temporary": 10
+      },
+      "author": "Race Owner",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 8,
+      "phase": "owner-removes-then-spends",
+      "kind": "ack",
+      "doc": "Item",
+      "fields": {
+        "system.max": 10,
+        "system.temporary": 10
+      },
+      "author": "Race Owner",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 9,
+      "phase": "owner-removes-then-spends",
+      "kind": "applied",
+      "doc": "Item",
+      "fields": {
+        "system.max": 10,
+        "system.temporary": 10
+      },
+      "author": "Race Owner",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 10,
+      "phase": "owner-removes-then-spends",
+      "kind": "send",
+      "doc": "Item",
+      "fields": {
+        "system.temporary": 8
+      },
+      "author": "Race Owner",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 11,
+      "phase": "owner-removes-then-spends",
+      "kind": "ack",
+      "doc": "Item",
+      "fields": {
+        "system.temporary": 8
+      },
+      "author": "Race Owner",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 12,
+      "phase": "owner-removes-then-spends",
+      "kind": "applied",
+      "doc": "Item",
+      "fields": {
+        "system.temporary": 8
+      },
+      "author": "Race Owner",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 13,
+      "phase": "owner-removes-then-spends",
+      "kind": "applied",
+      "doc": "Item",
+      "fields": {
+        "system.temporary": 8
+      },
+      "author": "Race Owner",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 14,
+      "phase": "owner-removes-then-spends",
+      "kind": "send",
+      "doc": "Item",
+      "fields": {
+        "system.max": 10,
+        "system.temporary": 10
+      },
+      "author": "Gamemaster",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 15,
+      "phase": "owner-removes-then-spends",
+      "kind": "ack",
+      "doc": "Item",
+      "fields": {
+        "system.max": 10,
+        "system.temporary": 10
+      },
+      "author": "Gamemaster",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 16,
+      "phase": "owner-removes-then-spends",
+      "kind": "applied",
+      "doc": "Item",
+      "fields": {
+        "system.temporary": 10
+      },
+      "author": "Gamemaster",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 17,
+      "phase": "owner-removes-then-spends",
+      "kind": "applied",
+      "doc": "Item",
+      "fields": {
+        "system.temporary": 10
+      },
+      "author": "Gamemaster",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 18,
+      "phase": "GM-removes-during-owner-spend",
+      "kind": "held-spend",
+      "doc": "Item",
+      "fields": {
+        "system.temporary": 8
+      },
+      "author": "Race Owner",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 19,
+      "phase": "GM-removes-during-owner-spend",
+      "kind": "send",
+      "doc": "Actor",
+      "fields": {
+        "flags.worldofdarkness.qaBloodCapacity": false
+      },
+      "author": "Gamemaster",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 20,
+      "phase": "GM-removes-during-owner-spend",
+      "kind": "ack",
+      "doc": "Actor",
+      "fields": {
+        "flags.worldofdarkness.qaBloodCapacity": false
+      },
+      "author": "Gamemaster",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 21,
+      "phase": "GM-removes-during-owner-spend",
+      "kind": "applied",
+      "doc": "Actor",
+      "fields": {
+        "flags.worldofdarkness.qaBloodCapacity": false
+      },
+      "author": "Gamemaster",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 22,
+      "phase": "GM-removes-during-owner-spend",
+      "kind": "send",
+      "doc": "Item",
+      "fields": {
+        "system.max": 10,
+        "system.temporary": 10
+      },
+      "author": "Race Owner",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 23,
+      "phase": "GM-removes-during-owner-spend",
+      "kind": "applied",
+      "doc": "Actor",
+      "fields": {
+        "flags.worldofdarkness.qaBloodCapacity": false
+      },
+      "author": "Gamemaster",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 24,
+      "phase": "GM-removes-during-owner-spend",
+      "kind": "held-clamp",
+      "doc": "Item",
+      "fields": {
+        "system.max": 10,
+        "system.temporary": 10
+      },
+      "author": "Gamemaster",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 25,
+      "phase": "GM-removes-during-owner-spend",
+      "kind": "ack",
+      "doc": "Item",
+      "fields": {
+        "system.max": 10,
+        "system.temporary": 10
+      },
+      "author": "Race Owner",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 26,
+      "phase": "GM-removes-during-owner-spend",
+      "kind": "applied",
+      "doc": "Item",
+      "fields": {
+        "system.max": 10,
+        "system.temporary": 10
+      },
+      "author": "Race Owner",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 27,
+      "phase": "GM-removes-during-owner-spend",
+      "kind": "applied",
+      "doc": "Item",
+      "fields": {
+        "system.max": 10,
+        "system.temporary": 10
+      },
+      "author": "Race Owner",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 28,
+      "phase": "GM-removes-during-owner-spend",
+      "kind": "send",
+      "doc": "Item",
+      "fields": {
+        "system.temporary": 8
+      },
+      "author": "Race Owner",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 29,
+      "phase": "GM-removes-during-owner-spend",
+      "kind": "ack",
+      "doc": "Item",
+      "fields": {
+        "system.temporary": 8
+      },
+      "author": "Race Owner",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 30,
+      "phase": "GM-removes-during-owner-spend",
+      "kind": "applied",
+      "doc": "Item",
+      "fields": {
+        "system.temporary": 8
+      },
+      "author": "Race Owner",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 31,
+      "phase": "GM-removes-during-owner-spend",
+      "kind": "applied",
+      "doc": "Item",
+      "fields": {
+        "system.temporary": 8
+      },
+      "author": "Race Owner",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 32,
+      "phase": "GM-removes-during-owner-spend",
+      "kind": "send",
+      "doc": "Item",
+      "fields": {
+        "system.max": 10,
+        "system.temporary": 10
+      },
+      "author": "Gamemaster",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 33,
+      "phase": "GM-removes-during-owner-spend",
+      "kind": "ack",
+      "doc": "Item",
+      "fields": {
+        "system.max": 10,
+        "system.temporary": 10
+      },
+      "author": "Gamemaster",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 34,
+      "phase": "GM-removes-during-owner-spend",
+      "kind": "applied",
+      "doc": "Item",
+      "fields": {
+        "system.temporary": 10
+      },
+      "author": "Gamemaster",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 35,
+      "phase": "GM-removes-during-owner-spend",
+      "kind": "applied",
+      "doc": "Item",
+      "fields": {
+        "system.temporary": 10
+      },
+      "author": "Gamemaster",
+      "client": "Gamemaster"
+    }
+  ]
+}
