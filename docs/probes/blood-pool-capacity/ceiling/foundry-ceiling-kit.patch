@@ -1,0 +1,158 @@
+diff --git a/docs/probes/blood-pool-capacity/race/ceiling.patch b/docs/probes/blood-pool-capacity/race/ceiling.patch
+new file mode 100644
+index 0000000..4537385
+--- /dev/null
++++ b/docs/probes/blood-pool-capacity/race/ceiling.patch
+@@ -0,0 +1,71 @@
++diff --git a/module/actor/data/wod-actor-base.js b/module/actor/data/wod-actor-base.js
++index 8411130..8a5c920 100644
++--- a/module/actor/data/wod-actor-base.js
+++++ b/module/actor/data/wod-actor-base.js
++@@ -1148,21 +1148,20 @@ export class WoDActor extends Actor {
++         const bloodpoolMax = this._calculteMaxBlood(generation) + bonus;
++         const bloodSpending = this._calculteMaxBloodSpend(generation);
++ 
++-        if ((adv.system.max != bloodpoolMax) || (adv.system.perturn != bloodSpending) ||
++-            (adv.system.temporary > bloodpoolMax)) {
++-            actorData.system.advantages[key].system.max = bloodpoolMax;
++-            actorData.system.advantages[key].system.perturn = bloodSpending;
+++        const target = actorData.system.advantages[key].system;
+++        const update = {};
++ 
++-            if (actorData.system.advantages[key].system.temporary > bloodpoolMax) {
++-                actorData.system.advantages[key].system.temporary = bloodpoolMax;
++-            }
+++        if (adv.system.max != bloodpoolMax) update["system.max"] = target.max = bloodpoolMax;
+++        if (adv.system.perturn != bloodSpending) update["system.perturn"] = target.perturn = bloodSpending;
+++        // Never write the current blood here: another client may just have spent some. A lower maximum
+++        // is recorded as a ceiling, which can only reduce the blood, whatever order the writes arrive in.
+++        if (adv.system.temporary > bloodpoolMax) {
+++            update["system.ceiling"] = target.ceiling = bloodpoolMax;
+++        }
+++        target.temporary = Math.min(adv.system.temporary, bloodpoolMax);
++ 
++-            itemList.push({
++-                _id: adv._id,
++-                "system.max": bloodpoolMax,
++-                "system.perturn": bloodSpending,
++-                "system.temporary": actorData.system.advantages[key].system.temporary
++-            });
+++        if (Object.keys(update).length > 0) {
+++            itemList.push({ _id: adv._id, ...update });
++         }
++     }
++ 
++diff --git a/module/items/datamodel/advantage-item-datamodel.js b/module/items/datamodel/advantage-item-datamodel.js
++index 066021f..dee1763 100644
++--- a/module/items/datamodel/advantage-item-datamodel.js
+++++ b/module/items/datamodel/advantage-item-datamodel.js
++@@ -35,6 +35,8 @@ export default class AdvantageDataModel extends foundry.abstract.TypeDataModel {
++ 
++         schema.permanent = new fields.NumberField({...valueInteger});
++         schema.temporary = new fields.NumberField({...valueInteger});
+++        // Lowest maximum since the current value was last set; null = no cap.
+++        schema.ceiling = new fields.NumberField({required: true, nullable: true, integer: true, initial: null, min: 0});
++         schema.max = new fields.NumberField({...valueMax});
++         schema.roll = new fields.NumberField({...valueInteger});
++         schema.perturn = new fields.NumberField({...valueInteger});
++@@ -54,6 +56,7 @@ export default class AdvantageDataModel extends foundry.abstract.TypeDataModel {
++ 
++     prepareDerivedData() {
++         super.prepareDerivedData();
+++        if (this.id === "bloodpool") this.temporary = Math.min(this.temporary, this.ceiling ?? Infinity);
++         // These virtues contribute their permanent dots to a pool even without a standalone roll.
++         if (this.usesHunterVirtueRating) this.roll = this.permanent;
++     }
++diff --git a/module/scripts/action-helpers.js b/module/scripts/action-helpers.js
++index 30a1ed5..e6a8557 100644
++--- a/module/scripts/action-helpers.js
+++++ b/module/scripts/action-helpers.js
++@@ -993,6 +993,7 @@ export const OnDotCounterChange = async function (event, target) {
++ 		}
++ 		
++ 		setNested(itemData, path, newValue);		
+++		if (item.system?.id === "bloodpool") itemData.system.ceiling = null;
++ 
++ 		await item.update(itemData);
++ 	} 
+diff --git a/docs/probes/blood-pool-capacity/race/race.cjs b/docs/probes/blood-pool-capacity/race/race.cjs
+index df8b0ad..cd24ee9 100644
+--- a/docs/probes/blood-pool-capacity/race/race.cjs
++++ b/docs/probes/blood-pool-capacity/race/race.cjs
+@@ -33,7 +33,7 @@ async function instrument({actorId, poolId}) {
+         const fields=Object.fromEntries(Object.entries(flat).filter(([k])=>k!=="_id"));
+         if(r.type==="Item"){
+             if(fields["system.temporary"]===8) await q.gate("spend",fields);
+-            if(fields["system.temporary"]===10) await q.gate("clamp",fields);
++            if(fields["system.temporary"]===10||fields["system.ceiling"]===10) await q.gate("clamp",fields);
+         }
+         await log("send",r.type,fields);
+         const result=await send.call(this,event,r,...rest);
+@@ -122,8 +122,8 @@ async function main(){
+             await pair(p=>p.evaluate(instrument,fixture));
+             await pair(p=>p.evaluate(()=>{raceProbe.enabled=true;}));
+             const remover=overlap?gm:owner;
+-            const delayed=mode==="prototype"?gm:remover;
+-            const key=mode==="prototype"?"clamp":"read";
++            const delayed=mode==="after-update"?remover:gm;
++            const key=mode==="after-update"?"read":"clamp";
+             await arm(delayed,key);
+             if(overlap){
+                 await arm(owner,"spend"); await click(owner,8); await held(owner,"spend");
+@@ -134,8 +134,15 @@ async function main(){
+             if(overlap) await release(owner,"spend"); else await click(owner,8);
+             await pair(p=>blood(p,8,10));
+             const atEight=await pair(snapshot);
++            const before=events.length;
+             await release(delayed,key);
+-            await pair(p=>blood(p,10,10));
++            if(mode==="ceiling"){
++                // The released write must have reached both clients before the reload.
++                const acked=()=>events.slice(before).some(e=>e.kind==="ack"&&e.client==="Gamemaster"&&e.fields["system.ceiling"]===10);
++                for(let i=0;i<140&&!acked();i++) await new Promise(r=>setTimeout(r,100));
++                assert.ok(acked(),"the held ceiling write was not acknowledged");
++                await pair(p=>p.waitForFunction(id=>game.actors.get(id).api.getAdvantage("bloodpool")._source.system.ceiling===10,actorId,{timeout:14000}));
++            } else await pair(p=>blood(p,10,10));
+             await pair(p=>p.reload({waitUntil:"domcontentloaded"}));
+             await pair(async p=>{
+                 try {await p.waitForFunction(()=>globalThis.game?.ready,null,{timeout:85000});}
+@@ -145,6 +152,20 @@ async function main(){
+             cases.push({phase,initial,atEight,afterF5,pass:afterF5.every(x=>x.item[0]===8&&x.item[1]===10)});
+             console.log("CASE",JSON.stringify(cases.at(-1)));
+         }
++        if(mode==="ceiling") for(const remover of [owner,gm]){
++            phase="spend-then-"+(remover===gm?"GM":"owner")+"-removes";
++            await pair(open);await flag(gm,true);
++            await gm.waitForFunction(id=>game.actors.get(id).api.getAdvantage("bloodpool")._source.system.max===12,actorId);
++            await click(gm,12);await pair(p=>blood(p,12,12));const initial=await pair(snapshot);
++            await pair(p=>p.evaluate(instrument,fixture));await pair(p=>p.evaluate(()=>{raceProbe.enabled=true;}));
++            await click(owner,8);await pair(p=>blood(p,8,12));
++            await flag(remover,false);await pair(p=>blood(p,8,10));const atEight=await pair(snapshot);
++            await pair(p=>p.reload({waitUntil:"domcontentloaded"}));
++            await pair(p=>p.waitForFunction(()=>globalThis.game?.ready,null,{timeout:85000}));await pair(open);
++            const afterF5=await pair(snapshot);
++            cases.push({phase,initial,atEight,afterF5,pass:afterF5.every(x=>x.item[0]===8&&x.item[1]===10)});
++            console.log("CASE",JSON.stringify(cases.at(-1)));
++        }
+         await Promise.all(clients.map(p=>p.context().close()));
+         for(let i=0;i<50&&(await status()).users;i++)await new Promise(r=>setTimeout(r,200));
+         assert.equal((await status()).users,0);
+diff --git a/docs/probes/blood-pool-capacity/race/run.sh b/docs/probes/blood-pool-capacity/race/run.sh
+index 1413e9e..1a88530 100644
+--- a/docs/probes/blood-pool-capacity/race/run.sh
++++ b/docs/probes/blood-pool-capacity/race/run.sh
+@@ -16,12 +16,13 @@ cp "$root/acceptance-831/data/Config/license.json" "$d/Config/"
+ cp -a "$root/acceptance-831/data/Data/worlds/$world" "$d/Data/worlds/"
+ git -C "$repo" archive "$sha" | tar -xf - -C "$sys"
+ (cd "$sys" && patch -p1 < "$evidence/prototype.patch")
++if [[ $1 == ceiling ]]; then (cd "$sys" && patch -p1 < "$here/ceiling.patch"); fi
+ if [[ $1 == after-update ]]; then python3 "$here/variant.py" "$sys/module/actor/data/wod-actor-base.js"; fi
+ python3 -c 'import json,sys;json.dump(dict(unixSocket=sys.argv[1],port=None,upnp=False,telemetry=False),sys.stdout)' "$d/server.sock" > "$d/Config/options.json"
+ "$root/node24/bin/node" "$root/integration-1366/app-14.371/main.js" --dataPath="$d" --world="$world" --noupnp >"$d/server.log" 2>&1 &
+ pid=$!
+ for i in {1..100}; do if curl -fsS --unix-socket "$d/server.sock" http://localhost/api/status 2>/dev/null | grep -q "$world"; then break; fi; kill -0 "$pid"; sleep 1; done
+-for f in system.json module/actor/data/wod-actor-base.js module/scripts/action-helpers.js module/handlebars.js; do
++for f in system.json module/actor/data/wod-actor-base.js module/scripts/action-helpers.js module/items/datamodel/advantage-item-datamodel.js module/handlebars.js; do
+   curl -fsS --unix-socket "$d/server.sock" "http://localhost/systems/worldofdarkness/$f" | cmp - "$sys/$f"
+ done
+ export QA_CHROME="$root/acceptance-750-review/browser-runtime/chrome-headless-shell-linux64/chrome-headless-shell"
