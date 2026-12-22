@@ -1,0 +1,15 @@
+{"step":"start","ui":[3,10,1],"actor":[3,10,1],"item":[3,10,1]}
+{"step":"activate","ui":[3,12,1],"actor":[3,12,1],"item":[3,12,1]}
+{"step":"recalculate-1","ui":[3,12,1],"actor":[3,12,1],"item":[3,12,1]}
+{"step":"recalculate-2","ui":[3,12,1],"actor":[3,12,1],"item":[3,12,1]}
+{"step":"recalculate-3","ui":[3,12,1],"actor":[3,12,1],"item":[3,12,1]}
+{"step":"reload-active","ui":[3,12,1],"actor":[3,12,1],"item":[3,12,1]}
+{"step":"feed","ui":[12,12,1],"actor":[12,12,1],"item":[12,12,1]}
+{"step":"last-square-again","ui":[12,12,1],"actor":[12,12,1],"item":[12,12,1]}
+{"step":"spend-one","ui":[11,12,1],"actor":[11,12,1],"item":[11,12,1]}
+{"step":"remove-above-cap","ui":[10,10,1],"actor":[10,10,1],"item":[10,10,1]}
+{"step":"reload-clamped","ui":[10,10,1],"actor":[10,10,1],"item":[10,10,1]}
+{"step":"reactivate","ui":[10,12,1],"actor":[10,12,1],"item":[10,12,1]}
+{"step":"set-seven","ui":[7,12,1],"actor":[7,12,1],"item":[7,12,1]}
+{"step":"remove-below-cap","ui":[7,10,1],"actor":[7,10,1],"item":[7,10,1]}
+{"step":"reload-seven","ui":[7,10,1],"actor":[7,10,1],"item":[7,10,1]}

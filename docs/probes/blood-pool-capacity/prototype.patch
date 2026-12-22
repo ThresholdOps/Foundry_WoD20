@@ -1,0 +1,18 @@
+--- a/module/actor/data/wod-actor-base.js
++++ b/module/actor/data/wod-actor-base.js
+@@ -1143,10 +1143,13 @@
+         }
+ 
+         const generation = actorData.system.bio.splatfields.generation.value - actorData.system.bio.splatfields.generation.mod;
+-        const bloodpoolMax = this._calculteMaxBlood(generation);
++        // A persistent flag simulates the active capacity bonus in this probe.
++        const bonus = actorData.flags?.worldofdarkness?.qaBloodCapacity === true ? 2 : 0;
++        const bloodpoolMax = this._calculteMaxBlood(generation) + bonus;
+         const bloodSpending = this._calculteMaxBloodSpend(generation);
+ 
+-        if ((adv.system.max != bloodpoolMax) || (adv.system.perturn != bloodSpending)) {
++        if ((adv.system.max != bloodpoolMax) || (adv.system.perturn != bloodSpending) ||
++            (adv.system.temporary > bloodpoolMax)) {
+             actorData.system.advantages[key].system.max = bloodpoolMax;
+             actorData.system.advantages[key].system.perturn = bloodSpending;
+ 
