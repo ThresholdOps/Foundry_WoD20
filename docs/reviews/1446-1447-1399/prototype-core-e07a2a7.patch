@@ -1,0 +1,152 @@
+diff --git a/module/dialogs/dialog-aretecasting.js b/module/dialogs/dialog-aretecasting.js
+index 9a277d6..ecfd14c 100644
+--- a/module/dialogs/dialog-aretecasting.js
++++ b/module/dialogs/dialog-aretecasting.js
+@@ -1,3 +1,4 @@
++import BonusHelper from "../scripts/bonus-helpers.js";
+ import { DiceRoller } from "../scripts/roll-dice.js";
+ import { DiceRollContainer } from "../scripts/roll-dice.js";
+ 
+@@ -439,7 +440,7 @@ export class DialogAreteCasting extends FormApplication {
+             
+             if (this.actor.type === "PC") {
+                 const arete = this.actor.api?.getAdvantage("arete");
+-                template.push(`${game.i18n.localize("wod.advantages.arete")} (${arete?.system?.roll ?? 0})`);
++                template.push(`${game.i18n.localize("wod.advantages.arete")} (${(arete?.system?.roll ?? 0) + BonusHelper.getAdvantageDiceBuff(this.actor, arete)})`);
+             }
+             else {
+                 template.push(`${game.i18n.localize("wod.advantages.arete")} (${this.actor.system.advantages.arete.roll})`);
+@@ -523,7 +524,7 @@ export class DialogAreteCasting extends FormApplication {
+             
+             if (this.actor.type === "PC") {
+                 const arete = this.actor.api?.getAdvantage("arete");
+-                numDices = parseInt(arete?.system?.roll ?? 0) + parseInt(this.object.areteModifier);
++                numDices = parseInt(arete?.system?.roll ?? 0) + BonusHelper.getAdvantageDiceBuff(this.actor, arete) + parseInt(this.object.areteModifier);
+             }
+             else {
+                 numDices = parseInt(this.actor.system.advantages.arete.roll) + parseInt(this.object.areteModifier);
+diff --git a/module/dialogs/dialog-checkfrenzy.js b/module/dialogs/dialog-checkfrenzy.js
+index cc7f9c8..e6de7b6 100644
+--- a/module/dialogs/dialog-checkfrenzy.js
++++ b/module/dialogs/dialog-checkfrenzy.js
+@@ -216,13 +216,13 @@ export class DialogCheckFrenzy extends FormApplication {
+                 this.object.canRoll = this.object.totalDifficulty > -1 ? true : false;
+                 template.push(`${game.i18n.localize("wod.dialog.numbersuccesses")}: ${this.object.numSuccesses}`);
+                 const selfcontrol = this.actor.api?.getAdvantage("selfcontrol");
+-                numDices = parseInt(selfcontrol?.system?.roll ?? 0) + frenzyBonus + parseInt(this.object.rageBonus);            
++                numDices = parseInt(selfcontrol?.system?.roll ?? 0) + BonusHelper.getAdvantageDiceBuff(this.actor, selfcontrol) + frenzyBonus + parseInt(this.object.rageBonus);            
+             }
+             if (this.object.type == CONFIG.worldofdarkness.splat.werewolf) {
+                 this.object.canRoll = this._calculateDifficulty(true);
+                 template.push(`${game.i18n.localize("wod.dialog.neededsuccesses")}: ${this.object.successesRequired}`);            
+                 const rage = this.actor.api?.getAdvantage("rage");
+-                numDices = parseInt(rage?.system?.roll ?? 0) + frenzyBonus + parseInt(this.object.rageBonus);     
++                numDices = parseInt(rage?.system?.roll ?? 0) + BonusHelper.getAdvantageDiceBuff(this.actor, rage) + frenzyBonus + parseInt(this.object.rageBonus);     
+                 
+                 if(this.object.numSuccesses)  {
+                     extrainfo.push(`${game.i18n.localize("wod.dialog.numbersuccesses")}: ${this.object.numSuccesses}`);
+diff --git a/module/dialogs/dialog-generalroll.js b/module/dialogs/dialog-generalroll.js
+index 1f38ad4..fac93da 100644
+--- a/module/dialogs/dialog-generalroll.js
++++ b/module/dialogs/dialog-generalroll.js
+@@ -216,7 +216,7 @@ export class DialogGeneralRoll extends FormApplication {
+                                 data.object.attributeName = game.i18n.localize(advantage.label);
+                             }
+ 
+-                            data.object.attributeValue = parseInt(advantage.roll);
++                            data.object.attributeValue = parseInt(advantage.roll) + BonusHelper.getAdvantageDiceBuff(this.actor, advantageItem);
+                             data.object.name = data.object.attributeName;
+                         }
+                         else {
+@@ -267,7 +267,7 @@ export class DialogGeneralRoll extends FormApplication {
+                                 data.object.attributeName = game.i18n.localize(advantage.label);
+                             }
+                             
+-                            data.object.attributeValue = parseInt(advantage.roll);
++                            data.object.attributeValue = parseInt(advantage.roll) + BonusHelper.getAdvantageDiceBuff(this.actor, advantageItem);
+                             data.object.name = data.object.attributeName;
+                         }
+                         else {
+diff --git a/module/dialogs/dialog-power.js b/module/dialogs/dialog-power.js
+index e702b69..396d401 100644
+--- a/module/dialogs/dialog-power.js
++++ b/module/dialogs/dialog-power.js
+@@ -496,7 +496,7 @@ export class DialogPower extends FormApplication {
+         else {
+             data.object.attributeName = game.i18n.localize(this.actor.system.advantages.path?.system?.label);
+         }
+-        data.object.attributeValue = parseInt(this.actor.system.advantages.path?.system?.roll ?? 0);
++        data.object.attributeValue = parseInt(this.actor.system.advantages.path?.system?.roll ?? 0) + BonusHelper.getAdvantageDiceBuff(this.actor, this.actor.system.advantages.path);
+     }
+ 
+     /**
+@@ -637,7 +637,7 @@ export class DialogPower extends FormApplication {
+         if (!advantage) {
+             return;
+         }
+-        data.object.attributeValue = parseInt(advantage.system.roll ?? 0);
++        data.object.attributeValue = parseInt(advantage.system.roll ?? 0) + BonusHelper.getAdvantageDiceBuff(this.actor, advantage);
+         data.object.attributeName = game.i18n.localize(advantage.system.label);
+ 
+         // Handle willpower speciality for 5th edition
+@@ -694,7 +694,7 @@ export class DialogPower extends FormApplication {
+         if (!advantage) {
+             return;
+         }
+-        data.object.attributeValue = parseInt(advantage.system.roll ?? 0);
++        data.object.attributeValue = parseInt(advantage.system.roll ?? 0) + BonusHelper.getAdvantageDiceBuff(this.actor, advantage);
+         data.object.attributeName = game.i18n.localize(advantage.system.label);
+     }
+ 
+@@ -720,7 +720,7 @@ export class DialogPower extends FormApplication {
+         else {
+             data.object.abilityName = trait?.label && game.i18n.localize(trait.label);
+         }
+-        data.object.abilityValue = parseInt(trait?.roll ?? 0);
++        data.object.abilityValue = parseInt(trait?.roll ?? 0) + BonusHelper.getAdvantageDiceBuff(this.actor, path);
+     }
+ 
+     /**
+@@ -849,7 +849,7 @@ export class DialogPower extends FormApplication {
+         if (!advantage) {
+             return;
+         }
+-        data.object.abilityValue = parseInt(advantage.system.roll ?? 0);
++        data.object.abilityValue = parseInt(advantage.system.roll ?? 0) + BonusHelper.getAdvantageDiceBuff(this.actor, advantage);
+         data.object.abilityName = game.i18n.localize(advantage.system.label);
+ 
+         // Handle willpower speciality for 5th edition
+@@ -868,7 +868,7 @@ export class DialogPower extends FormApplication {
+         if (!advantage) {
+             return;
+         }
+-        data.object.abilityValue = parseInt(advantage.system.roll ?? 0);
++        data.object.abilityValue = parseInt(advantage.system.roll ?? 0) + BonusHelper.getAdvantageDiceBuff(this.actor, advantage);
+         data.object.abilityName = game.i18n.localize(advantage.system.label);
+     }
+ 
+diff --git a/module/scripts/bonus-helpers.js b/module/scripts/bonus-helpers.js
+index 2f8ad35..d9b5b1b 100644
+--- a/module/scripts/bonus-helpers.js
++++ b/module/scripts/bonus-helpers.js
+@@ -1595,6 +1595,20 @@ export default class BonusHelper {
+         return bonus; 
+     }
+ 
++    /** Extra dice for a PC Advantage that is in the pool. A trait the PC lacks gets none. */
++    static getAdvantageDiceBuff(actor, advantage) {
++        const id = advantage?.system?.id;
++        if (actor?.type !== "PC" || advantage?.type !== "Advantage" || !id) return 0;
++        let dice = 0;
++        for (const item of actor.items) {
++            const listed = this.asBonuslist(item.system?.bonuslist);
++            for (const entry of item.type === "Bonus" ? [item.system, ...listed] : listed) {
++                if (entry?.type === "advantage_dice_buff" && entry.isactive && entry.settingtype === id) dice += parseInt(entry.value) || 0;
++            }
++        }
++        return dice;
++    }
++
+     /** Multiplier for callers of the original movement API. */
+     static async GetMovementBuff(actor, gait) {
+         const modifiers = BonusHelper.#movementModifiers(actor, gait);

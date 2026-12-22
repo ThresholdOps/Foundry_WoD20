@@ -1,0 +1,37 @@
+# >> A bez premii: {"direct":5,"moc dice1":5,"moc wits+dice2":7,"api":5}
+# >> A attribute_dice_buff/willpower samodzielny: {"direct":5,"moc dice1":5,"moc wits+dice2":7,"api":5}
+# >> A attribute_dice_buff/willpower bonuslist: {"direct":5,"moc dice1":5,"moc wits+dice2":7,"api":5}
+# >> A ability_buff/willpower bonuslist: {"direct":5,"moc dice1":5,"moc wits+dice2":9,"api":5}
+# >> A ability_buff/willpower samodzielny: {"direct":5,"moc dice1":5,"moc wits+dice2":9,"api":5}
+# >> A advantage_dice_buff/willpower: {"direct":5,"moc dice1":5,"moc wits+dice2":7,"api":5}
+# >> B moc willpower 0: {"v":0,"nazwa":"willpower","kosci":2}
+# >> B direct willpower 0: {"v":"0","nazwa":"willpower","bledyKonsoli":0,"kosci":0}
+# >> B moc brak willpower: {"v":0,"nazwa":"","kosci":2}
+# >> B direct brak willpower: {"v":"0","nazwa":"","bledyKonsoli":2,"kosci":0}
+# >> C moc, PC bez Occult, ability_buff +2, 3 rendery abilityValue: [2,4,6]
+# >> C moc, PC z Occult 3: [5,5,5]
+# >> D GetAttributeAutoBuff(willpower): 1
+# >> E Samokontrola 3, frenzy_buff 3, krew 4 -> kosci: 4
+# >> F gen 13, zapisany max 12 (reczny +2), krew 12: {"max":10,"temp":10,"zapisy":1}
+# >> F bez pokolenia (ghul), zapisany max 12, krew 12: {"max":12,"temp":12,"zapisy":0}
+# >> F gen 13, max 10, krew 10: {"max":10,"temp":10,"zapisy":0}
+# >> F model: dopisywanie +2 do zapisanego max (ghul), 3 przeliczenia: [12,14,16]
+# >> G okno czaru, Prime 2 + relikt: ["prime=2"]
+# >> G Rota wymagajaca Prime 3, Prime 2 + relikt: {"trudnosc":6,"kosci":3}
+# >> G okno czaru, Prime 0 + relikt: ["prime=0 (ukryta)"]
+# >> G Rota wymagajaca Prime 3, Prime 0 + relikt: {"trudnosc":6,"kosci":3}
+# >> G okno czaru, brak Itemu Prime + relikt: []
+# >> G Rota wymagajaca Prime 3, brak Itemu Prime + relikt: TypeError: Cannot read properties of undefined (reading 'system')
+# >> H rage.roll 5, willpower.roll 5: {"charisma":2,"manipulation":2}
+# >> H rage.roll 7, willpower.roll 5: {"charisma":0,"manipulation":0}
+# >> I getAdvantage(conviction) przy dwoch Itemach: adv-conviction, trafien po id: 2
+# >> J kosci przy Sile Woli 5: 0, tytul: "wod.advantages.willpower (undefined)"
+# >> K value 2: {"name":"B","settingtype":"willpower","type":"advantage_dice_buff","value":2,"isactive":false}
+# >> K value "2": {"name":"B","settingtype":"willpower","type":"advantage_dice_buff","value":2,"isactive":false}
+# >> K value "": {"name":"B","settingtype":"willpower","type":"advantage_dice_buff","value":0,"isactive":false}
+# >> K value null: {"name":"B","settingtype":"willpower","type":"advantage_dice_buff","value":0,"isactive":false}
+# >> K value -1: {"name":"B","settingtype":"willpower","type":"advantage_dice_buff","value":-1,"isactive":false}
+# >> K Talen przyjmuje premie: false
+# tests 11
+# pass 11
+# fail 0
