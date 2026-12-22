@@ -1,0 +1,31 @@
+1446: forced existing attribute_dice_buff on conscience, lookup 2 sheet 4
+API 4
+power [ 7, 'Conscience (4) + wod.attributes.wits (3)' ] [ 7, 'wod.attributes.wits (3) + Conscience (4)' ]
+zero [ 3, 'wod.attributes.wits (3) + Conscience (0)' ]
+missing [
+  3,
+  'wod.attributes.wits (3) + wod.advantages.virtue.conscience (wod.dialog.power.notset) (0)'
+]
+attribute_buff base/total/dice 2 5 5
+attribute_dice_buff base/total/dice 2 2 5
+1447 8 8 => 8 10 queued [
+  {
+    _id: 'adv-bloodpool',
+    'system.max': 10,
+    'system.perturn': 1,
+    'system.temporary': 8
+  }
+]
+1447 12 12 => 10 10 queued [
+  {
+    _id: 'adv-bloodpool',
+    'system.max': 10,
+    'system.perturn': 1,
+    'system.temporary': 10
+  }
+]
+1447 8 10 => 8 10 queued []
+1399 PC Prime 2 selected 2 difficulty 5 dice 3
+1399 PC Prime 3 selected 3 difficulty 6 dice 3
+1399 Mage Prime 2 selected 2 difficulty 5 dice 3
+1399 Mage Prime 3 selected 3 difficulty 6 dice 3
