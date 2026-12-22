@@ -1,0 +1,2514 @@
+{
+  "cases": [
+    {
+      "phase": "set-Owner",
+      "after": [
+        {
+          "client": "Gamemaster",
+          "card": [
+            8,
+            10
+          ],
+          "map": [
+            8,
+            10
+          ],
+          "item": [
+            8,
+            10
+          ],
+          "perturn": 1
+        },
+        {
+          "client": "Race Owner",
+          "card": [
+            8,
+            10
+          ],
+          "map": [
+            8,
+            10
+          ],
+          "item": [
+            8,
+            10
+          ],
+          "perturn": 1
+        }
+      ],
+      "reads": [
+        {
+          "id": "I2t348qXwvd2WXDl",
+          "kind": "read",
+          "operation": "set",
+          "value": 8,
+          "from": "Race Owner",
+          "temporary": 12,
+          "max": 12
+        },
+        {
+          "id": "33qm9v9X0DzX3wPN",
+          "kind": "read",
+          "operation": "bonus",
+          "value": false,
+          "from": "Race Owner",
+          "temporary": 8,
+          "max": 12
+        }
+      ],
+      "done": [
+        {
+          "id": "I2t348qXwvd2WXDl",
+          "kind": "committed",
+          "operation": "set",
+          "value": 8,
+          "from": "Race Owner",
+          "temporary": 8,
+          "max": 12
+        },
+        {
+          "id": "33qm9v9X0DzX3wPN",
+          "kind": "committed",
+          "operation": "bonus",
+          "value": false,
+          "from": "Race Owner",
+          "temporary": 8,
+          "max": 10
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "bonus-Owner",
+      "after": [
+        {
+          "client": "Gamemaster",
+          "card": [
+            8,
+            10
+          ],
+          "map": [
+            8,
+            10
+          ],
+          "item": [
+            8,
+            10
+          ],
+          "perturn": 1
+        },
+        {
+          "client": "Race Owner",
+          "card": [
+            8,
+            10
+          ],
+          "map": [
+            8,
+            10
+          ],
+          "item": [
+            8,
+            10
+          ],
+          "perturn": 1
+        }
+      ],
+      "reads": [
+        {
+          "id": "YivfXu99vGly3gs7",
+          "kind": "read",
+          "operation": "bonus",
+          "value": false,
+          "from": "Race Owner",
+          "temporary": 12,
+          "max": 12
+        },
+        {
+          "id": "SEHFWe3wl1yXQHV6",
+          "kind": "read",
+          "operation": "set",
+          "value": 8,
+          "from": "Race Owner",
+          "temporary": 10,
+          "max": 10
+        }
+      ],
+      "done": [
+        {
+          "id": "YivfXu99vGly3gs7",
+          "kind": "committed",
+          "operation": "bonus",
+          "value": false,
+          "from": "Race Owner",
+          "temporary": 10,
+          "max": 10
+        },
+        {
+          "id": "SEHFWe3wl1yXQHV6",
+          "kind": "committed",
+          "operation": "set",
+          "value": 8,
+          "from": "Race Owner",
+          "temporary": 8,
+          "max": 10
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "set-GM",
+      "after": [
+        {
+          "client": "Gamemaster",
+          "card": [
+            8,
+            10
+          ],
+          "map": [
+            8,
+            10
+          ],
+          "item": [
+            8,
+            10
+          ],
+          "perturn": 1
+        },
+        {
+          "client": "Race Owner",
+          "card": [
+            8,
+            10
+          ],
+          "map": [
+            8,
+            10
+          ],
+          "item": [
+            8,
+            10
+          ],
+          "perturn": 1
+        }
+      ],
+      "reads": [
+        {
+          "id": "r0rf7gmSxmIkimVO",
+          "kind": "read",
+          "operation": "set",
+          "value": 8,
+          "from": "Race Owner",
+          "temporary": 12,
+          "max": 12
+        },
+        {
+          "id": "y55SDusfBb6g4qhJ",
+          "kind": "read",
+          "operation": "bonus",
+          "value": false,
+          "from": "Gamemaster",
+          "temporary": 8,
+          "max": 12
+        }
+      ],
+      "done": [
+        {
+          "id": "r0rf7gmSxmIkimVO",
+          "kind": "committed",
+          "operation": "set",
+          "value": 8,
+          "from": "Race Owner",
+          "temporary": 8,
+          "max": 12
+        },
+        {
+          "id": "y55SDusfBb6g4qhJ",
+          "kind": "committed",
+          "operation": "bonus",
+          "value": false,
+          "from": "Gamemaster",
+          "temporary": 8,
+          "max": 10
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "bonus-GM",
+      "after": [
+        {
+          "client": "Gamemaster",
+          "card": [
+            8,
+            10
+          ],
+          "map": [
+            8,
+            10
+          ],
+          "item": [
+            8,
+            10
+          ],
+          "perturn": 1
+        },
+        {
+          "client": "Race Owner",
+          "card": [
+            8,
+            10
+          ],
+          "map": [
+            8,
+            10
+          ],
+          "item": [
+            8,
+            10
+          ],
+          "perturn": 1
+        }
+      ],
+      "reads": [
+        {
+          "id": "H2edVE9VJLrXjglX",
+          "kind": "read",
+          "operation": "bonus",
+          "value": false,
+          "from": "Gamemaster",
+          "temporary": 12,
+          "max": 12
+        },
+        {
+          "id": "dHGsbIuSfA3C5fDr",
+          "kind": "read",
+          "operation": "set",
+          "value": 8,
+          "from": "Race Owner",
+          "temporary": 10,
+          "max": 10
+        }
+      ],
+      "done": [
+        {
+          "id": "H2edVE9VJLrXjglX",
+          "kind": "committed",
+          "operation": "bonus",
+          "value": false,
+          "from": "Gamemaster",
+          "temporary": 10,
+          "max": 10
+        },
+        {
+          "id": "dHGsbIuSfA3C5fDr",
+          "kind": "committed",
+          "operation": "set",
+          "value": 8,
+          "from": "Race Owner",
+          "temporary": 8,
+          "max": 10
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "control-GM",
+      "after": [
+        {
+          "client": "Gamemaster",
+          "card": [
+            10,
+            10
+          ],
+          "map": [
+            10,
+            10
+          ],
+          "item": [
+            10,
+            10
+          ],
+          "perturn": 1
+        },
+        {
+          "client": "Race Owner",
+          "card": [
+            10,
+            10
+          ],
+          "map": [
+            10,
+            10
+          ],
+          "item": [
+            10,
+            10
+          ],
+          "perturn": 1
+        }
+      ],
+      "reads": [
+        {
+          "id": "YmbITiR8s87betwT",
+          "kind": "read",
+          "operation": "bonus",
+          "value": false,
+          "from": "Gamemaster",
+          "temporary": 11,
+          "max": 12
+        }
+      ],
+      "done": [
+        {
+          "id": "YmbITiR8s87betwT",
+          "kind": "committed",
+          "operation": "bonus",
+          "value": false,
+          "from": "Gamemaster",
+          "temporary": 10,
+          "max": 10
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "no-GM",
+      "warnings": [
+        "Blood Pool requires an active GM.",
+        "Blood Pool requires an active GM."
+      ],
+      "pass": true
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "phase": "setup-set-Owner",
+      "kind": "queued",
+      "client": "Gamemaster",
+      "id": "Gxc2f29FE4SNIpqB",
+      "operation": "bonus",
+      "value": true,
+      "from": "Gamemaster"
+    },
+    {
+      "seq": 2,
+      "phase": "setup-set-Owner",
+      "kind": "read",
+      "client": "Gamemaster",
+      "id": "Gxc2f29FE4SNIpqB",
+      "operation": "bonus",
+      "value": true,
+      "from": "Gamemaster",
+      "temporary": 8,
+      "max": 10
+    },
+    {
+      "seq": 3,
+      "phase": "setup-set-Owner",
+      "kind": "attempt",
+      "client": "Gamemaster",
+      "doc": "Item",
+      "id": "Gxc2f29FE4SNIpqB",
+      "fields": [
+        {
+          "system.temporary": 8,
+          "system.max": 12,
+          "system.perturn": 1,
+          "flags.worldofdarkness.qaBloodCapacity": true,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "phase": "setup-set-Owner",
+      "kind": "send",
+      "client": "Gamemaster",
+      "id": "Gxc2f29FE4SNIpqB",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.max": 12,
+          "flags.worldofdarkness.qaBloodCapacity": true,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "phase": "setup-set-Owner",
+      "kind": "ack",
+      "client": "Gamemaster",
+      "id": "Gxc2f29FE4SNIpqB",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.max": 12,
+          "flags.worldofdarkness.qaBloodCapacity": true,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "phase": "setup-set-Owner",
+      "kind": "applied",
+      "client": "Gamemaster",
+      "author": "Gamemaster",
+      "id": "Gxc2f29FE4SNIpqB",
+      "fields": {
+        "system.max": 12,
+        "flags.worldofdarkness.qaBloodCapacity": true,
+        "_stats.systemVersion": "7.7.0",
+        "_stats.modifiedTime": 1797980964599,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 7,
+      "phase": "setup-set-Owner",
+      "kind": "committed",
+      "client": "Gamemaster",
+      "id": "Gxc2f29FE4SNIpqB",
+      "operation": "bonus",
+      "value": true,
+      "from": "Gamemaster",
+      "temporary": 8,
+      "max": 12
+    },
+    {
+      "seq": 8,
+      "phase": "setup-set-Owner",
+      "kind": "queued",
+      "client": "Gamemaster",
+      "id": "87y4LXZCCVrL1NMd",
+      "operation": "set",
+      "value": 12,
+      "from": "Gamemaster"
+    },
+    {
+      "seq": 9,
+      "phase": "setup-set-Owner",
+      "kind": "read",
+      "client": "Gamemaster",
+      "id": "87y4LXZCCVrL1NMd",
+      "operation": "set",
+      "value": 12,
+      "from": "Gamemaster",
+      "temporary": 8,
+      "max": 12
+    },
+    {
+      "seq": 10,
+      "phase": "setup-set-Owner",
+      "kind": "attempt",
+      "client": "Gamemaster",
+      "doc": "Item",
+      "id": "87y4LXZCCVrL1NMd",
+      "fields": [
+        {
+          "system.temporary": 12,
+          "system.max": 12,
+          "system.perturn": 1,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "phase": "setup-set-Owner",
+      "kind": "send",
+      "client": "Gamemaster",
+      "id": "87y4LXZCCVrL1NMd",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 12,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "phase": "setup-set-Owner",
+      "kind": "ack",
+      "client": "Gamemaster",
+      "id": "87y4LXZCCVrL1NMd",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 12,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "phase": "setup-set-Owner",
+      "kind": "applied",
+      "client": "Gamemaster",
+      "author": "Gamemaster",
+      "id": "87y4LXZCCVrL1NMd",
+      "fields": {
+        "system.temporary": 12,
+        "_stats.modifiedTime": 1797980965267,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 14,
+      "phase": "setup-set-Owner",
+      "kind": "committed",
+      "client": "Gamemaster",
+      "id": "87y4LXZCCVrL1NMd",
+      "operation": "set",
+      "value": 12,
+      "from": "Gamemaster",
+      "temporary": 12,
+      "max": 12
+    },
+    {
+      "seq": 15,
+      "phase": "setup-set-Owner",
+      "kind": "applied",
+      "client": "Race Owner",
+      "author": "Gamemaster",
+      "id": "Gxc2f29FE4SNIpqB",
+      "fields": {
+        "system.max": 12,
+        "flags.worldofdarkness.qaBloodCapacity": true,
+        "_stats.systemVersion": "7.7.0",
+        "_stats.modifiedTime": 1797980964599,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 16,
+      "phase": "setup-set-Owner",
+      "kind": "applied",
+      "client": "Race Owner",
+      "author": "Gamemaster",
+      "id": "87y4LXZCCVrL1NMd",
+      "fields": {
+        "system.temporary": 12,
+        "_stats.modifiedTime": 1797980965267,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 17,
+      "phase": "set-Owner",
+      "kind": "queued",
+      "client": "Gamemaster",
+      "id": "I2t348qXwvd2WXDl",
+      "operation": "set",
+      "value": 8,
+      "from": "Race Owner"
+    },
+    {
+      "seq": 18,
+      "phase": "set-Owner",
+      "kind": "read",
+      "client": "Gamemaster",
+      "id": "I2t348qXwvd2WXDl",
+      "operation": "set",
+      "value": 8,
+      "from": "Race Owner",
+      "temporary": 12,
+      "max": 12
+    },
+    {
+      "seq": 19,
+      "phase": "set-Owner",
+      "kind": "attempt",
+      "client": "Gamemaster",
+      "doc": "Item",
+      "id": "I2t348qXwvd2WXDl",
+      "fields": [
+        {
+          "system.temporary": 8,
+          "system.max": 12,
+          "system.perturn": 1,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "phase": "set-Owner",
+      "kind": "held",
+      "client": "Gamemaster",
+      "id": "I2t348qXwvd2WXDl"
+    },
+    {
+      "seq": 21,
+      "phase": "set-Owner",
+      "kind": "queued",
+      "client": "Gamemaster",
+      "id": "33qm9v9X0DzX3wPN",
+      "operation": "bonus",
+      "value": false,
+      "from": "Race Owner"
+    },
+    {
+      "seq": 22,
+      "phase": "set-Owner",
+      "kind": "send",
+      "client": "Gamemaster",
+      "id": "I2t348qXwvd2WXDl",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 8,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "phase": "set-Owner",
+      "kind": "ack",
+      "client": "Gamemaster",
+      "id": "I2t348qXwvd2WXDl",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 8,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "phase": "set-Owner",
+      "kind": "applied",
+      "client": "Gamemaster",
+      "author": "Gamemaster",
+      "id": "I2t348qXwvd2WXDl",
+      "fields": {
+        "system.temporary": 8,
+        "_stats.modifiedTime": 1797980968925,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 25,
+      "phase": "set-Owner",
+      "kind": "applied",
+      "client": "Race Owner",
+      "author": "Gamemaster",
+      "id": "I2t348qXwvd2WXDl",
+      "fields": {
+        "system.temporary": 8,
+        "_stats.modifiedTime": 1797980968925,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 26,
+      "phase": "set-Owner",
+      "kind": "committed",
+      "client": "Gamemaster",
+      "id": "I2t348qXwvd2WXDl",
+      "operation": "set",
+      "value": 8,
+      "from": "Race Owner",
+      "temporary": 8,
+      "max": 12
+    },
+    {
+      "seq": 27,
+      "phase": "set-Owner",
+      "kind": "read",
+      "client": "Gamemaster",
+      "id": "33qm9v9X0DzX3wPN",
+      "operation": "bonus",
+      "value": false,
+      "from": "Race Owner",
+      "temporary": 8,
+      "max": 12
+    },
+    {
+      "seq": 28,
+      "phase": "set-Owner",
+      "kind": "attempt",
+      "client": "Gamemaster",
+      "doc": "Item",
+      "id": "33qm9v9X0DzX3wPN",
+      "fields": [
+        {
+          "system.temporary": 8,
+          "system.max": 10,
+          "system.perturn": 1,
+          "flags.worldofdarkness.qaBloodCapacity": false,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "phase": "set-Owner",
+      "kind": "send",
+      "client": "Gamemaster",
+      "id": "33qm9v9X0DzX3wPN",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.max": 10,
+          "flags.worldofdarkness.qaBloodCapacity": false,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "phase": "set-Owner",
+      "kind": "applied",
+      "client": "Race Owner",
+      "author": "Gamemaster",
+      "id": "33qm9v9X0DzX3wPN",
+      "fields": {
+        "system.max": 10,
+        "flags.worldofdarkness.qaBloodCapacity": false,
+        "_stats.modifiedTime": 1797980969010,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 31,
+      "phase": "set-Owner",
+      "kind": "ack",
+      "client": "Gamemaster",
+      "id": "33qm9v9X0DzX3wPN",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.max": 10,
+          "flags.worldofdarkness.qaBloodCapacity": false,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "phase": "set-Owner",
+      "kind": "applied",
+      "client": "Gamemaster",
+      "author": "Gamemaster",
+      "id": "33qm9v9X0DzX3wPN",
+      "fields": {
+        "system.max": 10,
+        "flags.worldofdarkness.qaBloodCapacity": false,
+        "_stats.modifiedTime": 1797980969010,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 33,
+      "phase": "set-Owner",
+      "kind": "committed",
+      "client": "Gamemaster",
+      "id": "33qm9v9X0DzX3wPN",
+      "operation": "bonus",
+      "value": false,
+      "from": "Race Owner",
+      "temporary": 8,
+      "max": 10
+    },
+    {
+      "seq": 34,
+      "phase": "set-Owner",
+      "kind": "boot-init",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 35,
+      "phase": "set-Owner",
+      "kind": "boot-init",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 36,
+      "phase": "setup-bonus-Owner",
+      "kind": "queued",
+      "client": "Gamemaster",
+      "id": "XlSl7BMHnkMH1P6J",
+      "operation": "bonus",
+      "value": true,
+      "from": "Gamemaster"
+    },
+    {
+      "seq": 37,
+      "phase": "setup-bonus-Owner",
+      "kind": "read",
+      "client": "Gamemaster",
+      "id": "XlSl7BMHnkMH1P6J",
+      "operation": "bonus",
+      "value": true,
+      "from": "Gamemaster",
+      "temporary": 8,
+      "max": 10
+    },
+    {
+      "seq": 38,
+      "phase": "setup-bonus-Owner",
+      "kind": "attempt",
+      "client": "Gamemaster",
+      "doc": "Item",
+      "id": "XlSl7BMHnkMH1P6J",
+      "fields": [
+        {
+          "system.temporary": 8,
+          "system.max": 12,
+          "system.perturn": 1,
+          "flags.worldofdarkness.qaBloodCapacity": true,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "phase": "setup-bonus-Owner",
+      "kind": "send",
+      "client": "Gamemaster",
+      "id": "XlSl7BMHnkMH1P6J",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.max": 12,
+          "flags.worldofdarkness.qaBloodCapacity": true,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 40,
+      "phase": "setup-bonus-Owner",
+      "kind": "applied",
+      "client": "Race Owner",
+      "author": "Gamemaster",
+      "id": "XlSl7BMHnkMH1P6J",
+      "fields": {
+        "system.max": 12,
+        "flags.worldofdarkness.qaBloodCapacity": true,
+        "_stats.modifiedTime": 1797980978699,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 41,
+      "phase": "setup-bonus-Owner",
+      "kind": "ack",
+      "client": "Gamemaster",
+      "id": "XlSl7BMHnkMH1P6J",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.max": 12,
+          "flags.worldofdarkness.qaBloodCapacity": true,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "phase": "setup-bonus-Owner",
+      "kind": "applied",
+      "client": "Gamemaster",
+      "author": "Gamemaster",
+      "id": "XlSl7BMHnkMH1P6J",
+      "fields": {
+        "system.max": 12,
+        "flags.worldofdarkness.qaBloodCapacity": true,
+        "_stats.modifiedTime": 1797980978699,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 43,
+      "phase": "setup-bonus-Owner",
+      "kind": "committed",
+      "client": "Gamemaster",
+      "id": "XlSl7BMHnkMH1P6J",
+      "operation": "bonus",
+      "value": true,
+      "from": "Gamemaster",
+      "temporary": 8,
+      "max": 12
+    },
+    {
+      "seq": 44,
+      "phase": "setup-bonus-Owner",
+      "kind": "queued",
+      "client": "Gamemaster",
+      "id": "O9tNLMXmJaHRmyoM",
+      "operation": "set",
+      "value": 12,
+      "from": "Gamemaster"
+    },
+    {
+      "seq": 45,
+      "phase": "setup-bonus-Owner",
+      "kind": "read",
+      "client": "Gamemaster",
+      "id": "O9tNLMXmJaHRmyoM",
+      "operation": "set",
+      "value": 12,
+      "from": "Gamemaster",
+      "temporary": 8,
+      "max": 12
+    },
+    {
+      "seq": 46,
+      "phase": "setup-bonus-Owner",
+      "kind": "attempt",
+      "client": "Gamemaster",
+      "doc": "Item",
+      "id": "O9tNLMXmJaHRmyoM",
+      "fields": [
+        {
+          "system.temporary": 12,
+          "system.max": 12,
+          "system.perturn": 1,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 47,
+      "phase": "setup-bonus-Owner",
+      "kind": "send",
+      "client": "Gamemaster",
+      "id": "O9tNLMXmJaHRmyoM",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 12,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 48,
+      "phase": "setup-bonus-Owner",
+      "kind": "applied",
+      "client": "Race Owner",
+      "author": "Gamemaster",
+      "id": "O9tNLMXmJaHRmyoM",
+      "fields": {
+        "system.temporary": 12,
+        "_stats.modifiedTime": 1797980982598,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 49,
+      "phase": "setup-bonus-Owner",
+      "kind": "ack",
+      "client": "Gamemaster",
+      "id": "O9tNLMXmJaHRmyoM",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 12,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 50,
+      "phase": "setup-bonus-Owner",
+      "kind": "applied",
+      "client": "Gamemaster",
+      "author": "Gamemaster",
+      "id": "O9tNLMXmJaHRmyoM",
+      "fields": {
+        "system.temporary": 12,
+        "_stats.modifiedTime": 1797980982598,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 51,
+      "phase": "setup-bonus-Owner",
+      "kind": "committed",
+      "client": "Gamemaster",
+      "id": "O9tNLMXmJaHRmyoM",
+      "operation": "set",
+      "value": 12,
+      "from": "Gamemaster",
+      "temporary": 12,
+      "max": 12
+    },
+    {
+      "seq": 52,
+      "phase": "bonus-Owner",
+      "kind": "queued",
+      "client": "Gamemaster",
+      "id": "YivfXu99vGly3gs7",
+      "operation": "bonus",
+      "value": false,
+      "from": "Race Owner"
+    },
+    {
+      "seq": 53,
+      "phase": "bonus-Owner",
+      "kind": "read",
+      "client": "Gamemaster",
+      "id": "YivfXu99vGly3gs7",
+      "operation": "bonus",
+      "value": false,
+      "from": "Race Owner",
+      "temporary": 12,
+      "max": 12
+    },
+    {
+      "seq": 54,
+      "phase": "bonus-Owner",
+      "kind": "attempt",
+      "client": "Gamemaster",
+      "doc": "Item",
+      "id": "YivfXu99vGly3gs7",
+      "fields": [
+        {
+          "system.temporary": 10,
+          "system.max": 10,
+          "system.perturn": 1,
+          "flags.worldofdarkness.qaBloodCapacity": false,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 55,
+      "phase": "bonus-Owner",
+      "kind": "held",
+      "client": "Gamemaster",
+      "id": "YivfXu99vGly3gs7"
+    },
+    {
+      "seq": 56,
+      "phase": "bonus-Owner",
+      "kind": "queued",
+      "client": "Gamemaster",
+      "id": "SEHFWe3wl1yXQHV6",
+      "operation": "set",
+      "value": 8,
+      "from": "Race Owner"
+    },
+    {
+      "seq": 57,
+      "phase": "bonus-Owner",
+      "kind": "send",
+      "client": "Gamemaster",
+      "id": "YivfXu99vGly3gs7",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 10,
+          "system.max": 10,
+          "flags.worldofdarkness.qaBloodCapacity": false,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 58,
+      "phase": "bonus-Owner",
+      "kind": "ack",
+      "client": "Gamemaster",
+      "id": "YivfXu99vGly3gs7",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 10,
+          "system.max": 10,
+          "flags.worldofdarkness.qaBloodCapacity": false,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 59,
+      "phase": "bonus-Owner",
+      "kind": "applied",
+      "client": "Race Owner",
+      "author": "Gamemaster",
+      "id": "YivfXu99vGly3gs7",
+      "fields": {
+        "system.temporary": 10,
+        "system.max": 10,
+        "flags.worldofdarkness.qaBloodCapacity": false,
+        "_stats.modifiedTime": 1797980987756,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 60,
+      "phase": "bonus-Owner",
+      "kind": "applied",
+      "client": "Gamemaster",
+      "author": "Gamemaster",
+      "id": "YivfXu99vGly3gs7",
+      "fields": {
+        "system.temporary": 10,
+        "system.max": 10,
+        "flags.worldofdarkness.qaBloodCapacity": false,
+        "_stats.modifiedTime": 1797980987756,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 61,
+      "phase": "bonus-Owner",
+      "kind": "committed",
+      "client": "Gamemaster",
+      "id": "YivfXu99vGly3gs7",
+      "operation": "bonus",
+      "value": false,
+      "from": "Race Owner",
+      "temporary": 10,
+      "max": 10
+    },
+    {
+      "seq": 62,
+      "phase": "bonus-Owner",
+      "kind": "read",
+      "client": "Gamemaster",
+      "id": "SEHFWe3wl1yXQHV6",
+      "operation": "set",
+      "value": 8,
+      "from": "Race Owner",
+      "temporary": 10,
+      "max": 10
+    },
+    {
+      "seq": 63,
+      "phase": "bonus-Owner",
+      "kind": "attempt",
+      "client": "Gamemaster",
+      "doc": "Item",
+      "id": "SEHFWe3wl1yXQHV6",
+      "fields": [
+        {
+          "system.temporary": 8,
+          "system.max": 10,
+          "system.perturn": 1,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 64,
+      "phase": "bonus-Owner",
+      "kind": "send",
+      "client": "Gamemaster",
+      "id": "SEHFWe3wl1yXQHV6",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 8,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 65,
+      "phase": "bonus-Owner",
+      "kind": "ack",
+      "client": "Gamemaster",
+      "id": "SEHFWe3wl1yXQHV6",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 8,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 66,
+      "phase": "bonus-Owner",
+      "kind": "applied",
+      "client": "Gamemaster",
+      "author": "Gamemaster",
+      "id": "SEHFWe3wl1yXQHV6",
+      "fields": {
+        "system.temporary": 8,
+        "_stats.modifiedTime": 1797980987820,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 67,
+      "phase": "bonus-Owner",
+      "kind": "committed",
+      "client": "Gamemaster",
+      "id": "SEHFWe3wl1yXQHV6",
+      "operation": "set",
+      "value": 8,
+      "from": "Race Owner",
+      "temporary": 8,
+      "max": 10
+    },
+    {
+      "seq": 68,
+      "phase": "bonus-Owner",
+      "kind": "applied",
+      "client": "Race Owner",
+      "author": "Gamemaster",
+      "id": "SEHFWe3wl1yXQHV6",
+      "fields": {
+        "system.temporary": 8,
+        "_stats.modifiedTime": 1797980987820,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 69,
+      "phase": "bonus-Owner",
+      "kind": "boot-init",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 70,
+      "phase": "bonus-Owner",
+      "kind": "boot-init",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 71,
+      "phase": "setup-set-GM",
+      "kind": "queued",
+      "client": "Gamemaster",
+      "id": "QL9kRAlmjRPwVKLP",
+      "operation": "bonus",
+      "value": true,
+      "from": "Gamemaster"
+    },
+    {
+      "seq": 72,
+      "phase": "setup-set-GM",
+      "kind": "read",
+      "client": "Gamemaster",
+      "id": "QL9kRAlmjRPwVKLP",
+      "operation": "bonus",
+      "value": true,
+      "from": "Gamemaster",
+      "temporary": 8,
+      "max": 10
+    },
+    {
+      "seq": 73,
+      "phase": "setup-set-GM",
+      "kind": "attempt",
+      "client": "Gamemaster",
+      "doc": "Item",
+      "id": "QL9kRAlmjRPwVKLP",
+      "fields": [
+        {
+          "system.temporary": 8,
+          "system.max": 12,
+          "system.perturn": 1,
+          "flags.worldofdarkness.qaBloodCapacity": true,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 74,
+      "phase": "setup-set-GM",
+      "kind": "send",
+      "client": "Gamemaster",
+      "id": "QL9kRAlmjRPwVKLP",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.max": 12,
+          "flags.worldofdarkness.qaBloodCapacity": true,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 75,
+      "phase": "setup-set-GM",
+      "kind": "applied",
+      "client": "Race Owner",
+      "author": "Gamemaster",
+      "id": "QL9kRAlmjRPwVKLP",
+      "fields": {
+        "system.max": 12,
+        "flags.worldofdarkness.qaBloodCapacity": true,
+        "_stats.modifiedTime": 1797980998078,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 76,
+      "phase": "setup-set-GM",
+      "kind": "ack",
+      "client": "Gamemaster",
+      "id": "QL9kRAlmjRPwVKLP",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.max": 12,
+          "flags.worldofdarkness.qaBloodCapacity": true,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 77,
+      "phase": "setup-set-GM",
+      "kind": "applied",
+      "client": "Gamemaster",
+      "author": "Gamemaster",
+      "id": "QL9kRAlmjRPwVKLP",
+      "fields": {
+        "system.max": 12,
+        "flags.worldofdarkness.qaBloodCapacity": true,
+        "_stats.modifiedTime": 1797980998078,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 78,
+      "phase": "setup-set-GM",
+      "kind": "committed",
+      "client": "Gamemaster",
+      "id": "QL9kRAlmjRPwVKLP",
+      "operation": "bonus",
+      "value": true,
+      "from": "Gamemaster",
+      "temporary": 8,
+      "max": 12
+    },
+    {
+      "seq": 79,
+      "phase": "setup-set-GM",
+      "kind": "queued",
+      "client": "Gamemaster",
+      "id": "YOWSXzfrT1iW89TQ",
+      "operation": "set",
+      "value": 12,
+      "from": "Gamemaster"
+    },
+    {
+      "seq": 80,
+      "phase": "setup-set-GM",
+      "kind": "read",
+      "client": "Gamemaster",
+      "id": "YOWSXzfrT1iW89TQ",
+      "operation": "set",
+      "value": 12,
+      "from": "Gamemaster",
+      "temporary": 8,
+      "max": 12
+    },
+    {
+      "seq": 81,
+      "phase": "setup-set-GM",
+      "kind": "attempt",
+      "client": "Gamemaster",
+      "doc": "Item",
+      "id": "YOWSXzfrT1iW89TQ",
+      "fields": [
+        {
+          "system.temporary": 12,
+          "system.max": 12,
+          "system.perturn": 1,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 82,
+      "phase": "setup-set-GM",
+      "kind": "send",
+      "client": "Gamemaster",
+      "id": "YOWSXzfrT1iW89TQ",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 12,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 83,
+      "phase": "setup-set-GM",
+      "kind": "ack",
+      "client": "Gamemaster",
+      "id": "YOWSXzfrT1iW89TQ",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 12,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 84,
+      "phase": "setup-set-GM",
+      "kind": "applied",
+      "client": "Gamemaster",
+      "author": "Gamemaster",
+      "id": "YOWSXzfrT1iW89TQ",
+      "fields": {
+        "system.temporary": 12,
+        "_stats.modifiedTime": 1797981002984,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 85,
+      "phase": "setup-set-GM",
+      "kind": "applied",
+      "client": "Race Owner",
+      "author": "Gamemaster",
+      "id": "YOWSXzfrT1iW89TQ",
+      "fields": {
+        "system.temporary": 12,
+        "_stats.modifiedTime": 1797981002984,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 86,
+      "phase": "setup-set-GM",
+      "kind": "committed",
+      "client": "Gamemaster",
+      "id": "YOWSXzfrT1iW89TQ",
+      "operation": "set",
+      "value": 12,
+      "from": "Gamemaster",
+      "temporary": 12,
+      "max": 12
+    },
+    {
+      "seq": 87,
+      "phase": "set-GM",
+      "kind": "queued",
+      "client": "Gamemaster",
+      "id": "r0rf7gmSxmIkimVO",
+      "operation": "set",
+      "value": 8,
+      "from": "Race Owner"
+    },
+    {
+      "seq": 88,
+      "phase": "set-GM",
+      "kind": "read",
+      "client": "Gamemaster",
+      "id": "r0rf7gmSxmIkimVO",
+      "operation": "set",
+      "value": 8,
+      "from": "Race Owner",
+      "temporary": 12,
+      "max": 12
+    },
+    {
+      "seq": 89,
+      "phase": "set-GM",
+      "kind": "attempt",
+      "client": "Gamemaster",
+      "doc": "Item",
+      "id": "r0rf7gmSxmIkimVO",
+      "fields": [
+        {
+          "system.temporary": 8,
+          "system.max": 12,
+          "system.perturn": 1,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 90,
+      "phase": "set-GM",
+      "kind": "held",
+      "client": "Gamemaster",
+      "id": "r0rf7gmSxmIkimVO"
+    },
+    {
+      "seq": 91,
+      "phase": "set-GM",
+      "kind": "queued",
+      "client": "Gamemaster",
+      "id": "y55SDusfBb6g4qhJ",
+      "operation": "bonus",
+      "value": false,
+      "from": "Gamemaster"
+    },
+    {
+      "seq": 92,
+      "phase": "set-GM",
+      "kind": "send",
+      "client": "Gamemaster",
+      "id": "r0rf7gmSxmIkimVO",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 8,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 93,
+      "phase": "set-GM",
+      "kind": "ack",
+      "client": "Gamemaster",
+      "id": "r0rf7gmSxmIkimVO",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 8,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 94,
+      "phase": "set-GM",
+      "kind": "applied",
+      "client": "Gamemaster",
+      "author": "Gamemaster",
+      "id": "r0rf7gmSxmIkimVO",
+      "fields": {
+        "system.temporary": 8,
+        "_stats.modifiedTime": 1797981005304,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 95,
+      "phase": "set-GM",
+      "kind": "applied",
+      "client": "Race Owner",
+      "author": "Gamemaster",
+      "id": "r0rf7gmSxmIkimVO",
+      "fields": {
+        "system.temporary": 8,
+        "_stats.modifiedTime": 1797981005304,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 96,
+      "phase": "set-GM",
+      "kind": "committed",
+      "client": "Gamemaster",
+      "id": "r0rf7gmSxmIkimVO",
+      "operation": "set",
+      "value": 8,
+      "from": "Race Owner",
+      "temporary": 8,
+      "max": 12
+    },
+    {
+      "seq": 97,
+      "phase": "set-GM",
+      "kind": "read",
+      "client": "Gamemaster",
+      "id": "y55SDusfBb6g4qhJ",
+      "operation": "bonus",
+      "value": false,
+      "from": "Gamemaster",
+      "temporary": 8,
+      "max": 12
+    },
+    {
+      "seq": 98,
+      "phase": "set-GM",
+      "kind": "attempt",
+      "client": "Gamemaster",
+      "doc": "Item",
+      "id": "y55SDusfBb6g4qhJ",
+      "fields": [
+        {
+          "system.temporary": 8,
+          "system.max": 10,
+          "system.perturn": 1,
+          "flags.worldofdarkness.qaBloodCapacity": false,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 99,
+      "phase": "set-GM",
+      "kind": "send",
+      "client": "Gamemaster",
+      "id": "y55SDusfBb6g4qhJ",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.max": 10,
+          "flags.worldofdarkness.qaBloodCapacity": false,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 100,
+      "phase": "set-GM",
+      "kind": "ack",
+      "client": "Gamemaster",
+      "id": "y55SDusfBb6g4qhJ",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.max": 10,
+          "flags.worldofdarkness.qaBloodCapacity": false,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 101,
+      "phase": "set-GM",
+      "kind": "applied",
+      "client": "Gamemaster",
+      "author": "Gamemaster",
+      "id": "y55SDusfBb6g4qhJ",
+      "fields": {
+        "system.max": 10,
+        "flags.worldofdarkness.qaBloodCapacity": false,
+        "_stats.modifiedTime": 1797981005422,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 102,
+      "phase": "set-GM",
+      "kind": "applied",
+      "client": "Race Owner",
+      "author": "Gamemaster",
+      "id": "y55SDusfBb6g4qhJ",
+      "fields": {
+        "system.max": 10,
+        "flags.worldofdarkness.qaBloodCapacity": false,
+        "_stats.modifiedTime": 1797981005422,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 103,
+      "phase": "set-GM",
+      "kind": "committed",
+      "client": "Gamemaster",
+      "id": "y55SDusfBb6g4qhJ",
+      "operation": "bonus",
+      "value": false,
+      "from": "Gamemaster",
+      "temporary": 8,
+      "max": 10
+    },
+    {
+      "seq": 104,
+      "phase": "set-GM",
+      "kind": "boot-init",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 105,
+      "phase": "set-GM",
+      "kind": "boot-init",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 106,
+      "phase": "setup-bonus-GM",
+      "kind": "queued",
+      "client": "Gamemaster",
+      "id": "wiu4m53TP2FZxIow",
+      "operation": "bonus",
+      "value": true,
+      "from": "Gamemaster"
+    },
+    {
+      "seq": 107,
+      "phase": "setup-bonus-GM",
+      "kind": "read",
+      "client": "Gamemaster",
+      "id": "wiu4m53TP2FZxIow",
+      "operation": "bonus",
+      "value": true,
+      "from": "Gamemaster",
+      "temporary": 8,
+      "max": 10
+    },
+    {
+      "seq": 108,
+      "phase": "setup-bonus-GM",
+      "kind": "attempt",
+      "client": "Gamemaster",
+      "doc": "Item",
+      "id": "wiu4m53TP2FZxIow",
+      "fields": [
+        {
+          "system.temporary": 8,
+          "system.max": 12,
+          "system.perturn": 1,
+          "flags.worldofdarkness.qaBloodCapacity": true,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 109,
+      "phase": "setup-bonus-GM",
+      "kind": "send",
+      "client": "Gamemaster",
+      "id": "wiu4m53TP2FZxIow",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.max": 12,
+          "flags.worldofdarkness.qaBloodCapacity": true,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 110,
+      "phase": "setup-bonus-GM",
+      "kind": "applied",
+      "client": "Race Owner",
+      "author": "Gamemaster",
+      "id": "wiu4m53TP2FZxIow",
+      "fields": {
+        "system.max": 12,
+        "flags.worldofdarkness.qaBloodCapacity": true,
+        "_stats.modifiedTime": 1797981011232,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 111,
+      "phase": "setup-bonus-GM",
+      "kind": "ack",
+      "client": "Gamemaster",
+      "id": "wiu4m53TP2FZxIow",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.max": 12,
+          "flags.worldofdarkness.qaBloodCapacity": true,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 112,
+      "phase": "setup-bonus-GM",
+      "kind": "applied",
+      "client": "Gamemaster",
+      "author": "Gamemaster",
+      "id": "wiu4m53TP2FZxIow",
+      "fields": {
+        "system.max": 12,
+        "flags.worldofdarkness.qaBloodCapacity": true,
+        "_stats.modifiedTime": 1797981011232,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 113,
+      "phase": "setup-bonus-GM",
+      "kind": "committed",
+      "client": "Gamemaster",
+      "id": "wiu4m53TP2FZxIow",
+      "operation": "bonus",
+      "value": true,
+      "from": "Gamemaster",
+      "temporary": 8,
+      "max": 12
+    },
+    {
+      "seq": 114,
+      "phase": "setup-bonus-GM",
+      "kind": "queued",
+      "client": "Gamemaster",
+      "id": "5B0Gnwj1N0aqIFqy",
+      "operation": "set",
+      "value": 12,
+      "from": "Gamemaster"
+    },
+    {
+      "seq": 115,
+      "phase": "setup-bonus-GM",
+      "kind": "read",
+      "client": "Gamemaster",
+      "id": "5B0Gnwj1N0aqIFqy",
+      "operation": "set",
+      "value": 12,
+      "from": "Gamemaster",
+      "temporary": 8,
+      "max": 12
+    },
+    {
+      "seq": 116,
+      "phase": "setup-bonus-GM",
+      "kind": "attempt",
+      "client": "Gamemaster",
+      "doc": "Item",
+      "id": "5B0Gnwj1N0aqIFqy",
+      "fields": [
+        {
+          "system.temporary": 12,
+          "system.max": 12,
+          "system.perturn": 1,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 117,
+      "phase": "setup-bonus-GM",
+      "kind": "send",
+      "client": "Gamemaster",
+      "id": "5B0Gnwj1N0aqIFqy",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 12,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 118,
+      "phase": "setup-bonus-GM",
+      "kind": "ack",
+      "client": "Gamemaster",
+      "id": "5B0Gnwj1N0aqIFqy",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 12,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 119,
+      "phase": "setup-bonus-GM",
+      "kind": "applied",
+      "client": "Gamemaster",
+      "author": "Gamemaster",
+      "id": "5B0Gnwj1N0aqIFqy",
+      "fields": {
+        "system.temporary": 12,
+        "_stats.modifiedTime": 1797981018491,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 120,
+      "phase": "setup-bonus-GM",
+      "kind": "applied",
+      "client": "Race Owner",
+      "author": "Gamemaster",
+      "id": "5B0Gnwj1N0aqIFqy",
+      "fields": {
+        "system.temporary": 12,
+        "_stats.modifiedTime": 1797981018491,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 121,
+      "phase": "setup-bonus-GM",
+      "kind": "committed",
+      "client": "Gamemaster",
+      "id": "5B0Gnwj1N0aqIFqy",
+      "operation": "set",
+      "value": 12,
+      "from": "Gamemaster",
+      "temporary": 12,
+      "max": 12
+    },
+    {
+      "seq": 122,
+      "phase": "bonus-GM",
+      "kind": "queued",
+      "client": "Gamemaster",
+      "id": "H2edVE9VJLrXjglX",
+      "operation": "bonus",
+      "value": false,
+      "from": "Gamemaster"
+    },
+    {
+      "seq": 123,
+      "phase": "bonus-GM",
+      "kind": "read",
+      "client": "Gamemaster",
+      "id": "H2edVE9VJLrXjglX",
+      "operation": "bonus",
+      "value": false,
+      "from": "Gamemaster",
+      "temporary": 12,
+      "max": 12
+    },
+    {
+      "seq": 124,
+      "phase": "bonus-GM",
+      "kind": "attempt",
+      "client": "Gamemaster",
+      "doc": "Item",
+      "id": "H2edVE9VJLrXjglX",
+      "fields": [
+        {
+          "system.temporary": 10,
+          "system.max": 10,
+          "system.perturn": 1,
+          "flags.worldofdarkness.qaBloodCapacity": false,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 125,
+      "phase": "bonus-GM",
+      "kind": "held",
+      "client": "Gamemaster",
+      "id": "H2edVE9VJLrXjglX"
+    },
+    {
+      "seq": 126,
+      "phase": "bonus-GM",
+      "kind": "queued",
+      "client": "Gamemaster",
+      "id": "dHGsbIuSfA3C5fDr",
+      "operation": "set",
+      "value": 8,
+      "from": "Race Owner"
+    },
+    {
+      "seq": 127,
+      "phase": "bonus-GM",
+      "kind": "send",
+      "client": "Gamemaster",
+      "id": "H2edVE9VJLrXjglX",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 10,
+          "system.max": 10,
+          "flags.worldofdarkness.qaBloodCapacity": false,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 128,
+      "phase": "bonus-GM",
+      "kind": "ack",
+      "client": "Gamemaster",
+      "id": "H2edVE9VJLrXjglX",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 10,
+          "system.max": 10,
+          "flags.worldofdarkness.qaBloodCapacity": false,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 129,
+      "phase": "bonus-GM",
+      "kind": "applied",
+      "client": "Gamemaster",
+      "author": "Gamemaster",
+      "id": "H2edVE9VJLrXjglX",
+      "fields": {
+        "system.temporary": 10,
+        "system.max": 10,
+        "flags.worldofdarkness.qaBloodCapacity": false,
+        "_stats.modifiedTime": 1797981019315,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 130,
+      "phase": "bonus-GM",
+      "kind": "applied",
+      "client": "Race Owner",
+      "author": "Gamemaster",
+      "id": "H2edVE9VJLrXjglX",
+      "fields": {
+        "system.temporary": 10,
+        "system.max": 10,
+        "flags.worldofdarkness.qaBloodCapacity": false,
+        "_stats.modifiedTime": 1797981019315,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 131,
+      "phase": "bonus-GM",
+      "kind": "committed",
+      "client": "Gamemaster",
+      "id": "H2edVE9VJLrXjglX",
+      "operation": "bonus",
+      "value": false,
+      "from": "Gamemaster",
+      "temporary": 10,
+      "max": 10
+    },
+    {
+      "seq": 132,
+      "phase": "bonus-GM",
+      "kind": "read",
+      "client": "Gamemaster",
+      "id": "dHGsbIuSfA3C5fDr",
+      "operation": "set",
+      "value": 8,
+      "from": "Race Owner",
+      "temporary": 10,
+      "max": 10
+    },
+    {
+      "seq": 133,
+      "phase": "bonus-GM",
+      "kind": "attempt",
+      "client": "Gamemaster",
+      "doc": "Item",
+      "id": "dHGsbIuSfA3C5fDr",
+      "fields": [
+        {
+          "system.temporary": 8,
+          "system.max": 10,
+          "system.perturn": 1,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 134,
+      "phase": "bonus-GM",
+      "kind": "send",
+      "client": "Gamemaster",
+      "id": "dHGsbIuSfA3C5fDr",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 8,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 135,
+      "phase": "bonus-GM",
+      "kind": "applied",
+      "client": "Race Owner",
+      "author": "Gamemaster",
+      "id": "dHGsbIuSfA3C5fDr",
+      "fields": {
+        "system.temporary": 8,
+        "_stats.modifiedTime": 1797981019373,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 136,
+      "phase": "bonus-GM",
+      "kind": "ack",
+      "client": "Gamemaster",
+      "id": "dHGsbIuSfA3C5fDr",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 8,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 137,
+      "phase": "bonus-GM",
+      "kind": "applied",
+      "client": "Gamemaster",
+      "author": "Gamemaster",
+      "id": "dHGsbIuSfA3C5fDr",
+      "fields": {
+        "system.temporary": 8,
+        "_stats.modifiedTime": 1797981019373,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 138,
+      "phase": "bonus-GM",
+      "kind": "committed",
+      "client": "Gamemaster",
+      "id": "dHGsbIuSfA3C5fDr",
+      "operation": "set",
+      "value": 8,
+      "from": "Race Owner",
+      "temporary": 8,
+      "max": 10
+    },
+    {
+      "seq": 139,
+      "phase": "bonus-GM",
+      "kind": "boot-init",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 140,
+      "phase": "bonus-GM",
+      "kind": "boot-init",
+      "client": "Race Owner"
+    },
+    {
+      "seq": 141,
+      "phase": "setup-control-GM",
+      "kind": "queued",
+      "client": "Gamemaster",
+      "id": "KSs0ET0OzJ9DEdOy",
+      "operation": "bonus",
+      "value": true,
+      "from": "Gamemaster"
+    },
+    {
+      "seq": 142,
+      "phase": "setup-control-GM",
+      "kind": "read",
+      "client": "Gamemaster",
+      "id": "KSs0ET0OzJ9DEdOy",
+      "operation": "bonus",
+      "value": true,
+      "from": "Gamemaster",
+      "temporary": 8,
+      "max": 10
+    },
+    {
+      "seq": 143,
+      "phase": "setup-control-GM",
+      "kind": "attempt",
+      "client": "Gamemaster",
+      "doc": "Item",
+      "id": "KSs0ET0OzJ9DEdOy",
+      "fields": [
+        {
+          "system.temporary": 8,
+          "system.max": 12,
+          "system.perturn": 1,
+          "flags.worldofdarkness.qaBloodCapacity": true,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 144,
+      "phase": "setup-control-GM",
+      "kind": "send",
+      "client": "Gamemaster",
+      "id": "KSs0ET0OzJ9DEdOy",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.max": 12,
+          "flags.worldofdarkness.qaBloodCapacity": true,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 145,
+      "phase": "setup-control-GM",
+      "kind": "applied",
+      "client": "Race Owner",
+      "author": "Gamemaster",
+      "id": "KSs0ET0OzJ9DEdOy",
+      "fields": {
+        "system.max": 12,
+        "flags.worldofdarkness.qaBloodCapacity": true,
+        "_stats.modifiedTime": 1797981024948,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 146,
+      "phase": "setup-control-GM",
+      "kind": "ack",
+      "client": "Gamemaster",
+      "id": "KSs0ET0OzJ9DEdOy",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.max": 12,
+          "flags.worldofdarkness.qaBloodCapacity": true,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 147,
+      "phase": "setup-control-GM",
+      "kind": "applied",
+      "client": "Gamemaster",
+      "author": "Gamemaster",
+      "id": "KSs0ET0OzJ9DEdOy",
+      "fields": {
+        "system.max": 12,
+        "flags.worldofdarkness.qaBloodCapacity": true,
+        "_stats.modifiedTime": 1797981024948,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 148,
+      "phase": "setup-control-GM",
+      "kind": "committed",
+      "client": "Gamemaster",
+      "id": "KSs0ET0OzJ9DEdOy",
+      "operation": "bonus",
+      "value": true,
+      "from": "Gamemaster",
+      "temporary": 8,
+      "max": 12
+    },
+    {
+      "seq": 149,
+      "phase": "setup-control-GM",
+      "kind": "queued",
+      "client": "Gamemaster",
+      "id": "BL8eqmE81LWYCkp4",
+      "operation": "set",
+      "value": 11,
+      "from": "Gamemaster"
+    },
+    {
+      "seq": 150,
+      "phase": "setup-control-GM",
+      "kind": "read",
+      "client": "Gamemaster",
+      "id": "BL8eqmE81LWYCkp4",
+      "operation": "set",
+      "value": 11,
+      "from": "Gamemaster",
+      "temporary": 8,
+      "max": 12
+    },
+    {
+      "seq": 151,
+      "phase": "setup-control-GM",
+      "kind": "attempt",
+      "client": "Gamemaster",
+      "doc": "Item",
+      "id": "BL8eqmE81LWYCkp4",
+      "fields": [
+        {
+          "system.temporary": 11,
+          "system.max": 12,
+          "system.perturn": 1,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 152,
+      "phase": "setup-control-GM",
+      "kind": "send",
+      "client": "Gamemaster",
+      "id": "BL8eqmE81LWYCkp4",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 11,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 153,
+      "phase": "setup-control-GM",
+      "kind": "applied",
+      "client": "Race Owner",
+      "author": "Gamemaster",
+      "id": "BL8eqmE81LWYCkp4",
+      "fields": {
+        "system.temporary": 11,
+        "_stats.modifiedTime": 1797981027477,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 154,
+      "phase": "setup-control-GM",
+      "kind": "ack",
+      "client": "Gamemaster",
+      "id": "BL8eqmE81LWYCkp4",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 11,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 155,
+      "phase": "setup-control-GM",
+      "kind": "applied",
+      "client": "Gamemaster",
+      "author": "Gamemaster",
+      "id": "BL8eqmE81LWYCkp4",
+      "fields": {
+        "system.temporary": 11,
+        "_stats.modifiedTime": 1797981027477,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 156,
+      "phase": "setup-control-GM",
+      "kind": "committed",
+      "client": "Gamemaster",
+      "id": "BL8eqmE81LWYCkp4",
+      "operation": "set",
+      "value": 11,
+      "from": "Gamemaster",
+      "temporary": 11,
+      "max": 12
+    },
+    {
+      "seq": 157,
+      "phase": "control-GM",
+      "kind": "queued",
+      "client": "Gamemaster",
+      "id": "YmbITiR8s87betwT",
+      "operation": "bonus",
+      "value": false,
+      "from": "Gamemaster"
+    },
+    {
+      "seq": 158,
+      "phase": "control-GM",
+      "kind": "read",
+      "client": "Gamemaster",
+      "id": "YmbITiR8s87betwT",
+      "operation": "bonus",
+      "value": false,
+      "from": "Gamemaster",
+      "temporary": 11,
+      "max": 12
+    },
+    {
+      "seq": 159,
+      "phase": "control-GM",
+      "kind": "attempt",
+      "client": "Gamemaster",
+      "doc": "Item",
+      "id": "YmbITiR8s87betwT",
+      "fields": [
+        {
+          "system.temporary": 10,
+          "system.max": 10,
+          "system.perturn": 1,
+          "flags.worldofdarkness.qaBloodCapacity": false,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 160,
+      "phase": "control-GM",
+      "kind": "send",
+      "client": "Gamemaster",
+      "id": "YmbITiR8s87betwT",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 10,
+          "system.max": 10,
+          "flags.worldofdarkness.qaBloodCapacity": false,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 161,
+      "phase": "control-GM",
+      "kind": "ack",
+      "client": "Gamemaster",
+      "id": "YmbITiR8s87betwT",
+      "doc": "Item",
+      "fields": [
+        {
+          "system.temporary": 10,
+          "system.max": 10,
+          "flags.worldofdarkness.qaBloodCapacity": false,
+          "_id": "xYrYX7L1VO14OQ4p"
+        }
+      ]
+    },
+    {
+      "seq": 162,
+      "phase": "control-GM",
+      "kind": "applied",
+      "client": "Gamemaster",
+      "author": "Gamemaster",
+      "id": "YmbITiR8s87betwT",
+      "fields": {
+        "system.temporary": 10,
+        "system.max": 10,
+        "flags.worldofdarkness.qaBloodCapacity": false,
+        "_stats.modifiedTime": 1797981030971,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 163,
+      "phase": "control-GM",
+      "kind": "committed",
+      "client": "Gamemaster",
+      "id": "YmbITiR8s87betwT",
+      "operation": "bonus",
+      "value": false,
+      "from": "Gamemaster",
+      "temporary": 10,
+      "max": 10
+    },
+    {
+      "seq": 164,
+      "phase": "control-GM",
+      "kind": "applied",
+      "client": "Race Owner",
+      "author": "Gamemaster",
+      "id": "YmbITiR8s87betwT",
+      "fields": {
+        "system.temporary": 10,
+        "system.max": 10,
+        "flags.worldofdarkness.qaBloodCapacity": false,
+        "_stats.modifiedTime": 1797981030971,
+        "_id": "xYrYX7L1VO14OQ4p"
+      }
+    },
+    {
+      "seq": 165,
+      "phase": "control-GM",
+      "kind": "boot-init",
+      "client": "Gamemaster"
+    },
+    {
+      "seq": 166,
+      "phase": "control-GM",
+      "kind": "boot-init",
+      "client": "Race Owner"
+    }
+  ]
+}

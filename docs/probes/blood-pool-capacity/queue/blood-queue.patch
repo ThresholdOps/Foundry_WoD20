@@ -1,0 +1,120 @@
+diff --git a/module/actor/data/wod-actor-base.js b/module/actor/data/wod-actor-base.js
+index 1347b01e2f4c6ffdb642b7f84f82ae32d111005f..06a2950a41b333b62b15304779370c4a41c51b61 100644
+--- a/module/actor/data/wod-actor-base.js
++++ b/module/actor/data/wod-actor-base.js
+@@ -1,3 +1,4 @@
++import { managed as queuedBloodPool } from "../../scripts/qa-blood-queue.js";
+ import { calculateTotals } from "../../scripts/totals.js";
+ import CombatHelper from "../../scripts/combat-helpers.js";
+ import CreateHelper from "../../scripts/create-helpers.js";
+@@ -1138,6 +1139,10 @@ export class WoDActor extends Actor {
+      * max (e.g. 14th generation 8 -> 10) keeps the blood the character already has.
+      */
+     _applyGenerationToBloodPool(actorData, key, adv, itemList) {
++        // The probe's executor owns the persisted max, current and per-turn fields.
++        // The sheet map already contains the embedded Item snapshot.
++        if (queuedBloodPool(actorData, adv)) return;
++
+         if (actorData.system.bio.splatfields.generation == undefined) {
+             return;
+         }
+diff --git a/module/scripts/action-helpers.js b/module/scripts/action-helpers.js
+index 30a1ed53fbd7d19f1547156fc17654537ebe24f8..7da3787fe986f5d1c5486508b79e58129f8108ea 100644
+--- a/module/scripts/action-helpers.js
++++ b/module/scripts/action-helpers.js
+@@ -1,3 +1,4 @@
++import { managed as queuedBloodPool, submit as submitBlood } from "./qa-blood-queue.js";
+ import { calculateTotals } from "../scripts/totals.js";
+ import { BIO_VIEWERS, isBioFieldVisible } from "./bio-visibility.js";
+ 
+@@ -977,6 +978,10 @@ export const OnDotCounterChange = async function (event, target) {
+ 			item = await this.actor.getEmbeddedDocument("Item", itemid);
+ 		}
+ 
++        if (parent_dataset.name === "system.temporary" && queuedBloodPool(this.actor, item)) {
++            return submitBlood(this.actor, item, "set", newValue);
++        }
++
+ 		const itemData = foundry.utils.duplicate(item);
+ 
+ 		// Handle if temporary value of an Advantage can't be higher then permanent.
+diff --git a/module/scripts/qa-blood-queue.js b/module/scripts/qa-blood-queue.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..d2f671061820a718b7830fde2b560267debb7443
+--- /dev/null
++++ b/module/scripts/qa-blood-queue.js
+@@ -0,0 +1,57 @@
++// Local prototype for one explicitly opted-in Blood Pool on a world PC.
++const query = "worldofdarkness.qaBloodPool";
++const tails = new Map();
++
++export function managed(actor, item) {
++    return typeof item?.id === "string" && item.id.length > 0 && actor?.type === "PC" && !actor.isToken && !actor.pack &&
++        actor.flags?.worldofdarkness?.qaQueuedPool === item?.id &&
++        item?.type === "Advantage" && item.system.id === "bloodpool";
++}
++
++function target(request, user) {
++    if (!game.user.isGM || game.users.activeGM?.id !== game.user.id) throw Error("No designated GM.");
++    const actor = game.actors.get(request.actor);
++    const item = actor?.items.get(request.item);
++    if (!managed(actor, item) || !actor.testUserPermission(user, "OWNER")) throw Error("Blood Pool unavailable.");
++    return {actor, item};
++}
++
++function enqueue(request, {user}) {
++    const {item} = target(request, user);
++    if (!(request.kind === "set" && Number.isSafeInteger(request.value) && request.value >= 0) &&
++        !(request.kind === "bonus" && typeof request.value === "boolean")) throw Error("Invalid pool operation.");
++    const key = item.uuid;
++    const trace = (stage, data={}) => Hooks.callAll("qaBloodQueue", stage, request, user.name, data);
++    trace("queued");
++    const result = (tails.get(key) ?? Promise.resolve()).then(async () => {
++        const {actor, item: live} = target(request, user);
++        const s = live._source.system;
++        const g = actor.system.bio.splatfields.generation;
++        const effectiveGeneration = Number(g.value) - Number(g.mod);
++        const bonus = request.kind === "bonus" ? request.value : live.getFlag("worldofdarkness", "qaBloodCapacity") === true;
++        const max = actor._calculteMaxBlood(effectiveGeneration) + (bonus ? 2 : 0);
++        const current = Math.min(request.kind === "set" ? request.value : s.temporary, max);
++        trace("read", {temporary:s.temporary, max:s.max});
++        const fields = {"system.temporary":current, "system.max":max, "system.perturn":actor._calculteMaxBloodSpend(effectiveGeneration)};
++        if (request.kind === "bonus") fields["flags.worldofdarkness.qaBloodCapacity"] = bonus;
++        await live.update(fields, {qaBloodOrder:request.id});
++        trace("committed", {temporary:live._source.system.temporary, max:live._source.system.max});
++        return {ok:true};
++    });
++    const tail = result.catch(() => {});
++    tails.set(key, tail);
++    void tail.then(() => { if (tails.get(key) === tail) tails.delete(key); });
++    return result;
++}
++
++export function registerBloodQueue() { CONFIG.queries[query] = enqueue; }
++
++export async function submit(actor, item, kind, value) {
++    const gm = game.users.activeGM;
++    if (!gm) {
++        ui.notifications.warn("Blood Pool requires an active GM.");
++        return {ok:false};
++    }
++    const request = {id:foundry.utils.randomID(), actor:actor.id, item:item.id, kind, value};
++    return gm.id === game.user.id ? enqueue(request, {user:game.user}) : gm.query(query, request, {timeout:60000});
++}
+diff --git a/wod.js b/wod.js
+index a12ea313c9fe523e89659686135c6cf5ee98fc10..7ab654e3540acba0679dc8c68bdd93d4ef0b10da 100644
+--- a/wod.js
++++ b/wod.js
+@@ -1,3 +1,4 @@
++import { registerBloodQueue } from "./module/scripts/qa-blood-queue.js";
+ import { addSpellRerollButton } from "./module/ui/spell-reroll.js";
+ import * as migration from "./module/migration.js";
+ 
+@@ -71,6 +72,7 @@ let isTablet = false;
+ Hooks.on("renderChatMessageHTML", addSpellRerollButton);
+ 
+ Hooks.once("init", async function() {
++    registerBloodQueue();
+ 	console.log("WoD | Initialising World of Darkness System");
+ 
+ 	// Register System Settings
