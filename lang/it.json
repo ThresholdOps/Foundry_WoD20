@@ -29,6 +29,9 @@
 	"TYPES.Item.Realm": "Reame",
 	"wod": {
 		"ghostSoul": {
+			"needsActive": "Attiva prima Ghost Soul.",
+			"needsTarget": "Seleziona un bersaglio con un punteggio di Forza di Volontà.",
+			"needsRenunciation": "Crippling Sorrows richiede Renunciation.",
 			"name": "Anima Fantasma",
 			"activate": "Attiva Anima Fantasma (1 Chi)",
 			"confirm": "Spendere 1 Chi per attivare Anima Fantasma per questa scena?",

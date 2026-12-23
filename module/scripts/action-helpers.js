@@ -1,3 +1,4 @@
+import { ghostSoulPool } from "../ui/ghost-soul.js";
 import { advantageDiceBonus } from "./advantage-dice-bonus.js";
 import { calculateTotals } from "../scripts/totals.js";
 import { BIO_VIEWERS, isBioFieldVisible } from "./bio-visibility.js";
@@ -55,6 +56,40 @@ export class GraphicSettings {
 
 export default class ActionHelper {
 
+    static async RollCripplingSorrows(actor, item) {
+        if (!actor.isOwner) return;
+        if (!ghostSoulPool(actor)?.getFlag("worldofdarkness", "ghostSoul")) {
+            return ui.notifications.warn(game.i18n.localize("wod.ghostSoul.needsActive"));
+        }
+        const target = game.user.targets.size === 1 ? game.user.targets.first()?.actor : null;
+        const difficulty = target?.type === "PC" ? target.api.getAdvantage("willpower")?.system?.permanent
+            : target?.system.advantages?.willpower?.permanent;
+        if (!Number.isInteger(difficulty) || difficulty < 1 || difficulty > 10) {
+            return ui.notifications.warn(game.i18n.localize("wod.ghostSoul.needsTarget"));
+        }
+
+        const virtue = actor.api.getAdvantage("renunciation");
+        if (virtue?.system?.group !== "virtue") {
+            return ui.notifications.warn(game.i18n.localize("wod.ghostSoul.needsRenunciation"));
+        }
+        const charisma = actor.system.attributes.charisma;
+        const empathy = actor.api.getAbility("empathy");
+        const roll = new DiceRollContainer(actor);
+        roll.origin = "general";
+        roll.action = item.name;
+        roll.difficulty = difficulty;
+        roll.numDices = charisma.total + virtue.system.permanent;
+        roll.dicetext = [
+            `${game.i18n.localize(charisma.label)} (${charisma.total})`,
+            `${game.i18n.localize(virtue.system.label)} (${virtue.system.permanent})`
+        ];
+        if (empathy && empathy.system.value > 0) {
+            roll.numDices += empathy.system.value;
+            roll.dicetext.push(`${game.i18n.localize(empathy.system.label)} (${empathy.system.value})`);
+        }
+        return DiceRoller(roll);
+    }
+
     //static async RollDialog(event, actor) {
 	static async RollDialog(dataset, actor) {
 		let item = false; 
@@ -100,6 +135,9 @@ export default class ActionHelper {
 			}
 
 			if (item.type == "Trait") {
+                if (item.flags?.worldofdarkness?.ghostSoulTechnique === "cripplingSorrows") {
+                    return this.RollCripplingSorrows(actor, item);
+                }
 				if (dataset.object == "Resonance") {
 					const resonance = new TraitDialog.Resonance(item);
 					let generalRollUse = new TraitDialog.DialogRoll(actor, resonance);

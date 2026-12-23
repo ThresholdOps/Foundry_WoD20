@@ -30,6 +30,9 @@
 	"TYPES.Item.Realm": "Realm",
 	"wod": {		
 		"ghostSoul": {
+			"needsActive": "Activate Ghost Soul first.",
+			"needsTarget": "Select one target with a Willpower rating.",
+			"needsRenunciation": "Crippling Sorrows requires Renunciation.",
 			"name": "Ghost Soul",
 			"activate": "Activate Ghost Soul (1 Chi)",
 			"confirm": "Spend 1 Chi to activate Ghost Soul for this scene?",

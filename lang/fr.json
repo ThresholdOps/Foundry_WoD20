@@ -29,6 +29,9 @@
 	"TYPES.Item.Realm": "Royaume",
 	"wod": {
 		"ghostSoul": {
+			"needsActive": "Activez d’abord Ghost Soul.",
+			"needsTarget": "Sélectionnez une cible ayant un score de Volonté.",
+			"needsRenunciation": "Crippling Sorrows nécessite Renunciation.",
 			"name": "Âme fantôme",
 			"activate": "Activer l’Âme fantôme (1 Chi)",
 			"confirm": "Dépenser 1 Chi pour activer l’Âme fantôme pour cette scène ?",

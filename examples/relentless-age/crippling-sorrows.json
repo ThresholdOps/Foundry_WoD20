@@ -1,0 +1,16 @@
+{
+    "name": "Crippling Sorrows",
+    "type": "Trait",
+    "system": {
+        "type": "wod.types.othertraits",
+        "placement": "power",
+        "isrollable": true,
+        "dice1": "charisma",
+        "dice2": "renunciation",
+        "difficulty": "-1",
+        "reference": "The Relentless Age, p. 82"
+    },
+    "flags": {
+        "worldofdarkness": {"ghostSoulTechnique": "cripplingSorrows"}
+    }
+}
