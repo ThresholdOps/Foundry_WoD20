@@ -78,14 +78,16 @@ export default class ActionHelper {
         roll.origin = "general";
         roll.action = item.name;
         roll.difficulty = difficulty;
+        roll.woundpenalty = CombatHelper.ignoresPain(actor) ? 0 : actor.system.health.damage.woundpenalty;
         roll.numDices = charisma.total + virtue.system.permanent;
         roll.dicetext = [
             `${game.i18n.localize(charisma.label)} (${charisma.total})`,
             `${game.i18n.localize(virtue.system.label)} (${virtue.system.permanent})`
         ];
         if (empathy && empathy.system.value > 0) {
-            roll.numDices += empathy.system.value;
-            roll.dicetext.push(`${game.i18n.localize(empathy.system.label)} (${empathy.system.value})`);
+            const value = empathy.system.value + await BonusHelper.GetAbilityBuff(actor, empathy.system.id);
+            roll.numDices += value;
+            roll.dicetext.push(`${game.i18n.localize(empathy.system.label)} (${value})`);
         }
         return DiceRoller(roll);
     }
