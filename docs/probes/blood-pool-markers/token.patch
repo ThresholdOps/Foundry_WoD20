@@ -1,0 +1,77 @@
+diff --git a/module/scripts/blood-pool.js b/module/scripts/blood-pool.js
+index 0d8397e..3013629 100644
+--- a/module/scripts/blood-pool.js
++++ b/module/scripts/blood-pool.js
+@@ -1,5 +1,8 @@
+ // The revision receipt lives on the pool, so it travels with the pool on export.
+-// Keep past receipts: deleting one would allow a delayed batch to reuse its ID.
++// Two markers per pool. Every write deletes the current token and creates the next one under a
++// random ID, so a delayed batch asks to delete a token which no longer exists and is refused whole.
++// The first write has no token to delete. It creates START instead, which is never removed: without
++// it a delayed first batch could create itself again.
+ const scope = "worldofdarkness";
+ const key = "bloodPool";
+ const bonusType = "blood_pool_capacity";
+@@ -31,7 +34,8 @@ const generationOf = actor => actor.system.bio?.splatfields?.generation;
+ const poolOf = actor => actor?.type === "PC" && actor.items.find(isPool);
+ const totalBonus = actor => actor.items.reduce((sum, item) => sum + capacityBonus(item), 0);
+ const stateOf = pool => pool._source.flags?.[scope]?.[key] ?? {};
+-const receiptId = revision => "BloodRev" + revision.toString(36).padStart(8, "0");
++const START = "BloodPoolStart00";
++const marked = (pool, flag) => pool.effects.find(effect => effect.getFlag(scope, flag));
+ 
+ export function initializePool(item, options) {
+     const actor = options.parent;
+@@ -52,31 +56,44 @@ async function transact(actor, pool, inputs, plan, options) {
+         const state = stateOf(pool);
+         if (inputs.some(lane => state.inputs?.[lane] !== initialInputs[lane])) return [];
+         const revision = (state.revision ?? 0) + 1;
+-        const id = receiptId(revision);
++        const token = marked(pool, "bloodReceipt");
++        const id = foundry.utils.randomID();
+         const {operations, update, resultIds, resultType} = plan(state);
+         update[`${flagPath}.revision`] = revision;
+         for (const lane of inputs) update[`${flagPath}.inputs.${lane}`] = revision;
+         operations.push({action:"update", documentName:"Item", parent:actor, updates:[update]});
+-        operations.push({action:"create", documentName:"ActiveEffect", parent:pool, keepId:true,
+-            data:[{_id:id, name:"Blood Pool revision " + revision, disabled:true, transfer:false,
+-                flags:{[scope]:{bloodReceipt:nonce}}}]});
++        const marker = (_id, name, flags) => ({_id, name, disabled:true, transfer:false, flags:{[scope]:flags}});
++        if (token) operations.unshift({action:"delete", documentName:"ActiveEffect", parent:pool, ids:[token.id]});
++        operations.push({action:"create", documentName:"ActiveEffect", parent:pool, keepId:true, data:[
++            ...(token ? [] : [marker(START, "Blood Pool start", {bloodStart:true})]),
++            marker(id, "Blood Pool revision " + revision, {bloodReceipt:nonce})
++        ]});
++        // True once another client's write has replaced the token this attempt was built on.
++        const superseded = () => {
++            const current = marked(pool, "bloodReceipt");
++            return !!current && current.id !== token?.id && current.id !== id;
++        };
+         let results;
+         try {
+             results = await foundry.documents.modifyBatch(operations.map(op => ({...options, ...op, bloodPoolOperation:true})));
+         } catch (error) {
+-            if (!pool.effects.has(id)) throw error;
++            if (!superseded()) throw error;
+         }
++        // A refused batch may still return proposed data for its other operations, so every
++        // operation has to be confirmed, not only the receipt.
+         const documents = results?.flat() ?? [];
+-        if (documents.some(doc => doc.id === id && doc.documentName === "ActiveEffect" &&
++        const sent = operations.flatMap(op => op.ids ?? (op.updates ?? op.data).map(doc => doc._id));
++        const complete = results?.length === operations.length && sent.every(id => documents.some(doc => doc.id === id));
++        if (complete && documents.some(doc => doc.id === id && doc.documentName === "ActiveEffect" &&
+             doc.parent?.uuid === pool.uuid && doc.getFlag(scope, "bloodReceipt") === nonce)) {
+             const confirmed = documents.filter(doc => doc.documentName === resultType);
+             return resultIds.map(id => confirmed.find(doc => doc.id === id)).filter(Boolean);
+         }
+         // Remote batch notifications can finish applying after our response.
+-        for (let i = 0; i < 100 && !pool.effects.has(id); i++) {
++        for (let i = 0; i < 100 && !superseded(); i++) {
+             await new Promise(resolve => setTimeout(resolve, 25));
+         }
+-        if (!pool.effects.has(id) || (stateOf(pool).revision ?? 0) < revision) {
++        if (!superseded() || (stateOf(pool).revision ?? 0) < revision) {
+             throw new Error("Blood Pool update was not confirmed. Reopen the sheet and try again.");
+         }
+     }

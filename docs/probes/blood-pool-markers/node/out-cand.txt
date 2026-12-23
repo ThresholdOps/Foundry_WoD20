@@ -1,0 +1,107 @@
+##### rv SEED=0
+>> zle 0 /1500 
+>> po zdjeciu 10/10/1 false po spoznionej edycji health_buff 10/10/1 premia krwi aktywna true
+✖ OBEJSCIE: rownolegla edycja innej premii w tym samym Itemie (4.153649ms)
+✖ wlaczenie premii, gdy ktos usunal nieaktywny Bonus (3.061478ms)
+>> po spoznionej paczce 10/10/1 aktywna false
+✖ SPRZATANIE: usuniecie wszystkich znacznikow, potem stara paczka (9.421098ms)
+>> 40 zapisow: 40 bez MG 4/12/1 bledy 
+ℹ pass 11
+ℹ fail 3
+##### rv SEED=1
+>> zle 0 /1500 
+>> po zdjeciu 10/10/1 false po spoznionej edycji health_buff 10/10/1 premia krwi aktywna true
+✖ OBEJSCIE: rownolegla edycja innej premii w tym samym Itemie (4.073997ms)
+✖ wlaczenie premii, gdy ktos usunal nieaktywny Bonus (2.489299ms)
+>> po spoznionej paczce 10/10/1 aktywna false
+✖ SPRZATANIE: usuniecie wszystkich znacznikow, potem stara paczka (10.574255ms)
+>> 40 zapisow: 42 bez MG 4/12/1 bledy 
+ℹ pass 11
+ℹ fail 3
+##### rv SEED=1 RESP=throw
+>> zle 0 /1500 
+>> po zdjeciu 10/10/1 false po spoznionej edycji health_buff 10/10/1 premia krwi aktywna true
+✖ OBEJSCIE: rownolegla edycja innej premii w tym samym Itemie (4.113589ms)
+>> po spoznionej paczce 10/10/1 aktywna false
+✖ SPRZATANIE: usuniecie wszystkich znacznikow, potem stara paczka (7.688908ms)
+>> 40 zapisow: 42 bez MG 4/12/1 bledy 
+ℹ pass 12
+ℹ fail 2
+##### rv SEED=1 LAXDEL=1
+>> zle 0 /1500 
+>> po zdjeciu 10/10/1 false po spoznionej edycji health_buff 10/10/1 premia krwi aktywna true
+✖ OBEJSCIE: rownolegla edycja innej premii w tym samym Itemie (6.990503ms)
+✖ wlaczenie premii, gdy ktos usunal nieaktywny Bonus (3.020006ms)
+>> po spoznionej paczce 10/10/1 aktywna false
+✖ SPRZATANIE: usuniecie wszystkich znacznikow, potem stara paczka (9.605152ms)
+>> 40 zapisow: 42 bez MG 4/12/1 bledy 
+ℹ pass 11
+ℹ fail 3
+##### rv SEED=1 PHANTOM=1
+✖ rownolegle, pierwszy dociera klik, premie zdejmuje p (10.047487ms)
+✖ rownolegle, pierwszy dociera premia, premie zdejmuje p (6.784472ms)
+✖ rownolegle, pierwszy dociera klik, premie zdejmuje g (6.144063ms)
+✖ rownolegle, pierwszy dociera premia, premie zdejmuje g (7.235598ms)
+>> zle 1121 /1500 10/10/1 false MG:ok 10/10/1; Gracz:KONFLIKT 10/10/1; MG:ok 10/10/1
+✖ losowe przeploty 1500 (4431.802682ms)
+>> po zdjeciu 10/10/1 false po spoznionej edycji health_buff 10/10/1 premia krwi aktywna true
+✖ OBEJSCIE: rownolegla edycja innej premii w tym samym Itemie (3.917061ms)
+✖ wlaczenie premii, gdy ktos usunal nieaktywny Bonus (2.116363ms)
+✖ pokolenie 13 na 12 rownolegle z wydatkiem, bez MG (2.850005ms)
+>> po spoznionej paczce 10/10/1 aktywna false
+✖ SPRZATANIE: usuniecie wszystkich znacznikow, potem stara paczka (7.192281ms)
+>> 40 zapisow: 42 bez MG 4/12/1 bledy 
+ℹ pass 5
+ℹ fail 9
+##### tk SEED=0
+>> zle 0 /1500 
+>> po zdjeciu 10/10/1 false po spoznionej edycji health_buff 10/10/1 premia krwi aktywna true
+✖ OBEJSCIE: rownolegla edycja innej premii w tym samym Itemie (4.39691ms)
+>> po spoznionej paczce 12/12/1 aktywna true
+>> 40 zapisow: 2 bez MG 4/12/1 bledy 
+ℹ pass 13
+ℹ fail 1
+##### tk SEED=1
+>> zle 0 /1500 
+>> po zdjeciu 10/10/1 false po spoznionej edycji health_buff 10/10/1 premia krwi aktywna true
+✖ OBEJSCIE: rownolegla edycja innej premii w tym samym Itemie (4.559489ms)
+>> po spoznionej paczce 12/12/1 aktywna true
+>> 40 zapisow: 2 bez MG 4/12/1 bledy 
+ℹ pass 13
+ℹ fail 1
+##### tk SEED=1 RESP=throw
+>> zle 0 /1500 
+>> po zdjeciu 10/10/1 false po spoznionej edycji health_buff 10/10/1 premia krwi aktywna true
+✖ OBEJSCIE: rownolegla edycja innej premii w tym samym Itemie (4.267071ms)
+>> po spoznionej paczce 12/12/1 aktywna true
+>> 40 zapisow: 2 bez MG 4/12/1 bledy 
+ℹ pass 13
+ℹ fail 1
+##### tk SEED=1 LAXDEL=1
+✖ rownolegle, pierwszy dociera klik, premie zdejmuje p (10.797563ms)
+✖ rownolegle, pierwszy dociera klik, premie zdejmuje g (7.733337ms)
+✖ spozniona paczka: zdjecie wstrzymane, MG zdejmuje, wlacza, karmi 12 (8.018338ms)
+>> zle 577 /1500 10/10/1 false Gracz:ok 8/12/1; MG:ok 10/10/1; MG:ok 10/10/1
+✖ losowe przeploty 1500 (4622.38042ms)
+>> po zdjeciu 10/10/1 false po spoznionej edycji health_buff 10/10/1 premia krwi aktywna true
+✖ OBEJSCIE: rownolegla edycja innej premii w tym samym Itemie (4.452181ms)
+>> po spoznionej paczce 10/10/1 aktywna false
+✖ SPRZATANIE: usuniecie wszystkich znacznikow, potem stara paczka (10.684561ms)
+✖ PIERWSZA paczka spozniona (5.299786ms)
+>> 40 zapisow: 2 bez MG 4/12/1 bledy 
+ℹ pass 7
+ℹ fail 7
+##### tk SEED=1 PHANTOM=1
+✖ rownolegle, pierwszy dociera klik, premie zdejmuje p (10.759836ms)
+✖ rownolegle, pierwszy dociera premia, premie zdejmuje p (9.81318ms)
+✖ rownolegle, pierwszy dociera klik, premie zdejmuje g (6.566754ms)
+✖ rownolegle, pierwszy dociera premia, premie zdejmuje g (7.13936ms)
+>> zle 1121 /1500 10/10/1 false MG:ok 10/10/1; Gracz:KONFLIKT 10/10/1; MG:ok 10/10/1
+✖ losowe przeploty 1500 (4861.197508ms)
+>> po zdjeciu 10/10/1 false po spoznionej edycji health_buff 10/10/1 premia krwi aktywna true
+✖ OBEJSCIE: rownolegla edycja innej premii w tym samym Itemie (5.782896ms)
+✖ pokolenie 13 na 12 rownolegle z wydatkiem, bez MG (3.60064ms)
+>> po spoznionej paczce 12/12/1 aktywna true
+>> 40 zapisow: 2 bez MG 4/12/1 bledy 
+ℹ pass 7
+ℹ fail 7
