@@ -1,0 +1,140 @@
+##### cand fx SEED=0
+>> zle 0 /1500 
+>> po zdjeciu 10/10/1 false po spoznionej edycji health_buff 10/10/1 premia krwi aktywna false
+>> po spoznionej paczce 10/10/1 aktywna false
+✖ SPRZATANIE: usuniecie wszystkich znacznikow, potem stara paczka (13.312435ms)
+ℹ pass 13
+ℹ fail 1
+##### cand fx SEED=1
+>> zle 0 /1500 
+>> po zdjeciu 10/10/1 false po spoznionej edycji health_buff 10/10/1 premia krwi aktywna false
+>> po spoznionej paczce 10/10/1 aktywna false
+✖ SPRZATANIE: usuniecie wszystkich znacznikow, potem stara paczka (13.582057ms)
+ℹ pass 13
+ℹ fail 1
+##### cand fx SEED=1 RESP=throw
+>> zle 0 /1500 
+>> po zdjeciu 10/10/1 false po spoznionej edycji health_buff 10/10/1 premia krwi aktywna false
+>> po spoznionej paczce 10/10/1 aktywna false
+✖ SPRZATANIE: usuniecie wszystkich znacznikow, potem stara paczka (10.034024ms)
+ℹ pass 13
+ℹ fail 1
+##### cand fx SEED=1 LAXDEL=1
+>> zle 0 /1500 
+>> po zdjeciu 10/10/1 false po spoznionej edycji health_buff 10/10/1 premia krwi aktywna false
+>> po spoznionej paczce 10/10/1 aktywna false
+✖ SPRZATANIE: usuniecie wszystkich znacznikow, potem stara paczka (8.874321ms)
+ℹ pass 13
+ℹ fail 1
+##### cand cb SEED=0
+>> zle 0 /1500 
+>> po zdjeciu 10/10/1 false po spoznionej edycji health_buff 10/10/1 premia krwi aktywna false
+>> po spoznionej paczce 12/12/1 aktywna true
+ℹ pass 14
+ℹ fail 0
+##### cand cb SEED=1
+>> zle 0 /1500 
+>> po zdjeciu 10/10/1 false po spoznionej edycji health_buff 10/10/1 premia krwi aktywna false
+>> po spoznionej paczce 12/12/1 aktywna true
+ℹ pass 14
+ℹ fail 0
+##### cand cb SEED=1 RESP=throw
+>> zle 0 /1500 
+>> po zdjeciu 10/10/1 false po spoznionej edycji health_buff 10/10/1 premia krwi aktywna false
+>> po spoznionej paczce 12/12/1 aktywna true
+ℹ pass 14
+ℹ fail 0
+##### cand cb SEED=1 LAXDEL=1
+✖ rownolegle, pierwszy dociera klik, premie zdejmuje p (10.369894ms)
+✖ rownolegle, pierwszy dociera klik, premie zdejmuje g (6.177007ms)
+✖ spozniona paczka: zdjecie wstrzymane, MG zdejmuje, wlacza, karmi 12 (7.882757ms)
+>> zle 577 /1500 10/10/1 false Gracz:ok 8/12/1; MG:ok 10/10/1; MG:ok 10/10/1
+✖ losowe przeploty 1500 (4882.856873ms)
+>> po zdjeciu 10/10/1 false po spoznionej edycji health_buff 10/10/1 premia krwi aktywna false
+>> po spoznionej paczce 10/10/1 aktywna false
+✖ SPRZATANIE: usuniecie wszystkich znacznikow, potem stara paczka (8.050876ms)
+✖ PIERWSZA paczka spozniona (7.174848ms)
+ℹ pass 8
+ℹ fail 6
+##### two cb RESP=mixed
+✔ spozniona pierwsza paczka (28.013127ms)
+>> click 12/12/1 true 2
+>> toggle 12/12/1 true 2
+✔ spozniona paczka ze zuzytym tokenem: wydatek i zdjecie premii (39.650411ms)
+>> numer 3 MG:ok 10/10/1; Gracz:KONFLIKT 10/10/1 koniec 8/10/1 false
+>> numer 3 Gracz:ok 8/12/1; MG:KONFLIKT 8/12/1 koniec 8/10/1 false
+✔ dwie paczki z tego samego tokenu: jedna zatwierdzona (15.713394ms)
+>> 4/10/1 znaczniki 2 bledy 0
+✔ po konflikcie wlasciciel bez MG zapisuje dalej, 60 zapisow, dwa znaczniki (72.171879ms)
+>> historia 0 stara paczka BloodRev00000001 Gracz:KONFLIKT 12/12/1 koniec 12/12/1 znaczniki 2 {"base":10,"serial":3,"inputs":{"current":3}}
+>> historia 3 stara paczka BloodRev00000004 Gracz:KONFLIKT 12/12/1 koniec 12/12/1 znaczniki 5 {"base":10,"revision":3,"inputs":{"current":6},"serial":6}
+✔ przejscie: paczka poprzedniego protokolu wstrzymana przed zmiana (11.288807ms)
+>> stary klient 12/12/1 bledy Blood Pool update was not confirmed. Reopen the sheet and try again.,Blood Pool update was not confirmed. Reopen the sheet and try again.
+✔ przejscie: stary kod nadal otwarty u gracza (6.541642ms)
+>> LUSTRO przed 10/12/1 po 10/12/1 premia na liscie false
+✖ LUSTRO: edycja listy bez premii krwi, ktos dodaje premie krwi (5.317954ms)
+ℹ pass 6
+ℹ fail 1
+##### two cb RESP=throw
+✔ spozniona pierwsza paczka (22.477961ms)
+>> click 12/12/1 true 2
+>> toggle 12/12/1 true 2
+✔ spozniona paczka ze zuzytym tokenem: wydatek i zdjecie premii (35.549407ms)
+>> numer 3 MG:ok 10/10/1; Gracz:KONFLIKT 10/10/1 koniec 8/10/1 false
+>> numer 3 Gracz:ok 8/12/1; MG:KONFLIKT 8/12/1 koniec 8/10/1 false
+✔ dwie paczki z tego samego tokenu: jedna zatwierdzona (15.713997ms)
+>> 4/10/1 znaczniki 2 bledy 0
+✔ po konflikcie wlasciciel bez MG zapisuje dalej, 60 zapisow, dwa znaczniki (67.769117ms)
+>> historia 0 stara paczka BloodRev00000001 Gracz:KONFLIKT 12/12/1 koniec 12/12/1 znaczniki 2 {"base":10,"serial":3,"inputs":{"current":3}}
+>> historia 3 stara paczka BloodRev00000004 Gracz:KONFLIKT 12/12/1 koniec 12/12/1 znaczniki 5 {"base":10,"revision":3,"inputs":{"current":6},"serial":6}
+✔ przejscie: paczka poprzedniego protokolu wstrzymana przed zmiana (14.632747ms)
+>> stary klient 12/12/1 bledy Blood Pool update was not confirmed. Reopen the sheet and try again.,Blood Pool update was not confirmed. Reopen the sheet and try again.
+✔ przejscie: stary kod nadal otwarty u gracza (8.274712ms)
+>> LUSTRO przed 10/12/1 po 10/12/1 premia na liscie false
+✖ LUSTRO: edycja listy bez premii krwi, ktos dodaje premie krwi (6.6407ms)
+ℹ pass 6
+ℹ fail 1
+##### two tk RESP=mixed
+✔ spozniona pierwsza paczka (18.315406ms)
+>> click 12/12/1 true 2
+>> toggle 12/12/1 true 2
+✔ spozniona paczka ze zuzytym tokenem: wydatek i zdjecie premii (27.394065ms)
+>> numer  MG:ok 10/10/1; Gracz:KONFLIKT 10/10/1 koniec 8/10/1 false
+>> numer  Gracz:ok 8/12/1; MG:KONFLIKT 8/12/1 koniec 8/10/1 false
+✔ dwie paczki z tego samego tokenu: jedna zatwierdzona (13.069755ms)
+>> 4/10/1 znaczniki 2 bledy 0
+✔ po konflikcie wlasciciel bez MG zapisuje dalej, 60 zapisow, dwa znaczniki (50.68292ms)
+>> historia 0 stara paczka BloodRev00000001 Gracz:ok 3/12/1 koniec 3/12/1 znaczniki 2 {"base":10,"revision":1,"inputs":{"current":1}}
+✖ przejscie: paczka poprzedniego protokolu wstrzymana przed zmiana (5.338744ms)
+>> stary klient 4/12/1 bledy 
+✖ przejscie: stary kod nadal otwarty u gracza (7.358026ms)
+>> LUSTRO przed 10/12/1 po 10/12/1 premia na liscie false
+✖ LUSTRO: edycja listy bez premii krwi, ktos dodaje premie krwi (4.757091ms)
+ℹ pass 4
+ℹ fail 3
+##### two tk RESP=throw
+✔ spozniona pierwsza paczka (17.670551ms)
+>> click 12/12/1 true 2
+>> toggle 12/12/1 true 2
+✔ spozniona paczka ze zuzytym tokenem: wydatek i zdjecie premii (30.933493ms)
+>> numer  MG:ok 10/10/1; Gracz:KONFLIKT 10/10/1 koniec 8/10/1 false
+>> numer  Gracz:ok 8/12/1; MG:KONFLIKT 8/12/1 koniec 8/10/1 false
+✔ dwie paczki z tego samego tokenu: jedna zatwierdzona (12.885648ms)
+>> 4/10/1 znaczniki 2 bledy 0
+✔ po konflikcie wlasciciel bez MG zapisuje dalej, 60 zapisow, dwa znaczniki (54.322908ms)
+>> historia 0 stara paczka BloodRev00000001 Gracz:ok 3/12/1 koniec 3/12/1 znaczniki 2 {"base":10,"revision":1,"inputs":{"current":1}}
+✖ przejscie: paczka poprzedniego protokolu wstrzymana przed zmiana (6.946356ms)
+>> stary klient 4/12/1 bledy 
+✖ przejscie: stary kod nadal otwarty u gracza (9.826665ms)
+>> LUSTRO przed 10/12/1 po 10/12/1 premia na liscie false
+✖ LUSTRO: edycja listy bez premii krwi, ktos dodaje premie krwi (4.921625ms)
+ℹ pass 4
+ℹ fail 3
+== token + wyjatek 2b1891f
+>> numer 3 MG:ok 10/10/1; Gracz:KONFLIKT 10/10/1 koniec 10/10/1 false
+✖ dwie paczki z tego samego tokenu: jedna zatwierdzona (28.070485ms)
+✖ failing tests:
+✖ dwie paczki z tego samego tokenu: jedna zatwierdzona (28.070485ms)
+== LUSTRO na 2b1891f
+>> LUSTRO przed 10/12/1 po 10/12/1 premia na liscie false
+✖ LUSTRO: edycja listy bez premii krwi, ktos dodaje premie krwi (15.911928ms)
