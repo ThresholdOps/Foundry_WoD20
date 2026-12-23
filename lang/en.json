@@ -2244,6 +2244,7 @@
 				"incomingdamage": "Incoming damage"
 			},
 			"power": {
+				"insufficientPathos": "This Arcanos requires 1 Pathos.",
 				"availrealms": "Available Realms",
 				"unleashing": "Unleashing",
 				"nightmaredice": "Nightmare dice",

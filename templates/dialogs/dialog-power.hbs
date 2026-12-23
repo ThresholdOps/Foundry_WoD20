@@ -21,6 +21,10 @@
             {{/if}}
         </div>
 
+        {{#if object.pathosCost}}
+            <div class="infobox">{{localize "wod.labels.cost"}}: {{object.pathosCost}} {{localize "wod.advantages.pathos"}}</div>
+        {{/if}}
+
         {{#if object.hasSpeciality}}
             <div class="infobox headline splatFont">{{localize "wod.labels.specialty"}}</div>
             <div class="clearareaBox infobox dialog-checkbox">

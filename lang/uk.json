@@ -2188,6 +2188,7 @@
 				"incomingdamage": "Вхідна шкода"
 			},
 			"power": {
+				"insufficientPathos": "Для цього Арканосу потрібне 1 очко Пафосу.",
 				"availrealms": "Доступні Реальності",
 				"unleashing": "Вивільнення",
 				"nightmaredice": "Кубики кошмару",

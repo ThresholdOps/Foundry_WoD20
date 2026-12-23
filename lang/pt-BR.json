@@ -2188,6 +2188,7 @@
 				"incomingdamage": "Dano recebido"
 			},
 			"power": {
+				"insufficientPathos": "Este Arcano requer 1 ponto de Pathos.",
 				"availrealms": "Reinos Disponíveis",
 				"unleashing": "Liberando",
 				"nightmaredice": "Dado de Pesadelo",

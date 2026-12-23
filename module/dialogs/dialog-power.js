@@ -200,12 +200,15 @@ export class LorePower extends BasePower {
     }
 }
 
+const pendingPathos = new WeakSet();
+
 export class ArcanoiPower extends BasePower {
     constructor(item) {
         super(item);
 
         this.parentid = item.system["parentid"];
 
+        this.pathosCost = item.flags?.worldofdarkness?.pathosCost === 1 ? 1 : 0;
         this.sheettype = "wraithDialog";
     }
 }
@@ -252,6 +255,9 @@ export class DialogPower extends FormApplication {
     constructor(actor, power) {
         super(power, {submitOnChange: true, closeOnSubmit: false});
         this.actor = actor;
+        if (power instanceof ArcanoiPower && (actor.type !== "PC" || actor.system.settings.splat !== "wraith")) {
+            power.pathosCost = 0;
+        }
         this.isDialog = true;
         let hasRealms = false;
         let realms = [];
@@ -1150,6 +1156,23 @@ export class DialogPower extends FormApplication {
             return;
         }
 
+        if (this.object.pathosCost) {
+            if (!this.actor.isOwner) return;
+            const pool = this.actor.items.find(item => item.type === "Advantage" && item.system.id === "pathos");
+            if (!pool || pool.system.temporary < this.object.pathosCost) {
+                ui.notifications.warn(game.i18n.localize("wod.dialog.power.insufficientPathos"));
+                return;
+            }
+            if (pendingPathos.has(pool)) return;
+            pendingPathos.add(pool);
+            try {
+                const paid = await pool.update({"system.temporary": pool.system.temporary - this.object.pathosCost});
+                if (!paid) return;
+            } finally {
+                pendingPathos.delete(pool);
+            }
+        }
+
         if ((this.object.dice1 == "custom") || (this.object.dice2 == "custom")) {
             let item = await this.actor.getEmbeddedDocument("Item", this.object._id);
             const itemData = foundry.utils.duplicate(item);
@@ -1241,6 +1264,7 @@ export class DialogPower extends FormApplication {
         powerRoll.systemText = this.object.system;
         powerRoll.usewillpower = this.object.useWillpower;
         
+        if (this.object.pathosCost && this.rendered) this.close();
         DiceRoller(powerRoll);
     }
 

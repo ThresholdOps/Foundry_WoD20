@@ -1,0 +1,18 @@
+{
+    "name": "Phantom Wings",
+    "type": "Power",
+    "system": {
+        "type": "wod.types.arcanoipower",
+        "game": "wraith",
+        "level": "2",
+        "isrollable": true,
+        "dice1": "wits",
+        "dice2": "",
+        "bonus": 0,
+        "difficulty": 6,
+        "reference": "Wraith: The Oblivion 20th Anniversary Edition, p. 152"
+    },
+    "flags": {
+        "worldofdarkness": {"pathosCost": 1}
+    }
+}

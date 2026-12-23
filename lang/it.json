@@ -2188,6 +2188,7 @@
 				"incomingdamage": "Danno in arrivo"
 			},
 			"power": {
+				"insufficientPathos": "Questo Arcanos richiede 1 punto di Pathos.",
 				"availrealms": "Reami disponibili",
 				"unleashing": "Liberare",
 				"nightmaredice": "Dadi Incubo",

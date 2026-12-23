@@ -2188,6 +2188,7 @@
 				"incomingdamage": "Eingehender Schaden"
 			},
 			"power": {
+				"insufficientPathos": "Dieses Arcanos benötigt 1 Pathos.",
 				"availrealms": "verfügbare Reiche",
 				"unleashing": "Entfesseln",
 				"nightmaredice": "Alptraum Würfel",

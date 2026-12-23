@@ -2188,6 +2188,7 @@
 				"incomingdamage": "Dégâts entrants"
 			},
 			"power": {
+				"insufficientPathos": "Cet Arcanos nécessite 1 point de Pathos.",
 				"availrealms": "Royaumes Disponibles",
 				"unleashing": "Déchaînement",
 				"nightmaredice": "Dé de cauchemar",
