@@ -2188,6 +2188,7 @@
 				"incomingdamage": "Eingehender Schaden"
 			},
 			"power": {
+				"pathosUnconfirmed": "Die Pathos-Ausgabe konnte nicht bestätigt werden. Prüfe deinen Vorrat vor dem nächsten Wurf.",
 				"insufficientPathos": "Dieses Arcanos benötigt 1 Pathos.",
 				"availrealms": "verfügbare Reiche",
 				"unleashing": "Entfesseln",

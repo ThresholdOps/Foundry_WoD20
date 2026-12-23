@@ -2188,6 +2188,7 @@
 				"incomingdamage": "Dégâts entrants"
 			},
 			"power": {
+				"pathosUnconfirmed": "La dépense de Pathos n’a pas pu être confirmée. Vérifiez votre réserve avant de relancer.",
 				"insufficientPathos": "Cet Arcanos nécessite 1 point de Pathos.",
 				"availrealms": "Royaumes Disponibles",
 				"unleashing": "Déchaînement",

@@ -16,15 +16,23 @@ function setup(current, flagged = true) {
     actor.items.push(pool, argos);
     actor.getEmbeddedDocument = (_, id) => actor.items.get(id);
     const writes = [];
-    pool.update = async change => {
-        writes.push(change);
-        pool.system.temporary = change["system.temporary"];
-        return pool;
-    };
     const env = installFoundryEnv({actors: [actor]});
+    let token;
+    Object.assign(pool, {id: pool._id, uuid: actor.uuid + ".Item." + pool._id, parent: actor,
+        _source: {system: pool.system}, getFlag: () => token});
+    foundry.utils.randomID = () => "PaymentNonce0001";
+    foundry.documents = {modifyBatch: async operations => {
+        writes.push(operations);
+        const change = operations.at(-2).updates[0];
+        pool.system.temporary = change["system.temporary"];
+        token = change["flags.worldofdarkness.pathosReceipt"];
+        const marker = id => ({id, parent: pool, documentName: "ActiveEffect", getFlag: () => token});
+        return operations.map(op => op.action === "update" ? [pool] :
+            (op.ids ?? op.data.map(doc => doc._id)).map(marker));
+    }};
     const dialog = new DialogPower(actor, new ArcanoiPower({...wings, flags: flagged ? wings.flags : {},
         system: {...wings.system, parentid: argos._id}}));
-    return {env, dialog, pool, writes};
+    return {env, dialog, pool, writes, setReceipt: value => { token = value; }};
 }
 
 test("Phantom Wings spends only on confirmation and rolls Wits + Argos once", async () => {
@@ -35,7 +43,11 @@ test("Phantom Wings spends only on confirmation and rolls Wits + Argos once", as
     const dice = installScriptedRoll([8, 4, 2, 9, 3]);
     await Promise.all([dialog._rollPower(), dialog._rollPower()]);
     await new Promise(resolve => setImmediate(resolve));
-    assert.deepEqual(writes, [{"system.temporary": 3}]);
+    assert.equal(writes.length, 1);
+    const [update, create] = writes[0];
+    assert.equal(update.updates[0]["system.temporary"], 3);
+    assert.deepEqual(create.data.map(doc => doc._id), ["PathosFirstSpend", pool.getFlag()]);
+    assert.equal(create.keepId, true);
     assert.equal(pool.system.temporary, 3);
     assert.equal(dice.rolls.length, 5);
     assert.equal(env.chatMessages.length, 1);
@@ -58,3 +70,27 @@ test("Pathos is rechecked at confirmation and an unpriced Arcanos still rolls at
         assert.equal(env.chatMessages.length, priced ? 0 : 1);
     }
 });
+
+for (const failure of ["id only", "foreign receipt", "missing lock", "unconfirmed deletion"]) {
+    test(`Phantom Wings refuses an incomplete payment: ${failure}`, async () => {
+        const {env, dialog, pool, setReceipt} = setup(4);
+        if (failure === "unconfirmed deletion") setReceipt("OlderReceipt0001");
+        const apply = foundry.documents.modifyBatch;
+        foundry.documents.modifyBatch = async ops => {
+            const results = await apply(ops);
+            if (failure === "id only") results[0] = [{id: pool.id}];
+            if (failure === "foreign receipt") results.at(-1)[1].getFlag = () => "foreign";
+            if (failure === "missing lock") results.at(-1).shift();
+            if (failure === "unconfirmed deletion") results[0] = [];
+            return results;
+        };
+        const warnings = [];
+        ui.notifications.warn = message => warnings.push(message);
+        const dice = installScriptedRoll(Array(5).fill(7));
+        await dialog.getData();
+        await dialog._rollPower();
+        assert.deepEqual(warnings, ["wod.dialog.power.pathosUnconfirmed"]);
+        assert.equal(dice.rolls.length, 0);
+        assert.equal(env.chatMessages.length, 0);
+    });
+}

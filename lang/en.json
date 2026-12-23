@@ -2244,6 +2244,7 @@
 				"incomingdamage": "Incoming damage"
 			},
 			"power": {
+				"pathosUnconfirmed": "Pathos payment could not be confirmed. Check the pool before rolling again.",
 				"insufficientPathos": "This Arcanos requires 1 Pathos.",
 				"availrealms": "Available Realms",
 				"unleashing": "Unleashing",

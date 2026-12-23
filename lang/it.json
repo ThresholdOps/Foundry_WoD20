@@ -2188,6 +2188,7 @@
 				"incomingdamage": "Danno in arrivo"
 			},
 			"power": {
+				"pathosUnconfirmed": "Impossibile confermare la spesa di Pathos. Controlla la riserva prima di tirare di nuovo.",
 				"insufficientPathos": "Questo Arcanos richiede 1 punto di Pathos.",
 				"availrealms": "Reami disponibili",
 				"unleashing": "Liberare",

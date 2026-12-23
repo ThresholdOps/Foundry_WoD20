@@ -2188,6 +2188,7 @@
 				"incomingdamage": "Dano recebido"
 			},
 			"power": {
+				"pathosUnconfirmed": "Não foi possível confirmar o gasto de Pathos. Confira sua reserva antes de rolar novamente.",
 				"insufficientPathos": "Este Arcano requer 1 ponto de Pathos.",
 				"availrealms": "Reinos Disponíveis",
 				"unleashing": "Liberando",
