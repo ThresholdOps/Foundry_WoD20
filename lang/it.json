@@ -2227,6 +2227,7 @@
 				"incomingdamage": "Danno in arrivo"
 			},
 			"power": {
+				"pathosCostChanged": "Il costo è cambiato a {cost} punti Pathos. Conferma il nuovo costo per tirare.",
 				"pathosUnconfirmed": "Impossibile confermare la spesa di Pathos. Controlla la riserva prima di tirare di nuovo.",
 				"pathosCost": "Costo in Pathos",
 				"invalidPathosCost": "Inserisci un costo in Pathos intero maggiore o uguale a zero.",

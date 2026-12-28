@@ -2227,6 +2227,7 @@
 				"incomingdamage": "Eingehender Schaden"
 			},
 			"power": {
+				"pathosCostChanged": "Die Kosten haben sich auf {cost} Pathos geändert. Bestätige die neuen Kosten, um zu würfeln.",
 				"pathosUnconfirmed": "Die Pathos-Ausgabe konnte nicht bestätigt werden. Prüfe deinen Vorrat vor dem nächsten Wurf.",
 				"pathosCost": "Pathos-Kosten",
 				"invalidPathosCost": "Bitte eine ganze Zahl ab 0 als Pathos-Kosten eingeben.",

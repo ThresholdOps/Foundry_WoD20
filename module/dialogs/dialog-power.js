@@ -245,13 +245,17 @@ async function spendPathos(pool, cost) {
         (!previous || results[0].some(doc => isMarker(doc, previous)));
 }
 
+function arcanoiPathosCost(item) {
+    return item.flags?.worldofdarkness?.pathosCost ?? 0;
+}
+
 export class ArcanoiPower extends BasePower {
     constructor(item) {
         super(item);
 
         this.parentid = item.system["parentid"];
 
-        this.pathosCost = item.flags?.worldofdarkness?.pathosCost || 0;
+        this.pathosCost = arcanoiPathosCost(item);
         this.sheettype = "wraithDialog";
     }
 }
@@ -299,7 +303,7 @@ export class DialogPower extends FormApplication {
         super(power, {submitOnChange: true, closeOnSubmit: false});
         this.actor = actor;
         if (power instanceof ArcanoiPower && (actor.type !== "PC" || actor.system.settings.splat !== "wraith")) {
-            power.pathosCost = 0;
+            power.pathosCost = undefined;
         }
         this.isDialog = true;
         let hasRealms = false;
@@ -1249,6 +1253,24 @@ export class DialogPower extends FormApplication {
         if (!this.object.canRoll) {
             ui.notifications.warn(game.i18n.localize("wod.dialog.missingdifficulty"));
             return;
+        }
+
+        if (this.object.pathosCost !== undefined) {
+            const art = this.actor.items.get(this.object._id);
+            if (!art) {
+                ui.notifications.warn(game.i18n.localize("wod.dialog.power.pathosUnconfirmed"));
+                return;
+            }
+            const cost = arcanoiPathosCost(art);
+            if (cost !== this.object.pathosCost) {
+                event?.preventDefault();
+                // Disable the old button until the new price is visible.
+                if (event?.currentTarget) event.currentTarget.disabled = true;
+                this.object.pathosCost = cost;
+                ui.notifications.warn(game.i18n.format("wod.dialog.power.pathosCostChanged", {cost}));
+                this.render();
+                return;
+            }
         }
 
         if (this.object.pathosCost) {

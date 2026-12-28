@@ -2265,6 +2265,7 @@
 				"incomingdamage": "Incoming damage"
 			},
 			"power": {
+				"pathosCostChanged": "The cost changed to {cost} Pathos. Confirm the new cost to roll.",
 				"pathosUnconfirmed": "Pathos payment could not be confirmed. Check the pool before rolling again.",
 				"pathosCost": "Pathos Cost",
 				"invalidPathosCost": "Enter a whole number of Pathos points, zero or greater.",

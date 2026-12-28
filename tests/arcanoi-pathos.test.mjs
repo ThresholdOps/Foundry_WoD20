@@ -30,9 +30,11 @@ function setup(current, cost = 1) {
         return operations.map(op => op.action === "update" ? [pool] :
             (op.ids ?? op.data.map(doc => doc._id)).map(marker));
     }};
-    const dialog = new DialogPower(actor, new ArcanoiPower({...wings, flags: cost === null ? {} : {worldofdarkness: {pathosCost: cost}},
-        system: {...wings.system, parentid: argos._id}}));
-    return {env, dialog, pool, writes, setReceipt: value => { token = value; }};
+    const art = {...wings, _id: "embedded-wings", flags: cost === null ? {} : {worldofdarkness: {pathosCost: cost}},
+        system: {...wings.system, parentid: argos._id}};
+    actor.items.push(art);
+    const dialog = new DialogPower(actor, new ArcanoiPower(art));
+    return {env, dialog, pool, art, writes, setReceipt: value => { token = value; }};
 }
 
 test("Phantom Wings spends only on confirmation and rolls Wits + Argos once", async () => {
@@ -90,6 +92,36 @@ test("a configured three-point cost is rechecked at confirmation and charged in 
         assert.deepEqual(warnings, paid ? [] : [game.i18n.format("wod.dialog.power.insufficientPathos", {cost: 3})]);
     }
 });
+
+for (const initialCost of [1, 0]) {
+    test(`an open Arcanos priced at ${initialCost} requires confirmation of its new cost`, async () => {
+        const {env, dialog, pool, art, writes} = setup(4, initialCost);
+        await dialog.getData();
+        assert.equal(dialog.object.pathosCost, initialCost);
+        art.flags.worldofdarkness.pathosCost = 3;
+        const warnings = [];
+        ui.notifications.warn = message => warnings.push(message);
+        const dice = installScriptedRoll(Array(5).fill(7));
+        const renders = [];
+        dialog.render = () => renders.push(dialog.object.pathosCost);
+
+        await dialog._rollPower();
+        await new Promise(resolve => setImmediate(resolve));
+        assert.deepEqual(warnings, [game.i18n.format("wod.dialog.power.pathosCostChanged", {cost: 3})]);
+        assert.deepEqual(renders, [3]);
+        assert.equal(pool.system.temporary, 4);
+        assert.equal(writes.length, 0);
+        assert.equal(dice.rolls.length, 0);
+        assert.equal(env.chatMessages.length, 0);
+
+        await dialog._rollPower();
+        await new Promise(resolve => setImmediate(resolve));
+        assert.equal(pool.system.temporary, 1);
+        assert.equal(writes.length, 1);
+        assert.equal(dice.rolls.length, 5);
+        assert.equal(env.chatMessages.length, 1);
+    });
+}
 
 for (const failure of ["id only", "foreign receipt", "missing lock", "unconfirmed deletion"]) {
     test(`Phantom Wings refuses an incomplete payment: ${failure}`, async () => {

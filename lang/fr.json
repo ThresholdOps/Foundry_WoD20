@@ -2227,6 +2227,7 @@
 				"incomingdamage": "Dégâts entrants"
 			},
 			"power": {
+				"pathosCostChanged": "Le coût est passé à {cost} points de Pathos. Confirmez le nouveau coût pour lancer les dés.",
 				"pathosUnconfirmed": "La dépense de Pathos n’a pas pu être confirmée. Vérifiez votre réserve avant de relancer.",
 				"pathosCost": "Coût en Pathos",
 				"invalidPathosCost": "Saisissez un coût en Pathos entier supérieur ou égal à zéro.",

@@ -2227,6 +2227,7 @@
 				"incomingdamage": "Dano recebido"
 			},
 			"power": {
+				"pathosCostChanged": "O custo mudou para {cost} pontos de Pathos. Confirme o novo custo para rolar os dados.",
 				"pathosUnconfirmed": "Não foi possível confirmar o gasto de Pathos. Confira sua reserva antes de rolar novamente.",
 				"pathosCost": "Custo em Pathos",
 				"invalidPathosCost": "Insira um custo em Pathos inteiro maior ou igual a zero.",
