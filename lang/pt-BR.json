@@ -29,6 +29,9 @@
 	"TYPES.Item.Realm": "Reino",
 	"wod": {
 		"ghostSoul": {
+			"needsActive": "Ative Ghost Soul primeiro.",
+			"needsTarget": "Selecione um alvo com pontuação de Força de Vontade.",
+			"needsRenunciation": "Crippling Sorrows requer Renunciation.",
 			"name": "Alma Fantasma",
 			"activate": "Ativar Alma Fantasma (1 Chi)",
 			"confirm": "Gastar 1 Chi para ativar Alma Fantasma nesta cena?",

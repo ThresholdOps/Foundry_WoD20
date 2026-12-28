@@ -1,0 +1,11 @@
+{
+    "name": "Renunciation",
+    "type": "Advantage",
+    "system": {
+        "id": "renunciation",
+        "label": "Renunciation",
+        "group": "virtue",
+        "reference": "The Relentless Age, p. 82",
+        "settings": {"usepermanent": true, "isvisible": true}
+    }
+}
