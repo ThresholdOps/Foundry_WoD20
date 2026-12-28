@@ -251,7 +251,7 @@ export class ArcanoiPower extends BasePower {
 
         this.parentid = item.system["parentid"];
 
-        this.pathosCost = item.flags?.worldofdarkness?.pathosCost === 1 ? 1 : 0;
+        this.pathosCost = item.flags?.worldofdarkness?.pathosCost || 0;
         this.sheettype = "wraithDialog";
     }
 }
@@ -1253,9 +1253,13 @@ export class DialogPower extends FormApplication {
 
         if (this.object.pathosCost) {
             if (!this.actor.isOwner) return;
+            if (!Number.isSafeInteger(this.object.pathosCost) || this.object.pathosCost < 0) {
+                ui.notifications.warn(game.i18n.localize("wod.dialog.power.invalidPathosCost"));
+                return;
+            }
             const pool = this.actor.items.find(item => item.type === "Advantage" && item.system.id === "pathos");
             if (!pool || pool.system.temporary < this.object.pathosCost) {
-                ui.notifications.warn(game.i18n.localize("wod.dialog.power.insufficientPathos"));
+                ui.notifications.warn(game.i18n.format("wod.dialog.power.insufficientPathos", {cost: this.object.pathosCost}));
                 return;
             }
             if (pendingPathos.has(pool)) return;

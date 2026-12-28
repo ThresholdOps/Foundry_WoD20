@@ -2228,7 +2228,9 @@
 			},
 			"power": {
 				"pathosUnconfirmed": "Die Pathos-Ausgabe konnte nicht bestätigt werden. Prüfe deinen Vorrat vor dem nächsten Wurf.",
-				"insufficientPathos": "Dieses Arcanos benötigt 1 Pathos.",
+				"pathosCost": "Pathos-Kosten",
+				"invalidPathosCost": "Bitte eine ganze Zahl ab 0 als Pathos-Kosten eingeben.",
+				"insufficientPathos": "Dieses Arcanos benötigt {cost} Pathos.",
 				"availrealms": "verfügbare Reiche",
 				"unleashing": "Entfesseln",
 				"missingrealm": "Du musst ein Königreich wählen!",

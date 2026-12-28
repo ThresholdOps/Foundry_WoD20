@@ -2228,7 +2228,9 @@
 			},
 			"power": {
 				"pathosUnconfirmed": "Impossibile confermare la spesa di Pathos. Controlla la riserva prima di tirare di nuovo.",
-				"insufficientPathos": "Questo Arcanos richiede 1 punto di Pathos.",
+				"pathosCost": "Costo in Pathos",
+				"invalidPathosCost": "Inserisci un costo in Pathos intero maggiore o uguale a zero.",
+				"insufficientPathos": "Costo in Pathos di questo Arcanos: {cost}.",
 				"availrealms": "Reami disponibili",
 				"unleashing": "Liberare",
 				"missingrealm": "Devi selezionare un Reame",

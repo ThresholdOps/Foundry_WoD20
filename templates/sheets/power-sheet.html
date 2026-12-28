@@ -299,6 +299,10 @@
 				{{/if}}
 
 				{{#if (eq data.system.type "wod.types.arcanoipower")}}
+					<label class="infobox bioInformationArea floating-label-group">
+						<input class="sheet-infoValues editable" name="flags.worldofdarkness.pathosCost" type="number" min="0" step="1" value="{{item.flags.worldofdarkness.pathosCost}}" />
+						<span class="floating-label">{{localize "wod.dialog.power.pathosCost"}}</span>
+					</label>
 					{{#if (eq hasActor false)}}
 						<div class="infobox bioInformationArea floating-label-group">
 							<select class="sheet-infoValues editable" name="system.parentid" data-dtype="String">

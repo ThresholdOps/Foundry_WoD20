@@ -2228,7 +2228,9 @@
 			},
 			"power": {
 				"pathosUnconfirmed": "La dépense de Pathos n’a pas pu être confirmée. Vérifiez votre réserve avant de relancer.",
-				"insufficientPathos": "Cet Arcanos nécessite 1 point de Pathos.",
+				"pathosCost": "Coût en Pathos",
+				"invalidPathosCost": "Saisissez un coût en Pathos entier supérieur ou égal à zéro.",
+				"insufficientPathos": "Coût de cet Arcanos en Pathos : {cost}.",
 				"availrealms": "Royaumes Disponibles",
 				"unleashing": "Déchaînement",
 				"missingrealm": "Vous devez sélectionner un Royaume",

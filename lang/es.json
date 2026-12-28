@@ -2228,7 +2228,9 @@
 			},
 			"power": {
 				"pathosUnconfirmed": "No se pudo confirmar el gasto de Pathos. Revisa tu reserva antes de volver a tirar.",
-				"insufficientPathos": "Este Arcano requiere 1 punto de Pathos.",
+				"pathosCost": "Coste de Pathos",
+				"invalidPathosCost": "Introduce un número entero de puntos de Pathos igual o superior a cero.",
+				"insufficientPathos": "Coste de este Arcano en Pathos: {cost}.",
 				"availrealms": "Reinos disponibles",
 				"unleashing": "Desatar",
 				"missingrealm": "Debes seleccionar un Reino",

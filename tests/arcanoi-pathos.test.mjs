@@ -9,7 +9,7 @@ installFoundryEnv();
 const { DialogPower, ArcanoiPower } = await import("../module/dialogs/dialog-power.js");
 const wings = JSON.parse(readFileSync(new URL("../examples/wraith/phantom-wings.json", import.meta.url)));
 
-function setup(current, flagged = true) {
+function setup(current, cost = 1) {
     const pool = createAdvantage({id: "pathos", temporary: current});
     const argos = {_id: "argos", type: "Power", name: "Argos", system: {value: 2}};
     const actor = actorDocument(createPcActor({system: {settings: {splat: "wraith"}, attributes: {wits: {value: 3, total: 3}}}}));
@@ -30,7 +30,7 @@ function setup(current, flagged = true) {
         return operations.map(op => op.action === "update" ? [pool] :
             (op.ids ?? op.data.map(doc => doc._id)).map(marker));
     }};
-    const dialog = new DialogPower(actor, new ArcanoiPower({...wings, flags: flagged ? wings.flags : {},
+    const dialog = new DialogPower(actor, new ArcanoiPower({...wings, flags: cost === null ? {} : {worldofdarkness: {pathosCost: cost}},
         system: {...wings.system, parentid: argos._id}}));
     return {env, dialog, pool, writes, setReceipt: value => { token = value; }};
 }
@@ -56,7 +56,7 @@ test("Phantom Wings spends only on confirmation and rolls Wits + Argos once", as
 
 test("Pathos is rechecked at confirmation and an unpriced Arcanos still rolls at zero", async () => {
     for (const priced of [true, false]) {
-        const {env, dialog, pool, writes} = setup(1, priced);
+        const {env, dialog, pool, writes} = setup(1, priced ? 1 : null);
         await dialog.getData();
         pool.system.temporary = 0;
         const warnings = [];
@@ -64,10 +64,30 @@ test("Pathos is rechecked at confirmation and an unpriced Arcanos still rolls at
         const dice = installScriptedRoll(Array(5).fill(7));
         await dialog._rollPower();
         await new Promise(resolve => setImmediate(resolve));
-        assert.deepEqual(warnings, priced ? ["wod.dialog.power.insufficientPathos"] : []);
+        assert.deepEqual(warnings, priced ? [game.i18n.format("wod.dialog.power.insufficientPathos", {cost: 1})] : []);
         assert.deepEqual(writes, []);
         assert.equal(dice.rolls.length, priced ? 0 : 5);
         assert.equal(env.chatMessages.length, priced ? 0 : 1);
+    }
+});
+
+test("a configured three-point cost is rechecked at confirmation and charged in one payment", async () => {
+    for (const balance of [4, 2]) {
+        const {env, dialog, pool, writes} = setup(4, 3);
+        await dialog.getData();
+        assert.equal(dialog.object.pathosCost, 3);
+        pool.system.temporary = balance;
+        const dice = installScriptedRoll(Array(5).fill(7));
+        const warnings = [];
+        ui.notifications.warn = message => warnings.push(message);
+        await dialog._rollPower();
+        await new Promise(resolve => setImmediate(resolve));
+        const paid = balance === 4;
+        assert.equal(writes.length, paid ? 1 : 0);
+        assert.equal(pool.system.temporary, paid ? 1 : 2);
+        assert.equal(dice.rolls.length, paid ? 5 : 0);
+        assert.equal(env.chatMessages.length, paid ? 1 : 0);
+        assert.deepEqual(warnings, paid ? [] : [game.i18n.format("wod.dialog.power.insufficientPathos", {cost: 3})]);
     }
 });
 

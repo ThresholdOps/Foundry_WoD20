@@ -342,6 +342,16 @@ export default class WoDItemSheet extends foundry.appv1.sheets.ItemSheet {
 	}
 
 	async _updateObject(event, formData) {
+		const pathosField = "flags.worldofdarkness.pathosCost";
+		if (this.item.system.type === "wod.types.arcanoipower" && pathosField in formData) {
+			const cost = Number(formData[pathosField]);
+			if (!Number.isSafeInteger(cost) || cost < 0) {
+				ui.notifications.warn(game.i18n.localize("wod.dialog.power.invalidPathosCost"));
+				return;
+			}
+			formData[pathosField] = cost;
+		}
+
 		// V1 serializes every mounted ProseMirror editor, even on a name-only submit.
 		for (const field of ["system.description", "system.details"]) {
 			if (field in formData && this.editors[field]?.instance?.isDirty() === false) delete formData[field];
