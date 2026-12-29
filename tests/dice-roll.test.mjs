@@ -37,7 +37,7 @@ function willpower(temporary) {
 
 test("a single-target damage card records the token targeted when rolling", async () => {
     const env = installFoundryEnv();
-    const token = id => ({ document: { id, parent: { id: "scene" } } });
+    const token = id => ({ document: { id, actorId: "actor-" + id, actorLink: true, parent: { id: "scene" } } });
     game.user = { targets: new Set([token("defender")]) };
     const damage = new DiceRollContainer(createPcActor());
     damage.origin = "damage";
@@ -50,7 +50,7 @@ test("a single-target damage card records the token targeted when rolling", asyn
     await pending;
 
     assert.deepEqual(env.chatMessages[0].flags.worldofdarkness.soakDamage, {
-        sceneId: "scene", tokenId: "defender", amount: 4, damageKey: "lethal"
+        sceneId: "scene", tokenId: "defender", actorId: "actor-defender", actorLink: true, amount: 4, damageKey: "lethal"
     });
 });
 

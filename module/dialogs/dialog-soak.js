@@ -107,6 +107,12 @@ export class DialogSoakRoll extends FormApplication {
     activateListeners(html) {
         super.activateListeners(html);
 
+        html.find('input[name="bonus"]').on("keydown", event => {
+            if (event.key !== "Enter") return;
+            event.preventDefault();
+            event.currentTarget.blur();
+        });
+
         html
             .find('.dialog-difficulty-button')
             .click(this._setDifficulty.bind(this));   
@@ -302,13 +308,6 @@ export class DialogSoakRoll extends FormApplication {
             return;
         }
 
-        if (this.#canConfirm && !this.#canConfirm()) {
-            ui.notifications.warn(game.i18n.localize("wod.dialog.soak.unavailable"));
-            this.object.close = true;
-            this.close();
-            return;
-        }
-
         this.object.canRoll = this.object.damageKey != "" ? true : false;     
 
         if (!this.object.canRoll) {
@@ -350,6 +349,11 @@ export class DialogSoakRoll extends FormApplication {
 
         this.#rolling = true;
         try {
+            if (this.#canConfirm && !(await this.#canConfirm())) {
+                ui.notifications.warn(game.i18n.localize("wod.dialog.soak.unavailable"));
+                return;
+            }
+
             const successes = await DiceRoller(soakRoll);
             if (soakRoll.incomingDamage > 0) {
                 const damageAfterSoak = CombatHelper.GetDamageAfterSoak(

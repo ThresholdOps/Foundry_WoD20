@@ -686,6 +686,8 @@ export async function DiceRoller(diceRoll, { recordSpell = false, spellMessage =
         chatData.flags = {worldofdarkness: {soakDamage: {
             sceneId: damageTarget.parent.id,
             tokenId: damageTarget.id,
+            actorId: damageTarget.actorId,
+            actorLink: damageTarget.actorLink,
             amount: success,
             damageKey: diceRoll.damageKey
         }}};

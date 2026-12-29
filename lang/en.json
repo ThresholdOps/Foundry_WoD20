@@ -2273,7 +2273,7 @@
 				"missingdamage": "You need to select a damage type",
 				"selectdamage": "Select damage type",
 				"incomingdamage": "Incoming damage",
-				"unavailable": "This damage card no longer has a target you can roll Soak for."
+				"unavailable": "This damage card is already claimed or its target is unavailable for Soak."
 			},
 			"power": {
 				"availrealms": "Available Realms",
