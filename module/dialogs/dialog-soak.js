@@ -1,5 +1,5 @@
-import { DiceRoller } from "../scripts/roll-dice.js";
-import { DiceRollContainer } from "../scripts/roll-dice.js";
+import { DiceRollContainer, DiceRoller } from "../scripts/roll-dice.js";
+import BonusHelper from "../scripts/bonus-helpers.js";
 import CombatHelper from "../scripts/combat-helpers.js";
 
 export class Soak {
@@ -33,8 +33,12 @@ export class Soak {
 }
 
 export class DialogSoakRoll extends FormApplication {
-    constructor(actor, roll) {
+    #rolling = false;
+    #canConfirm;
+
+    constructor(actor, roll, canConfirm) {
         super(roll, {submitOnChange: true, closeOnSubmit: false});
+        this.#canConfirm = canConfirm;
         this.actor = actor;    
         this.isDialog = true;   
         this.options.title = `${this.actor.name}`;
@@ -121,6 +125,7 @@ export class DialogSoakRoll extends FormApplication {
     }
 
     async _updateObject(event, formData) {
+        if (this.#rolling) return;
         if (this.object.close) {
             this.close();
             return;
@@ -135,14 +140,8 @@ export class DialogSoakRoll extends FormApplication {
             this.object.bonus = 0;
         }
 
-        try {
-            this.object.incomingDamage = parseInt(formData["incomingDamage"]);
-            if (isNaN(this.object.incomingDamage) || this.object.incomingDamage < 0) {
-                this.object.incomingDamage = 0;
-            }
-        }
-        catch {
-            this.object.incomingDamage = 0;
+        if (!this.object.damageFromChat) {
+            this.object.incomingDamage = Math.max(0, parseInt(formData.incomingDamage) || 0);
         }
 
         this.object.canRoll = this.object.damageKey != "" ? true : false;  
@@ -157,6 +156,7 @@ export class DialogSoakRoll extends FormApplication {
     }
 
     _setDifficulty(event) {
+        if (this.#rolling) return;
         const element = event.currentTarget;
         const parent = $(element.parentNode);
         const steps = parent.find(".dialog-difficulty-button");
@@ -179,6 +179,7 @@ export class DialogSoakRoll extends FormApplication {
     }
 
     _setDamageType(event) {
+        if (this.#rolling || this.object.damageFromChat) return;
         const element = event.currentTarget;
         const parent = $(element.parentNode);
         const steps = parent.find(".dialog-attribute-button");
@@ -295,7 +296,15 @@ export class DialogSoakRoll extends FormApplication {
     async _soakRoll(event) {
         event.preventDefault();
 
+        if (this.#rolling) return;
         if (this.object.close) {
+            this.close();
+            return;
+        }
+
+        if (this.#canConfirm && !this.#canConfirm()) {
+            ui.notifications.warn(game.i18n.localize("wod.dialog.soak.unavailable"));
+            this.object.close = true;
             this.close();
             return;
         }
@@ -339,21 +348,22 @@ export class DialogSoakRoll extends FormApplication {
         soakRoll.maxApplicableDamage = applicableCapacity;
         soakRoll.halveBashing = CombatHelper.HalvesBashingAfterSoak(this.actor, this.object.damageKey, this.object.soaktype);
 
-        const successes = await DiceRoller(soakRoll);
-
-        const incoming = soakRoll.incomingDamage;
-        if (incoming > 0) {
-            const damageAfterSoak = CombatHelper.GetDamageAfterSoak(
-                incoming,
-                successes,
-                applicableCapacity,
-                soakRoll.halveBashing
-            );
-            await this._applyUnsoakedDamage(this.object.damageKey, damageAfterSoak);
+        this.#rolling = true;
+        try {
+            const successes = await DiceRoller(soakRoll);
+            if (soakRoll.incomingDamage > 0) {
+                const damageAfterSoak = CombatHelper.GetDamageAfterSoak(
+                    soakRoll.incomingDamage,
+                    successes,
+                    applicableCapacity,
+                    soakRoll.halveBashing
+                );
+                await this._applyUnsoakedDamage(soakRoll.damageKey, damageAfterSoak);
+            }
+        } finally {
+            this.object.close = true;
+            this.close();
         }
-
-        this.object.close = true;
-        this.close();
     }
 
     /* clicked to close form */
@@ -363,4 +373,21 @@ export class DialogSoakRoll extends FormApplication {
         this.close();
     }    
 
+}
+
+export async function openSoakDialog(actor, { damage, canConfirm } = {}) {
+    let difficulty = 6;
+    if (await BonusHelper.CheckSoakDiff(actor)) {
+        difficulty += await BonusHelper.GetSoakDiff(actor);
+    }
+
+    const soak = new Soak(actor, difficulty);
+    if (damage) {
+        soak.incomingDamage = damage.amount;
+        soak.damageKey = damage.damageKey;
+        soak.damageFromChat = true;
+    }
+    const dialog = new DialogSoakRoll(actor, soak, canConfirm);
+    dialog.render(true);
+    return dialog;
 }

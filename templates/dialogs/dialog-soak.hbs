@@ -22,24 +22,28 @@
     <div class="dialog-area">
         <div class="headline splatFont">{{localize "wod.dialog.soak.incomingdamage"}}</div>
         <div class="dialog-valueBox">
-            <input class="editable" type="text" name="incomingDamage" value="{{object.incomingDamage}}" />
+            <input class="editable" type="text" name="incomingDamage" value="{{object.incomingDamage}}" {{#if object.damageFromChat}}readonly{{/if}} />
         </div>
     </div>
 
     <div class="dialog-area">
-        {{#if object.useChimerical}} 
-            <div class="headline splatFont">{{localize "wod.dialog.soak.selectdamage"}} - {{localize 'wod.health.normal'}}</div>
+        {{#if object.damageFromChat}}
+            <div class="infobox">{{localize (lookup config.damageTypes object.damageKey)}}</div>
         {{else}}
-            <div class="headline splatFont">{{localize "wod.dialog.soak.selectdamage"}}</div>
+            {{#if object.useChimerical}}
+                <div class="headline splatFont">{{localize "wod.dialog.soak.selectdamage"}} - {{localize 'wod.health.normal'}}</div>
+            {{else}}
+                <div class="headline splatFont">{{localize "wod.dialog.soak.selectdamage"}}</div>
+            {{/if}}
+            <div class="infobox centerText">
+                {{#each config.damageTypes as |type key|}}
+                    <button id="attribute" class="button fullSplatColor pointer dialog-attribute-button {{#if (eq ../object.soaktype 'normal')}}{{#if (eq ../object.damageKey key)}}active{{/if}}{{/if}}" value="{{key}}" data-type="normal">{{localize type}}</button>
+                {{/each}}
+            </div>
         {{/if}}
-        <div class="infobox centerText">
-            {{#each config.damageTypes as |type key|}}
-                <button id="attribute" class="button fullSplatColor pointer dialog-attribute-button {{#if (eq ../object.soaktype 'normal')}}{{#if (eq ../object.damageKey key)}}active{{/if}}{{/if}}" value="{{key}}" data-type="normal">{{localize type}}</button>
-            {{/each}}
-        </div>
     </div>
 
-    {{#if object.useChimerical}}   
+    {{#if (and object.useChimerical (not object.damageFromChat))}}
         <div class="dialog-area">
             <div class="headline splatFont">{{localize "wod.dialog.soak.selectdamage"}} - {{localize 'wod.health.chimerical'}}</div>
             <div class="infobox centerText">
@@ -68,8 +72,8 @@
     </div>
 
     <div class="centerText">
-        <button id="actionButton" class="button fullSplatColor pointer actionbutton dialog-two-button">{{localize "wod.dice.roll"}}</button>
-        <button id="closeButton" class="button fullSplatColor pointer closebutton dialog-two-button">{{localize "wod.dialog.close"}}</button>
+        <button type="button" id="actionButton" class="button fullSplatColor pointer actionbutton dialog-two-button">{{localize "wod.dice.roll"}}</button>
+        <button type="button" id="closeButton" class="button fullSplatColor pointer closebutton dialog-two-button">{{localize "wod.dialog.close"}}</button>
     </div>
 
 </form>

@@ -1,4 +1,5 @@
 import { addSpellRerollButton } from "./module/ui/spell-reroll.js";
+import { addDamageSoakButton } from "./module/ui/damage-soak.js";
 import * as migration from "./module/migration.js";
 
 import { wod } from "./module/config.js";
@@ -69,6 +70,7 @@ const EquipmentItemTypes = [
 let isTablet = false;
 
 Hooks.on("renderChatMessageHTML", addSpellRerollButton);
+Hooks.on("renderChatMessageHTML", addDamageSoakButton);
 
 Hooks.once("init", async function() {
 	console.log("WoD | Initialising World of Darkness System");

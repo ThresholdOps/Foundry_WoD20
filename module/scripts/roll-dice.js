@@ -338,6 +338,10 @@ export async function DiceRoller(diceRoll, { recordSpell = false, spellMessage =
 	let specialityText = diceRoll.specialityText;
 	const systemText = diceRoll.systemText;
 	let targetlist = diceRoll.targetlist;	
+	const targets = game.user?.targets;
+	const damageTarget = diceRoll.origin === "damage" && targetlist.length === 0 &&
+		targets?.size === 1 && Object.hasOwn(CONFIG.worldofdarkness.damageTypes, diceRoll.damageKey)
+		? [...targets][0].document : null;
 	let usewillpower = diceRoll.usewillpower;
 
 	let diceResult;
@@ -677,6 +681,15 @@ export async function DiceRoller(diceRoll, { recordSpell = false, spellMessage =
         content: html,
 		speaker: spellMessage?.speaker ?? ChatMessage.getSpeaker({ actor }),
     };
+
+    if (damageTarget?.parent && success > 0) {
+        chatData.flags = {worldofdarkness: {soakDamage: {
+            sceneId: damageTarget.parent.id,
+            tokenId: damageTarget.id,
+            amount: success,
+            damageKey: diceRoll.damageKey
+        }}};
+    }
 
     if (recordSpell) {
         // getSpeaker can infer an unlinked token even when casting from the world actor sheet.

@@ -1304,6 +1304,7 @@ export class DialogPower extends FormApplication {
         powerRoll.ability = this.object.abilityKey;   
         powerRoll.origin = damageType ? "damage" : "power";
         if (damageType) {
+            powerRoll.damageKey = damageType;
             powerRoll.damageCode = `(${game.i18n.localize(CONFIG.worldofdarkness.damageTypes[damageType])})`;
         }
         powerRoll.powerType = this.object.type;

@@ -38,7 +38,7 @@ function legacy(type, settings = {}) {
  * Rolls the soak dialog with scripted dice and returns the chat card text and the health track.
  * Six or more on a die is a soak success (difficulty 6).
  */
-async function soak({ actor, damageKey = "bashing", incoming, faces, soaktype = "normal", damage }) {
+async function soak({ actor, damageKey = "bashing", incoming, faces, soaktype = "normal", damage, canConfirm, doubleClick }) {
     if (damage) {
         Object.assign(actor.system.health.damage, damage);
     }
@@ -62,17 +62,22 @@ async function soak({ actor, damageKey = "bashing", incoming, faces, soaktype = 
         difficulty: 6,
         useWillpower: false,
         incomingDamage: incoming
-    });
+    }, canConfirm);
     dialog.close = () => {};
 
-    await dialog._soakRoll({ preventDefault() {} });
+    const event = { preventDefault() {} };
+    const pending = dialog._soakRoll(event);
+    if (doubleClick) await dialog._soakRoll(event);
+    await pending;
 
     const card = JSON.stringify(env.renderedTemplates.at(-1)?.data);
-    const match = card.match(/wod\.dice\.markedhealth \{\\"amount\\":(\d+),/);
+    const match = card?.match(/wod\.dice\.markedhealth \{\\"amount\\":(\d+),/);
     const track = soaktype === "chimerical" ? actor.system.health.damage.chimerical : actor.system.health.damage;
 
     return {
         chat: match ? Number(match[1]) : null,
+        cards: env.chatMessages.length,
+        warnings: env.warnings,
         info: env.renderedTemplates.at(-1)?.data.data?.info ?? [],
         bashing: track.bashing,
         lethal: track.lethal,
@@ -82,6 +87,25 @@ async function soak({ actor, damageKey = "bashing", incoming, faces, soaktype = 
 
 // Two soak successes: 7 and 8 succeed, 3 fails.
 const TWO_SUCCESSES = [7, 8, 3];
+
+test("a second confirmation while the Soak roll is pending cannot post or apply damage twice", async () => {
+    const result = await soak({
+        actor: pc(PC_VAMPIRE), damageKey: "lethal", incoming: 4, faces: TWO_SUCCESSES,
+        canConfirm: () => true, doubleClick: true
+    });
+    assert.equal(result.cards, 1);
+    assert.equal(result.lethal, 2);
+});
+
+test("Soak confirmation after losing access to the target does not roll or write health", async () => {
+    const result = await soak({
+        actor: pc(PC_VAMPIRE), damageKey: "lethal", incoming: 4, faces: TWO_SUCCESSES,
+        canConfirm: () => false
+    });
+    assert.equal(result.cards, 0);
+    assert.equal(result.lethal, 0);
+    assert.deepEqual(result.warnings, ["wod.dialog.soak.unavailable"]);
+});
 
 test("damage after soak: subtract successes, then halve rounding down, then limit to the track", () => {
     assert.equal(CombatHelper.GetDamageAfterSoak(5, 2, 14, false), 3);

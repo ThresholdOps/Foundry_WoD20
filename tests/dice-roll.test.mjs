@@ -35,6 +35,39 @@ function willpower(temporary) {
     return item;
 }
 
+test("a single-target damage card records the token targeted when rolling", async () => {
+    const env = installFoundryEnv();
+    const token = id => ({ document: { id, parent: { id: "scene" } } });
+    game.user = { targets: new Set([token("defender")]) };
+    const damage = new DiceRollContainer(createPcActor());
+    damage.origin = "damage";
+    damage.damageKey = "lethal";
+    damage.numDices = 4;
+    installScriptedRoll([6, 6, 6, 6]);
+
+    const pending = DiceRoller(damage);
+    game.user.targets = new Set([token("other")]);
+    await pending;
+
+    assert.deepEqual(env.chatMessages[0].flags.worldofdarkness.soakDamage, {
+        sceneId: "scene", tokenId: "defender", amount: 4, damageKey: "lethal"
+    });
+});
+
+test("damage cards with no damage or an ambiguous target do not offer Soak", async () => {
+    for (const [targets, results, face] of [[0, 0, 6], [2, 0, 6], [1, 2, 6], [1, 0, 2]]) {
+        const { env } = await roll({ faces: [face, face], configure: damage => {
+            game.user = { targets: new Set(Array.from({ length: targets }, (_, id) => ({
+                document: { id, parent: { id: "scene" } }
+            }))) };
+            damage.origin = "damage";
+            damage.damageKey = "lethal";
+            damage.targetlist = Array.from({ length: results }, () => ({ numDices: 1 }));
+        } });
+        assert.equal(env.chatMessages[0].flags, undefined);
+    }
+});
+
 test("each die of 6 or more is a success, and a 10 counts once", async () => {
     const { success, card, scripted } = await roll({ faces: [6, 5, 10, 1] });
 

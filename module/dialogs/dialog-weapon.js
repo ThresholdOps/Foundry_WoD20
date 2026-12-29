@@ -559,6 +559,7 @@ export class DialogWeapon extends FormApplication {
             let prevtext = false;
 
             weaponRoll.origin = "damage";
+            weaponRoll.damageKey = this.object.damageType;
             weaponRoll.action = `${this.object.name} (${game.i18n.localize("wod.dialog.weapon.damage")})`;
 
             if (this.object.attributeName != "") {

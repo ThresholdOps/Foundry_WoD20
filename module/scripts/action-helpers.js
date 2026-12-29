@@ -37,8 +37,7 @@ import { DialogCheckFrenzy } from "../dialogs/dialog-checkfrenzy.js";
 import { Shape } from "../dialogs/dialog-shapechange.js";
 import { DialogShapeChange } from "../dialogs/dialog-shapechange.js";
 
-import { Soak } from "../dialogs/dialog-soak.js";
-import { DialogSoakRoll } from "../dialogs/dialog-soak.js";
+import { openSoakDialog } from "../dialogs/dialog-soak.js";
 
 export class UserPermissions {
     constructor(user) {
@@ -440,16 +439,7 @@ export default class ActionHelper {
 			}
 
 			if (dataset.rollsoak == "true") {
-				let difficulty = 6;
-
-				if (await BonusHelper.CheckSoakDiff(actor)) {
-					const bonus = await BonusHelper.GetSoakDiff(actor);
-					difficulty = difficulty + bonus;
-				}
-
-				const soak = new Soak(actor, difficulty);
-				let soakUse = new DialogSoakRoll(actor, soak);
-				soakUse.render(true);
+				await openSoakDialog(actor);
 
 				return;
 			}

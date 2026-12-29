@@ -784,6 +784,7 @@ export class DialogWeaponV2 extends HandlebarsApplicationMixin(ApplicationV2) {
 
         const weaponRoll = new DiceRollContainer(this.actor);
         weaponRoll.origin = "damage";
+        weaponRoll.damageKey = o.damageType;
         weaponRoll.action = `${o.name} (${game.i18n.localize("wod.dialog.weapon.damage")})`;
         weaponRoll.attribute = o.dice1;
         weaponRoll.ability = "";
