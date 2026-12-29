@@ -50,7 +50,7 @@ test("a single-target damage card records the token targeted when rolling", asyn
     await pending;
 
     assert.deepEqual(env.chatMessages[0].flags.worldofdarkness.soakDamage, {
-        sceneId: "scene", tokenId: "defender", actorId: "actor-defender", actorLink: true, amount: 4, damageKey: "lethal"
+        version: 1, sceneId: "scene", tokenId: "defender", actorId: "actor-defender", actorLink: true, amount: 4, damageKey: "lethal"
     });
 });
 

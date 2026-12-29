@@ -1,6 +1,7 @@
 import BonusHelper from "./bonus-helpers.js";
 import CombatHelper from "./combat-helpers.js";
 import { effectiveTemporary } from "./advantage-capacity.js";
+import { SOAK_DAMAGE_VERSION } from "./soak-settlement.js";
 
 /**
  * Die colors of an actor. Nightmare dice use a color that differs from the other dice.
@@ -257,41 +258,21 @@ function _EvaluateEvocationTorment(dices, difficulty, permanentTorment, mode) {
 }
 
 /**
- * Spend one temporary Willpower point.
- * PC actors store Willpower as an Advantage item; legacy actors use system.advantages.willpower.
- * @param {Actor} actor
- * @returns {Promise<boolean>} true if a point was spent
+ * Prepare one temporary Willpower point for a roll or a Soak settlement.
  */
-async function _spendTemporaryWillpower(actor) {
-	if (!actor) {
-		return false;
-	}
+function _temporaryWillpowerSpend(actor) {
+	if (!actor) return null;
+	const pc = actor.type === "PC";
+	const document = pc ? actor.items.find(item => item.type === "Advantage" && item.system?.id === "willpower") : actor;
+	if (!document) return null;
 
-	if (actor.type === "PC") {
-		const willpower = actor.items.find(item =>
-			item.type === "Advantage" && item.system?.id === "willpower"
-		);
+	const path = pc ? "system.temporary" : "system.advantages.willpower.temporary";
+	const balance = () => pc ? effectiveTemporary(actor, document.system) :
+		parseInt(actor.system.advantages?.willpower?.temporary ?? 0);
+	const current = balance();
+	if (!(current > 0)) return null;
 
-		const temporary = willpower ? effectiveTemporary(actor, willpower.system) : 0;
-		if (temporary <= 0) {
-			return false;
-		}
-
-		await willpower.update({
-			"system.temporary": temporary - 1
-		});
-		return true;
-	}
-
-	const current = parseInt(actor.system.advantages?.willpower?.temporary ?? 0);
-	if (current <= 0) {
-		return false;
-	}
-
-	await actor.update({
-		"system.advantages.willpower.temporary": current - 1
-	});
-	return true;
+	return {document, path, remaining: current - 1, isCurrent: () => balance() === current};
 }
 
 /**
@@ -330,7 +311,7 @@ function _SoakDamageInfo(diceRoll, incoming, successes) {
 }
 
 // Function to roll dice
-export async function DiceRoller(diceRoll, { recordSpell = false, spellMessage = null } = {}) {
+export async function DiceRoller(diceRoll, { recordSpell = false, spellMessage = null, prepareSoak } = {}) {
 	const replay = spellMessage?.getFlag("worldofdarkness", "spellReroll");
 	const rules = replay?.rules ?? CONFIG.worldofdarkness;
 	const actor = diceRoll.actor;
@@ -385,22 +366,24 @@ export async function DiceRoller(diceRoll, { recordSpell = false, spellMessage =
 		diceRoll.numDices + (diceRoll.woundpenalty || 0)
 	));
 
+	let willpowerSpend;
 	if (usewillpower && !replay) {
-		const spent = actor ? await _spendTemporaryWillpower(actor) : false;
+		willpowerSpend = _temporaryWillpowerSpend(actor);
 
-		if (!spent) {
+		if (!willpowerSpend) {
 			usewillpower = false;
 			if (actor) {
 				ui.notifications.warn(game.i18n.format("wod.dice.nowillpower", {name: actor.name}));
 			}
-		}
-		else if (rules.willpowerBonusDice) {
-			canBotch = false;
-			diceRoll.numDices += 3;
-		}
-		else {
-			rolledAnySuccesses = true;
-			bonusSuccesses += 1;
+		} else {
+			if (!prepareSoak) await willpowerSpend.document.update({[willpowerSpend.path]: willpowerSpend.remaining});
+			if (rules.willpowerBonusDice) {
+				canBotch = false;
+				diceRoll.numDices += 3;
+			} else {
+				rolledAnySuccesses = true;
+				bonusSuccesses += 1;
+			}
 		}
 	}
 
@@ -638,6 +621,8 @@ export async function DiceRoller(diceRoll, { recordSpell = false, spellMessage =
 
 	// Soak: when incoming damage was specified, show each step from incoming damage to the health track
 	const incomingDamage = parseInt(diceRoll.incomingDamage) || 0;
+	const settlement = prepareSoak?.(success, willpowerSpend);
+	if (settlement) diceRoll.maxApplicableDamage = settlement.capacity;
 	if ((diceRoll.origin === "soak") && (incomingDamage > 0)) {
 		info.push(..._SoakDamageInfo(diceRoll, incomingDamage, success));
 	}
@@ -684,6 +669,7 @@ export async function DiceRoller(diceRoll, { recordSpell = false, spellMessage =
 
     if (damageTarget?.parent && success > 0) {
         chatData.flags = {worldofdarkness: {soakDamage: {
+            version: SOAK_DAMAGE_VERSION,
             sceneId: damageTarget.parent.id,
             tokenId: damageTarget.id,
             actorId: damageTarget.actorId,
@@ -729,6 +715,10 @@ export async function DiceRoller(diceRoll, { recordSpell = false, spellMessage =
         chatData.style = spellMessage.style;
     } else {
         ChatMessage.applyMode(chatData);
+    }
+    if (settlement) {
+        await settlement.commit(chatData);
+        return success;
     }
     const message = ChatMessage.create(chatData);
     if (recordSpell || spellMessage) await message;

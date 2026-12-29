@@ -35,10 +35,12 @@ export class Soak {
 export class DialogSoakRoll extends FormApplication {
     #rolling = false;
     #canConfirm;
+    #completeSoak;
 
-    constructor(actor, roll, canConfirm) {
+    constructor(actor, roll, canConfirm, completeSoak) {
         super(roll, {submitOnChange: true, closeOnSubmit: false});
         this.#canConfirm = canConfirm;
+        this.#completeSoak = completeSoak;
         this.actor = actor;    
         this.isDialog = true;   
         this.options.title = `${this.actor.name}`;
@@ -349,8 +351,41 @@ export class DialogSoakRoll extends FormApplication {
 
         this.#rolling = true;
         try {
-            if (this.#canConfirm && !(await this.#canConfirm())) {
+            const attempt = this.#canConfirm ? await this.#canConfirm() : true;
+            if (!attempt) {
                 ui.notifications.warn(game.i18n.localize("wod.dialog.soak.unavailable"));
+                return;
+            }
+
+            if (this.#completeSoak) {
+                await DiceRoller(soakRoll, {
+                    prepareSoak: (successes, spend) => {
+                        const track = this._getDamageTrack();
+                        const maxHealth = this._getMaxHealthLevels();
+                        const capacity = CombatHelper.GetApplicableDamageCapacity(track, soakRoll.damageKey, maxHealth);
+                        const amount = CombatHelper.GetDamageAfterSoak(
+                            soakRoll.incomingDamage, successes, capacity, soakRoll.halveBashing
+                        );
+                        const changes = {};
+                        if (amount > 0) {
+                            const next = {...track};
+                            CombatHelper.ApplyDamageWithOverflow(next, soakRoll.damageKey, amount, maxHealth);
+                            for (const [type, value] of Object.entries(next)) {
+                                if (track[type] !== value) changes[`system.health.damage.${type}`] = value;
+                            }
+                            changes["system.settings.isupdated"] = false;
+                        }
+                        return {
+                            capacity,
+                            commit: async chat => {
+                                const outcome = {marked: amount, damageKey: soakRoll.damageKey};
+                                if (!(await this.#completeSoak(attempt, changes, chat, spend, outcome))) {
+                                    ui.notifications.warn(game.i18n.localize("wod.dialog.soak.unconfirmed"));
+                                }
+                            }
+                        };
+                    }
+                });
                 return;
             }
 
@@ -379,7 +414,7 @@ export class DialogSoakRoll extends FormApplication {
 
 }
 
-export async function openSoakDialog(actor, { damage, canConfirm } = {}) {
+export async function openSoakDialog(actor, { damage, canConfirm, completeSoak } = {}) {
     let difficulty = 6;
     if (await BonusHelper.CheckSoakDiff(actor)) {
         difficulty += await BonusHelper.GetSoakDiff(actor);
@@ -391,7 +426,7 @@ export async function openSoakDialog(actor, { damage, canConfirm } = {}) {
         soak.damageKey = damage.damageKey;
         soak.damageFromChat = true;
     }
-    const dialog = new DialogSoakRoll(actor, soak, canConfirm);
+    const dialog = new DialogSoakRoll(actor, soak, canConfirm, completeSoak);
     dialog.render(true);
     return dialog;
 }
