@@ -2,6 +2,16 @@ const SCOPE = "worldofdarkness";
 const RECEIPT = "essenceReceipt";
 const BALANCE = "system.advantages.essence.temporary";
 
+export function creatureSystemChanges(before, after) {
+    const {advantages, ...system} = foundry.utils.diffObject(before, after);
+    // Essence is written with its receipt and effects by writeEssenceBalance.
+    const {essence, ...otherAdvantages} = advantages ?? {};
+    const {temporary, ...essenceSettings} = essence ?? {};
+    if (Object.keys(essenceSettings).length) otherAdvantages.essence = essenceSettings;
+    if (Object.keys(otherAdvantages).length) system.advantages = otherAdvantages;
+    return {system};
+}
+
 export function isSpiritCharm(item) {
     return item?.type === "Power" && item.system?.type === "wod.types.charm";
 }
@@ -19,23 +29,27 @@ async function commitEssenceBalance(actor, remaining) {
     const markers = (previous ? [receipt] : ["EssenceFirstLock", receipt]).map(_id => ({
         _id, name: "Essence balance", disabled: true, transfer: false, flags: {[SCOPE]: {[RECEIPT]: receipt}}
     }));
-    // Let the final effect creation render the sheet after the actor's last reset.
-    const operations = [
-        {action: "update", documentName: "Actor", parent: actor.parent, render: false, updates: [{
+    const update = {
+        action: "update", documentName: "Actor", parent: actor.parent, render: actor.isToken === true, updates: [{
             _id: actor.id, [BALANCE]: remaining, [`flags.${SCOPE}.${RECEIPT}`]: receipt
-        }]},
-        {action: "create", documentName: "ActiveEffect", parent: actor, keepId: true, data: markers}
-    ];
+        }]
+    };
+    const create = {
+        action: "create", documentName: "ActiveEffect", parent: actor, keepId: true, render: !actor.isToken, data: markers
+    };
+    // Foundry also writes the parent ActorDelta when creating an effect. Persist the token balance after that write.
+    const operations = actor.isToken ? [create, update] : [update, create];
     if (previous) operations.unshift({
         action: "delete", documentName: "ActiveEffect", parent: actor, render: false, ids: [previous]
     });
 
     const results = await foundry.documents.modifyBatch(operations);
     if (!Array.isArray(results) || results.length !== operations.length || !results.every(Array.isArray)) return false;
-    const [updated] = results.at(-2);
-    const created = results.at(-1);
+    const actorResults = results[operations.indexOf(update)];
+    const created = results[operations.indexOf(create)];
+    const [updated] = actorResults;
     const isMarker = (doc, id) => doc?.documentName === "ActiveEffect" && doc.parent === actor && doc.id === id;
-    return results.at(-2).length === 1 && updated?.uuid === actor.uuid &&
+    return actorResults.length === 1 && updated?.uuid === actor.uuid &&
         updated._source.system.advantages.essence.temporary === remaining &&
         updated.getFlag(SCOPE, RECEIPT) === receipt && actor.getFlag(SCOPE, RECEIPT) === receipt &&
         created.length === markers.length && markers.every(marker => created.some(doc =>

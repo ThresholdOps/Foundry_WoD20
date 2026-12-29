@@ -11,6 +11,7 @@ import CombatHelper from "../../scripts/combat-helpers.js";
 import BonusHelper from "../../scripts/bonus-helpers.js";
 
 
+import { creatureSystemChanges } from "../../scripts/charm-essence.js";
 import { calculateHealth } from "../../scripts/health.js";
 import * as selectbox from "../../scripts/spec-select.js";
 
@@ -333,6 +334,16 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		await DropHelper.OnDropItem(_event, _data, this.actor);
     }
 
+	_actorSheetEdit() {
+		const actorData = foundry.utils.duplicate(this.actor);
+		const before = this.actor.type === "Creature" ? foundry.utils.duplicate(actorData.system) : null;
+		return {actorData, before};
+	}
+
+	_saveActorSheetEdit(actorData, before) {
+		return this.actor.update(before ? creatureSystemChanges(before, actorData.system) : actorData);
+	}
+
 	async _setDarkAges(event) {
 		event.preventDefault();
 
@@ -354,7 +365,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		const dataset = element.dataset;
 		let found = false;
 
-		let actorData = foundry.utils.duplicate(this.actor);
+		let {actorData, before} = this._actorSheetEdit();
 		actorData = await CreateHelper.SetAbilities(actorData, dataset.type.toLowerCase(), "darkages");
 
 		if (dataset.type == CONFIG.worldofdarkness.sheettype.vampire) {
@@ -375,7 +386,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		if (found) {
 			actorData.system.settings.era = CONFIG.worldofdarkness.era.darkages;
 			actorData.system.settings.isupdated = false;
-			await this.actor.update(actorData);
+			await this._saveActorSheetEdit(actorData, before);
 			ui.notifications.info(game.i18n.localize("wod.labels.settings.setdarkages"));
 		}
 	}
@@ -401,7 +412,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		const dataset = element.dataset;
 		let found = false;
 
-		let actorData = foundry.utils.duplicate(this.actor);
+		let {actorData, before} = this._actorSheetEdit();
 		actorData = await CreateHelper.SetAbilities(actorData, dataset.type.toLowerCase(), "livinggods");
 
 		if (dataset.type == CONFIG.worldofdarkness.sheettype.vampire) {
@@ -417,7 +428,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		if (found) {
 			actorData.system.settings.era = CONFIG.worldofdarkness.era.livinggods;
 			actorData.system.settings.isupdated = false;
-			await this.actor.update(actorData);
+			await this._saveActorSheetEdit(actorData, before);
 			ui.notifications.info(game.i18n.localize("wod.labels.settings.setlivinggods"));
 		}
 	}
@@ -443,7 +454,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		const dataset = element.dataset;
 		let found = false;
 
-		let actorData = foundry.utils.duplicate(this.actor);
+		let {actorData, before} = this._actorSheetEdit();
 		actorData = await CreateHelper.SetAbilities(actorData, dataset.type.toLowerCase(), "classical");
 
 		if (dataset.type == CONFIG.worldofdarkness.sheettype.vampire) {
@@ -459,7 +470,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		if (found) {
 			actorData.system.settings.era = CONFIG.worldofdarkness.era.classical;
 			actorData.system.settings.isupdated = false;
-			await this.actor.update(actorData);
+			await this._saveActorSheetEdit(actorData, before);
 			ui.notifications.info(game.i18n.localize("wod.labels.settings.setclassical"));
 		}
 	}
@@ -485,7 +496,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		const dataset = element.dataset;
 		let found = false;
 
-		let actorData = foundry.utils.duplicate(this.actor);
+		let {actorData, before} = this._actorSheetEdit();
 		actorData = await CreateHelper.SetAbilities(actorData, dataset.type.toLowerCase(), "victorian");
 
 		if (dataset.type == CONFIG.worldofdarkness.sheettype.vampire) {
@@ -510,7 +521,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		if (found) {
 			actorData.system.settings.era = CONFIG.worldofdarkness.era.victorian;
 			actorData.system.settings.isupdated = false;
-			await this.actor.update(actorData);			
+			await this._saveActorSheetEdit(actorData, before);
 
 			if (dataset.type == CONFIG.worldofdarkness.sheettype.werewolf) { 
 				ui.notifications.info(game.i18n.localize("wod.labels.settings.setwildwest"));
@@ -542,7 +553,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		const dataset = element.dataset;
 		let found = false;
 
-		let actorData = foundry.utils.duplicate(this.actor);
+		let {actorData, before} = this._actorSheetEdit();
 		actorData = await CreateHelper.SetAbilities(actorData, dataset.type.toLowerCase(), "modern");
 
 		if (dataset.type == CONFIG.worldofdarkness.sheettype.vampire) {
@@ -568,7 +579,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 			actorData.system.settings.era = CONFIG.worldofdarkness.era.modern;
 			actorData.system.settings.isupdated = false;
 
-			await this.actor.update(actorData);
+			await this._saveActorSheetEdit(actorData, before);
 			ui.notifications.info(game.i18n.localize("wod.labels.settings.setmodern"));
 		}
 	}	
@@ -579,7 +590,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		const element = event.currentTarget;
 		const dataset = element.dataset;
 
-		let actorData = foundry.utils.duplicate(this.actor);
+		let {actorData, before} = this._actorSheetEdit();
 
 		if (this.actor.type == CONFIG.worldofdarkness.sheettype.changeling) {
 			actorData = await CreateHelper.SetChangingVariant(actorData, dataset.value);
@@ -604,7 +615,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		}
 
 		actorData.system.settings.isupdated = false;		
-        await this.actor.update(actorData);
+        await this._saveActorSheetEdit(actorData, before);
 		await CreateHelper.SetVariantItems(this.actor, dataset.value, game.system.version);
 	}
 
@@ -615,7 +626,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		const dataset = element.dataset;
 
 		const source = dataset.source;
-		const actorData = foundry.utils.duplicate(this.actor);
+		const {actorData, before} = this._actorSheetEdit();
 
 		if (source == "attribute") {
 			let attribute = dataset.attribute;
@@ -705,7 +716,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		}
 
 		actorData.system.settings.isupdated = false;
-		await this.actor.update(actorData);
+		await this._saveActorSheetEdit(actorData, before);
 		//this.render();
 	}
 
@@ -764,7 +775,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		}
 
 		const ability = dataset.label;
-		const actorData = foundry.utils.duplicate(this.actor);
+		const {actorData, before} = this._actorSheetEdit();
 		const source = dataset.source;
 		const type = dataset.switchtype;
 
@@ -795,7 +806,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		}		
 
 		actorData.system.settings.isupdated = false;
-		await this.actor.update(actorData);
+		await this._saveActorSheetEdit(actorData, before);
 		this.render();
 	}
   
@@ -913,7 +924,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 			return;
 		}
 		
-		const actorData = foundry.utils.duplicate(this.actor);
+		const {actorData, before} = this._actorSheetEdit();
 
 		if (oldState == "") {
 			actorData.system.health.damage.bashing = parseInt(actorData.system.health.damage.bashing) + 1;
@@ -943,7 +954,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		}
 
 		actorData.system.settings.isupdated = false;
-		await this.actor.update(actorData);
+		await this._saveActorSheetEdit(actorData, before);
 		this.render();
 	}
 
@@ -960,7 +971,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 			return;
 		}
 
-		const actorData = foundry.utils.duplicate(this.actor);
+		const {actorData, before} = this._actorSheetEdit();
 
 		if (oldState == "") {
 			return
@@ -988,7 +999,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		}
 
 		actorData.system.settings.isupdated = false;
-		await this.actor.update(actorData);
+		await this._saveActorSheetEdit(actorData, before);
 		this.render();
 	}	
 
@@ -1185,10 +1196,10 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 			await item.update({"system.isequipped" : equipped});			
 		}
 
-		const actorData = foundry.utils.duplicate(this.actor);
+		const {actorData, before} = this._actorSheetEdit();
 		//actorData.system.movement = await CombatHelper.CalculateMovement(actorData);
 		actorData.system.settings.isupdated = false;
-		await this.actor.update(actorData);
+		await this._saveActorSheetEdit(actorData, before);
 		this.render();
 	}
 
@@ -1344,7 +1355,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 	* If any changes are done to the Actor values.
 	*/
 	async _assignToActorField(fields, value) {
-		const actorData = foundry.utils.duplicate(this.actor);
+		const {actorData, before} = this._actorSheetEdit();
 		let area = fields[0];	
 		const ability = fields[1];	
 
@@ -1437,7 +1448,7 @@ export default class MortalActorSheet extends foundry.appv1.sheets.ActorSheet {
 		}
 		
 		actorData.system.settings.isupdated = false;
-		await this.actor.update(actorData);
+		await this._saveActorSheetEdit(actorData, before);
 	}		
 }
 
